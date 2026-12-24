@@ -22,6 +22,9 @@ a = p.parse_args()
 if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', a.id) or a.id == 'home':
     sys.exit('--id 只能用小写字母、数字和连字符，例如 minimax-m4，且不能是 home')
 
+if '<meta name="publish" content="no">' in a.html.read_text('utf8'):
+    sys.exit('这篇标记为“只留本地”，不能发布')
+
 items = json.loads(INDEX.read_text('utf8')[len(HEAD):].rstrip().rstrip(';')) if INDEX.exists() else []
 old = next((x for x in items if x['id'] == a.id), {})
 found = re.search(r'<title>(.*?)</title>', a.html.read_text('utf8'), re.S)
