@@ -176,5 +176,22 @@ window.ARTICLES = [
     "file": "papers/bert.html",
     "cover": "covers/bert.svg",
     "pdf": "papers/bert.pdf"
+  },
+  {
+    "id": "scaling-laws",
+    "title": "神经语言模型的缩放定律：中文全译与注释",
+    "original": "Scaling Laws for Neural Language Models",
+    "summary": "损失随模型、数据、算力按幂律下降，花大钱之前就能预测结果。附研一视角的读书笔记、哪些结论后来被 Chinchilla 改正，以及两个能运行的小实验。",
+    "tags": [
+      "大模型",
+      "经典论文",
+      "预训练",
+      "缩放定律"
+    ],
+    "date": "2026-12-24",
+    "length": "约 2.3 万字",
+    "file": "papers/scaling-laws.html",
+    "cover": "covers/scaling-laws.svg",
+    "pdf": "papers/scaling-laws.pdf"
   }
 ];
