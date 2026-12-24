@@ -110,5 +110,22 @@ window.ARTICLES = [
     "file": "papers/ppo.html",
     "cover": "covers/ppo.svg",
     "pdf": "papers/ppo.pdf"
+  },
+  {
+    "id": "deepseekmath",
+    "title": "DeepSeekMath 与 GRPO：中文全译与注释",
+    "original": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "summary": "DeepSeek-R1 所用的强化学习算法 GRPO 就出自这篇论文：同一道题多答几遍，和自己的平均分比，省掉整个价值模型。附 40 行能运行的 GRPO 代码。附研一视角的读书笔记。",
+    "tags": [
+      "经典论文",
+      "强化学习",
+      "后训练",
+      "数学推理"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.9 万字",
+    "file": "papers/deepseekmath.html",
+    "cover": "covers/deepseekmath.svg",
+    "pdf": "papers/deepseekmath.pdf"
   }
 ];
