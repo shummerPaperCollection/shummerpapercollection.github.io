@@ -261,5 +261,22 @@ window.ARTICLES = [
     "file": "papers/llama3.html",
     "cover": "covers/llama3.svg",
     "pdf": "papers/llama3.pdf"
+  },
+  {
+    "id": "deepseek-v2",
+    "title": "DeepSeek-V2：中文全译与注释",
+    "original": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "summary": "MLA 的出处：键值先压缩再缓存，缓存减少 93.3%；再配上细粒度专家，2360 亿参数每个词元只用 210 亿。附研一视角的读书笔记和三个约 1 秒的小实验。",
+    "tags": [
+      "大模型",
+      "技术报告",
+      "混合专家",
+      "注意力"
+    ],
+    "date": "2026-12-24",
+    "length": "约 2.6 万字",
+    "file": "papers/deepseek-v2.html",
+    "cover": "covers/deepseek-v2.svg",
+    "pdf": "papers/deepseek-v2.pdf"
   }
 ];
