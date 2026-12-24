@@ -46,5 +46,21 @@ window.ARTICLES = [
     "file": "papers/dpo.html",
     "cover": "covers/dpo.svg",
     "pdf": "papers/dpo.pdf"
+  },
+  {
+    "id": "gpt3",
+    "title": "GPT-3 语言模型是少样本学习者：中文全译与注释",
+    "original": "Language Models are Few-Shot Learners",
+    "summary": "1750 亿参数的 GPT-3 证明：模型够大，只要在提示里给几个例子就能做新任务，不必再训练。从预备知识讲起，逐表解读全部实验、数据污染、偏见分析和附录，并指出原文多处前后不一的数字。",
+    "tags": [
+      "经典论文",
+      "预训练",
+      "少样本学习"
+    ],
+    "date": "2026-12-24",
+    "length": "约 4.4 万字",
+    "file": "papers/gpt3.html",
+    "cover": "covers/gpt3.svg",
+    "pdf": "papers/gpt3.pdf"
   }
 ];
