@@ -91,11 +91,262 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts" open><summary>全部章节</summary><ul><li class="l2"><a class="here" href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li></ul></details><ul><li class="l1"><a href="#s-大模型学习笔记">大模型学习笔记</a></li></ul>
+<details class="parts" open><summary>全部章节</summary><ul><li class="l2"><a class="here" href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-大模型学习笔记-从会-Transformer-到懂整个大模型">大模型学习笔记：从会 Transformer 到懂整个大模型</a></li><ul><li class="l2"><a href="#s-你需要先会什么">你需要先会什么</a></li><li class="l2"><a href="#s-按你的目标选路线">按你的目标选路线</a></li><li class="l2"><a href="#s-大模型的一生">大模型的一生</a></li><li class="l2"><a href="#s-全书目录">全书目录</a></li><ul><li class="l3"><a href="#s-第一部分-打地基">第一部分　打地基</a></li><li class="l3"><a href="#s-第二部分-把它练出来">第二部分　把它练出来</a></li><li class="l3"><a href="#s-第三部分-教它听话-会想">第三部分　教它听话、会想</a></li><li class="l3"><a href="#s-第四部分-看得见-考得准-动得了手">第四部分　看得见、考得准、动得了手</a></li></ul><li class="l2"><a href="#s-怎样读效率最高">怎样读效率最高</a></li><li class="l2"><a href="#s-论文译文索引">论文译文索引</a></li><li class="l2"><a href="#s-术语表">术语表</a></li></ul></ul>
 </nav>
 <main><article>
-<h1 id="s-大模型学习笔记">大模型学习笔记</h1>
-<p>占位</p>
+<h1 id="s-大模型学习笔记-从会-Transformer-到懂整个大模型">大模型学习笔记：从会 Transformer 到懂整个大模型</h1>
+<p>你已经知道 Transformer 是什么：注意力、前馈网络、一层层叠起来。可是从这张结构图，到一个能聊天、会写代码、看得懂图片、能自己干活的大模型，中间还隔着很多步：数据从哪来、怎么洗，用什么优化器，几千张卡怎样配合，怎样教它听话，怎样知道它真的变强了。</p>
+<p>这份笔记用 14 章把这条路走一遍，每个概念都按同一个顺序讲：<strong>它要解决什么问题 → 打个比方 → 公式和每个符号的含义 → 用具体数字算一遍 → 实际模型怎么用</strong>。全书有 62 个可以动手拖一拖的交互演示，每章还有能直接运行的短代码。</p>
+<div class="admonition note">
+<p class="admonition-title"><span class="tag">学习笔记</span>说明</p>
+<p>笔记由 Claude 编写，依据是公开论文、技术报告和本站的论文译文，资料截至 2026 年 12 月。标注为“估算”“粗略判断”的数字请只当作量级参考。发现错误，欢迎在仓库里提 issue。</p>
+</div>
+<h2 id="s-你需要先会什么">你需要先会什么</h2>
+<ul>
+<li><strong>Transformer 的基本结构</strong>。如果还不熟，先读<a href="attention.html">《Attention Is All You Need》译文</a>，它从零讲起。</li>
+<li><strong>一点线性代数</strong>：知道矩阵乘法和点积。</li>
+<li><strong>一点概率</strong>：知道概率加起来等于 1、什么是平均值。</li>
+<li><strong>一点 Python</strong>：能看懂循环和函数就够，看不懂也不影响理解正文。</li>
+</ul>
+<p>微积分只需要知道“导数表示变化的快慢”。其余的用到时现讲。</p>
+<h2 id="s-按你的目标选路线">按你的目标选路线</h2>
+<div class="demo" data-demo="route" data-title="点一个目标，看建议的阅读顺序"></div>
+<h2 id="s-大模型的一生">大模型的一生</h2>
+<p>先记住这张图。后面每一章，都是在放大其中的一格。</p>
+<figure class="svg"><svg viewBox="0 30 760 296" role="img" aria-label="大模型从数据到部署的流程，以及各步对应的章节">
+<defs><marker id="ar0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mut)"/></marker></defs>
+<g fill="var(--bg)" stroke="var(--line)" stroke-width="1.4"><rect x="8" y="40" width="132" height="84" rx="8"/><rect x="164" y="40" width="132" height="84" rx="8"/><rect x="320" y="40" width="132" height="84" rx="8"/><rect x="476" y="40" width="132" height="84" rx="8"/><rect x="632" y="40" width="120" height="84" rx="8"/></g>
+<g stroke="var(--mut)" stroke-width="1.6" marker-end="url(#ar0)"><path d="M140 82H162"/><path d="M296 82H318"/><path d="M452 82H474"/><path d="M608 82H630"/></g>
+<g text-anchor="middle"><g class="t" font-weight="700" font-size="15"><text x="74" y="66">数据</text><text x="230" y="66">预训练</text><text x="386" y="66">中训练</text><text x="542" y="66">后训练</text><text x="692" y="66">部署</text></g>
+<g font-size="12.5"><text x="74" y="88">收集、清洗、去重</text><text x="74" y="108">第 2 章</text><text x="230" y="88">猜下一个词</text><text x="230" y="108">第 1、6、7 章</text><text x="386" y="88">补知识、加长上下文</text><text x="386" y="108">第 7 章</text><text x="542" y="88">微调、对齐、推理</text><text x="542" y="108">第 9、10 章</text><text x="692" y="88">推理与服务</text><text x="692" y="108">第 8 章</text></g></g>
+<g fill="none" stroke="var(--line)" stroke-width="1.4"><rect x="8" y="160" width="444" height="50" rx="8"/><rect x="476" y="160" width="276" height="50" rx="8"/><rect x="8" y="222" width="744" height="42" rx="8"/><rect x="8" y="276" width="744" height="42" rx="8"/></g>
+<g font-size="13.5"><text class="t" x="22" y="181" font-weight="700">模型本身</text><text x="22" y="201" font-size="12.5">位置编码（3）、注意力（4）、MoE（5）、多模态（11）</text><text class="t" x="490" y="181" font-weight="700">会动手的模型</text><text x="490" y="201" font-size="12.5">智能体与 harness（14）</text><text class="t" x="22" y="248"><tspan font-weight="700">基础设施（8）</tspan>：显卡、并行、通信、容错，贯穿训练和部署</text><text class="t" x="22" y="302"><tspan font-weight="700">评测（12、13）</tspan>：每一步都要考试，否则不知道改动是好是坏</text></g></svg><figcaption>大模型的一生。括号里是章节号。</figcaption></figure>
+<p>用一句话串起来：<strong>用海量文本学会“猜下一个词”，得到知识渊博但不会聊天的底座；再用少量精心准备的示范和反馈，把它变成听得懂要求的助手；最后给它工具和执行框架，让它能把事情做完。</strong></p>
+<h2 id="s-全书目录">全书目录</h2>
+<h3 id="s-第一部分-打地基">第一部分　打地基</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>讲什么</th>
+<th>读完能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="llm-notes-01.html">1 语言模型在学什么</a></td>
+<td>交叉熵、分词、解码、零样本与上下文学习</td>
+<td>模型只会“猜下一个词”，为什么能翻译和做题？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-02.html">2 数据</a></td>
+<td>收集、抽取、过滤、去重、配比、合成、打包</td>
+<td>一个网页怎样变成训练数据？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-03.html">3 位置编码与基础零件</a></td>
+<td>RoPE、归一化、激活函数、残差</td>
+<td>为什么把向量“转一转”，就能表示位置？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-04.html">4 注意力机制全家福</a></td>
+<td>MQA、GQA、MLA、稀疏、线性、FlashAttention</td>
+<td>为什么上下文越长越贵，有哪些省法？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-05.html">5 混合专家 MoE</a></td>
+<td>路由、负载均衡、专家并行</td>
+<td>万亿参数的模型，为什么用起来没那么贵？</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s-第二部分-把它练出来">第二部分　把它练出来</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>讲什么</th>
+<th>读完能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="llm-notes-06.html">6 优化器与数值精度</a></td>
+<td>反向传播、AdamW、Muon、学习率、FP8</td>
+<td>梯度算出来以后，每一步该走多远？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-07.html">7 预训练、中训练与长上下文</a></td>
+<td>缩放定律、训练流程、成本、YaRN</td>
+<td>给你一笔预算，模型该做多大？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-08.html">8 基础设施</a></td>
+<td>显存、并行、容错、量化、推理服务</td>
+<td>一张卡放不下，怎么办？</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s-第三部分-教它听话-会想">第三部分　教它听话、会想</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>讲什么</th>
+<th>读完能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="llm-notes-09.html">9 微调与蒸馏</a></td>
+<td>SFT、LoRA、QLoRA、蒸馏、模型合并</td>
+<td>只有一张显卡，怎样改造一个大模型？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-10.html">10 强化学习与对齐</a></td>
+<td>RLHF、PPO、DPO、GRPO、推理模型</td>
+<td>没有标准答案时，怎样告诉模型“这样更好”？</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s-第四部分-看得见-考得准-动得了手">第四部分　看得见、考得准、动得了手</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>讲什么</th>
+<th>读完能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="llm-notes-11.html">11 多模态架构与训练</a></td>
+<td>ViT、CLIP、投影、视频、图像生成</td>
+<td>一张图怎样变成语言模型能读的 token？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-12.html">12 怎样评测大模型</a></td>
+<td>打分方式、置信区间、污染、模型评委</td>
+<td>高 1 分，是真的更强还是运气？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-13.html">13 多模态基准详解</a></td>
+<td>70 多个基准考什么、怎样算分、有什么坑</td>
+<td>看到一张多模态榜单，先看哪几列？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-14.html">14 智能体训练与 harness</a></td>
+<td>工具、上下文管理、轨迹、环境、强化学习</td>
+<td>怎样训练一个能自己修 bug 的模型？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s-怎样读效率最高">怎样读效率最高</h2>
+<div class="admonition concept">
+<p class="admonition-title"><span class="tag">概念</span>认识这几种方框</p>
+<ul>
+<li><strong>“概念”</strong>：第一次出现的新词，先读它。</li>
+<li><strong>“直觉”</strong>：打比方，公式看不懂时先看这里。</li>
+<li><strong>“公式拆解”</strong>：逐个解释符号。</li>
+<li><strong>“算一算”</strong>：用具体数字算一遍，建议拿张纸跟着算。</li>
+<li><strong>“注意”</strong>：常见误解和坑。</li>
+<li><strong>“自测”</strong>：先自己想，再点开答案。</li>
+</ul>
+</div>
+<ol>
+<li><strong>第一遍只求知道有什么</strong>。跳过看不懂的公式，看比方、玩演示、读每章小结。</li>
+<li><strong>第二遍动手</strong>。运行代码，改一个数字，先猜结果会怎样变，再看实际。</li>
+<li><strong>第三遍读论文</strong>。每章末尾的“接着读”会指向对应的论文译文。此时你已经知道它要解决什么问题，读起来会快很多。</li>
+</ol>
+<div class="admonition intuition">
+<p class="admonition-title"><span class="tag">直觉</span>四个反复出现的想法</p>
+<p>读的时候留意它们，你会发现许多名字吓人的技术，其实是同一个念头：</p>
+<ul>
+<li><strong>用低秩代替满秩</strong>：LoRA、MLA 都是用两个细长矩阵代替一个大矩阵。</li>
+<li><strong>只算该算的</strong>：MoE、稀疏注意力、KV 缓存。</li>
+<li><strong>便宜的先筛，贵的后上</strong>：数据过滤、投机解码、大模型标注后交给小模型执行。</li>
+<li><strong>别一步迈太大</strong>：梯度裁剪、预热、PPO 的截断、DPO 的 β。</li>
+</ul>
+</div>
+<h2 id="s-论文译文索引">论文译文索引</h2>
+<p>本站的译文与笔记互相链接。按主题排列，★ 表示建议新手优先读。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>译文</th>
+<th>对应章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构起点</td>
+<td>★ <a href="attention.html">Attention Is All You Need</a>、<a href="bert.html">BERT</a></td>
+<td>1、3、4</td>
+</tr>
+<tr>
+<td>语言建模与少样本</td>
+<td>★ <a href="gpt3.html">GPT-3</a>、<a href="cot.html">思维链</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>★ <a href="fineweb.html">FineWeb</a>（新）</td>
+<td>2</td>
+</tr>
+<tr>
+<td>注意力与长上下文</td>
+<td><a href="flashattention.html">FlashAttention</a>、<a href="yarn.html">YaRN</a>（新）</td>
+<td>4、7</td>
+</tr>
+<tr>
+<td>混合专家</td>
+<td>★ <a href="mixtral.html">Mixtral</a>（新）、<a href="deepseek-v2.html">DeepSeek-V2</a>、<a href="deepseek-v3.html">DeepSeek-V3</a></td>
+<td>5</td>
+</tr>
+<tr>
+<td>缩放定律</td>
+<td><a href="scaling-laws.html">Scaling Laws</a>、★ <a href="chinchilla.html">Chinchilla</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td>微调</td>
+<td><a href="qlora.html">QLoRA</a>（新）</td>
+<td>9</td>
+</tr>
+<tr>
+<td>对齐与强化学习</td>
+<td>★ <a href="instructgpt.html">InstructGPT</a>、<a href="ppo.html">PPO</a>、<a href="dpo.html">DPO</a>、<a href="deepseekmath.html">DeepSeekMath 与 GRPO</a>、<a href="deepseek-r1.html">DeepSeek-R1</a></td>
+<td>10</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>★ <a href="llava.html">LLaVA</a>（新）</td>
+<td>11、13</td>
+</tr>
+<tr>
+<td>智能体</td>
+<td>★ <a href="react.html">ReAct</a>、<a href="swe-agent.html">SWE-agent</a>（新）、<a href="swe-gym.html">SWE-Gym</a>（新）</td>
+<td>14</td>
+</tr>
+<tr>
+<td>完整的技术报告</td>
+<td><a href="llama3.html">Llama 3</a>、<a href="minimax-m4.html">MiniMax-M4</a></td>
+<td>全部</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title"><span class="tag">学习笔记</span>为什么有些重要论文没有译文</p>
+<p>新增的 7 篇都采用 CC BY 4.0 许可证，允许翻译和再发布。LoRA、RoFormer（RoPE 的原论文）、DeepSeekMoE、MMMU 等论文的许可证不允许，或没有明确允许公开发布译文，所以笔记里用自己的话讲清楚它们的方法，并给出原文链接。</p>
+</div>
+<h2 id="s-术语表">术语表</h2>
+<p>忘了某个词的意思，就回来查。点章节号可以跳到详细的讲解。</p>
+<div class="demo" data-demo="gloss" data-title="可搜索的术语表"></div>
+<div class="admonition summary">
+<p class="admonition-title"><span class="tag">小结</span>现在开始</p>
+<p>从<a href="llm-notes-01.html">第 1 章：语言模型在学什么</a>出发。它只需要你会 Transformer，就能讲清楚“猜下一个词”这件简单的事，为什么能撑起后面的一切。</p>
+</div>
 <div class="pager"><span></span><a href="llm-notes-01.html"><small>下一章</small>第 1 章　语言模型在学什么</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>
@@ -117,7 +368,172 @@ const spy=()=>{tick=0;let k=hs[0];for(const h of hs){if(h.getBoundingClientRect(
 if(k===cur)return;cur=k;links.forEach(a=>a.classList.remove('on'));const a=links.get(k.id);a.classList.add('on');
 const n=$('nav'),r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-20)n.scrollTop+=r.top-innerHeight/3};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(spy)},{passive:true});spy();
-</script>
+
+;(()=>{// 交互演示的公用零件
+const DEMO = {}, NS = 'http://www.w3.org/2000/svg';
+const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e[k] = v : k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kids.flat()); return e; };
+const s = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids.flat()); return e; };
+const svg = (w, ht, label) => s('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': label });
+const row = (...k) => h('div', { class: 'row' }, ...k);
+const slider = (name, min, max, step, val, fn, fmt = v => v) => { const b = h('b', {}, String(fmt(val))), i = h('input', { type: 'range', min, max, step, value: val }); i.oninput = () => { b.textContent = fmt(+i.value); fn(+i.value); }; const l = h('label', {}, name, i, b); l.set = v => { i.value = v; b.textContent = fmt(v); }; return l; };
+const select = (name, opts, val, fn) => { const e = h('select', {}, opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; const x = h('option', { value: v }, t); if (v === val) x.selected = true; return x; })); e.onchange = () => fn(e.value); return h('label', {}, name, e); };
+const button = (t, fn) => h('button', { type: 'button', onclick: fn }, t);
+const seg = (opts, val, fn) => { const bs = opts.map(([v, t]) => { const b = button(t, () => { bs.forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); fn(v); }); b.setAttribute('aria-pressed', String(v === val)); return b; }); return bs; };
+const key = items => h('div', { class: 'key' }, items.map(([c, t]) => h('span', {}, h('i', { style: `background:${c}` }), t)));
+const fmtN = (x, d = 2) => { const a = Math.abs(x); return a >= 1e12 ? (x / 1e12).toFixed(d) + ' 万亿' : a >= 1e8 ? (x / 1e8).toFixed(d) + ' 亿' : a >= 1e4 ? (x / 1e4).toFixed(d) + ' 万' : String(+x.toFixed(d)); };
+const fmtB = x => { const u = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB']; let i = 0; while (x >= 1024 && i < 5) { x /= 1024; i++; } return (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)) + ' ' + u[i]; };
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const softmax = (a, T = 1) => { const m = Math.max(...a), e = a.map(x => Math.exp((x - m) / T)), z = e.reduce((p, c) => p + c, 0); return e.map(x => x / z); };
+// 折线图：series=[{name,color,pts:[[x,y]],dash}]，悬停显示数值
+function chart({ w = 760, ht = 260, x: [x0, x1], y: [y0, y1], xt, yt, series, xl = '', yl = '', logx = false, logy = false, fx = v => +v.toFixed(2), fy = v => +v.toFixed(3), marks = [], label = '折线图' }) {
+  const L = 56, R = 16, T = 22, B = 38, g = svg(w, ht, label), lx = v => logx ? Math.log10(v) : v, ly = v => logy ? Math.log10(v) : v;
+  const X = v => L + (lx(v) - lx(x0)) / (lx(x1) - lx(x0)) * (w - L - R), Y = v => ht - B - (ly(v) - ly(y0)) / (ly(y1) - ly(y0)) * (ht - T - B);
+  for (const v of yt) g.append(s('path', { class: 'ax', d: `M${L} ${Y(v)}H${w - R}` }), s('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, String(fy(v))));
+  for (const v of xt) g.append(s('text', { x: X(v), y: ht - B + 18, 'text-anchor': X(v) > w - R - 20 ? 'end' : 'middle' }, String(fx(v))));
+  g.append(s('text', { x: L, y: 13 }, yl), s('text', { x: w - R, y: ht - 4, 'text-anchor': 'end' }, xl));
+  for (const m of marks) { if (m.x != null) g.append(s('path', { d: `M${X(m.x)} ${T}V${ht - B}`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }), s('text', { x: X(m.x) + 5, y: T + 10 }, m.t || '')); if (m.y != null) g.append(s('path', { d: `M${L} ${Y(m.y)}H${w - R}`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }), s('text', { x: w - R, y: Y(m.y) - 5, 'text-anchor': 'end' }, m.t || '')); }
+  const cy = v => Math.max(T - 6, Math.min(ht - B + 2, Y(v)));
+  for (const q of series) g.append(s('path', { d: q.pts.filter(p => isFinite(p[1])).map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + cy(p[1]).toFixed(1)).join(''), fill: 'none', stroke: q.color, 'stroke-width': 2.2, 'stroke-linejoin': 'round', ...(q.dash ? { 'stroke-dasharray': q.dash } : {}) }));
+  const hl = s('path', { stroke: 'var(--mut)', 'stroke-width': 1 }), tip = s('g', { style: 'display:none' }); g.append(hl, tip);
+  const hit = s('rect', { x: L, y: T, width: w - L - R, height: ht - T - B, fill: 'transparent' }); g.append(hit);
+  hit.addEventListener('pointermove', e => {
+    const r = g.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * w; hl.setAttribute('d', `M${px} ${T}V${ht - B}`);
+    const rows = series.map(q => { let b = q.pts[0]; for (const p of q.pts) if (Math.abs(X(p[0]) - px) < Math.abs(X(b[0]) - px)) b = p; return [q, b]; });
+    const tw = 24 + Math.max(...rows.map(([q, b]) => (q.name + ' ' + fy(b[1])).length * 9.5), 90), tx = px + tw + 20 > w ? px - tw - 10 : px + 10;
+    tip.replaceChildren(s('rect', { x: tx, y: T + 2, width: tw, height: 24 + rows.length * 18, rx: 5, fill: 'var(--bg)', stroke: 'var(--line)' }), s('text', { x: tx + 10, y: T + 18 }, String(fx(rows[0][1][0]))), ...rows.flatMap(([q, b], i) => [s('rect', { x: tx + 10, y: T + 27 + i * 18, width: 9, height: 9, rx: 2, fill: q.color }), s('text', { class: 't', x: tx + 24, y: T + 36 + i * 18 }, `${q.name} ${fy(b[1])}`)]));
+    tip.style.display = '';
+  });
+  hit.addEventListener('pointerleave', () => { tip.style.display = 'none'; hl.removeAttribute('d'); });
+  g.X = X; g.Y = Y;
+  return g;
+}
+const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+function runDemos() { document.querySelectorAll('.demo[data-demo]').forEach(el => { const f = DEMO[el.dataset.demo]; el.replaceChildren(h('p', { class: 'demo-h' }, el.dataset.title || '')); try { f(el); } catch (e) { el.append(h('p', {}, '演示加载失败：' + e.message)); console.error(e); } }); }
+
+DEMO['route'] = el => {
+  const T = { 1: '语言模型在学什么', 2: '数据', 3: '位置编码与基础零件', 4: '注意力', 5: 'MoE', 6: '优化器与精度', 7: '缩放、预训练与长上下文', 8: '基础设施', 9: '微调', 10: '强化学习与对齐', 11: '多模态', 12: '怎样评测', 13: '多模态基准', 14: '智能体' };
+  const R = {
+    all: ['从头学完', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], '按顺序读。前 7 章是地基，不建议跳；第 8 章的显卡细节第一遍可以只看小结。'],
+    ft: ['我要微调一个模型', [1, 9, 2, 10, 12, 6], '先弄清损失和 token，再学微调。第 2 章重点看 2.11 节“后训练的数据长什么样”，第 6 章用来调学习率和精度。'],
+    pre: ['我要预训练', [1, 2, 3, 4, 5, 6, 7, 8, 12], '数据、架构、优化器、规模、基础设施，缺一不可。第 12 章帮你判断一次改动是真有效还是运气。'],
+    mm: ['我做多模态', [1, 3, 4, 11, 13, 12, 9, 10], '第 3 章的 RoPE 是理解图像位置编码的前提。第 13 章的表格可以当作查询手册。'],
+    ag: ['我做智能体', [1, 9, 10, 14, 7, 12], '智能体训练大量借用强化学习，所以先读第 10 章。第 7 章重点看长上下文。'],
+    inf: ['我做推理部署', [1, 4, 8, 5, 6], 'KV 缓存在第 4 章，批处理、量化和投机解码在第 8 章，第 6 章补足数值精度。']
+  };
+  let k = 'all'; const box = h('div', { class: 'row', style: 'align-items:center;gap:6px 8px' }), say = h('p', { class: 'say' });
+  const draw = () => { const [, L, t] = R[k]; box.replaceChildren(...L.flatMap((n, i) => [...(i ? [h('span', { class: 'mut', 'aria-hidden': 'true' }, '→')] : []), h('a', { href: `llm-notes-${String(n).padStart(2, '0')}.html`, style: 'border:1px solid var(--line);border-radius:6px;padding:5px 10px;text-decoration:none' }, `${n} ${T[n]}`)])); say.textContent = t; };
+  el.append(row(...seg(Object.entries(R).map(([a, b]) => [a, b[0]]), k, v => { k = v; draw(); })), box, say); draw();
+};
+DEMO['gloss'] = el => {
+  const D = `token|词元|模型读写的最小单位，可以是一个字、半个词或一个标点|1
+logits|未归一化得分|模型最后一层给每个候选 token 的原始分数，经过 softmax 才变成概率|1
+Softmax|归一化指数函数|把一组任意数字变成加起来等于 1 的概率|1
+Cross-Entropy|交叉熵|正确答案概率的负对数。概率越低，罚得越重|1
+Perplexity|困惑度|交叉熵取指数，相当于模型每一步在多少个词之间犹豫|1
+BPE|字节对编码|反复合并最常相邻的两个符号，长出词表|1
+Temperature|温度|调节输出分布的平与尖。越高越随机|1
+Top-p|核采样|只在累计概率达到 p 的最小候选集合里抽样|1
+Zero-shot|零样本|不给例子，直接用文字描述任务|1
+ICL|上下文学习|例子写在提示里，权重不变，模型却能照着做|1
+CoT|思维链|先写出推理步骤，再给答案|1
+FIM|中间填空|给出前后文，补全中间，代码补全的基础|1
+Common Crawl|公共爬取|公益组织定期抓取的网页快照，多数预训练数据的来源|2
+MinHash|最小哈希|用一小串指纹估计两篇文章的相似度，用来去重|2
+LSH|局部敏感哈希|把指纹分桶，只比较落在同一桶里的文章|2
+Decontamination|去污染|从训练数据里删掉与考题重合的内容|2
+Packing|打包|把多篇短文拼成一条定长序列，减少填充浪费|2
+Synthetic Data|合成数据|由模型生成或改写的训练数据|2
+RoPE|旋转位置编码|把位置变成向量的旋转角度，点积只取决于相对距离|3
+ALiBi|线性偏置注意力|按距离给注意力分数减分|3
+RMSNorm|均方根归一化|只除以向量的长度，不减均值|3
+Pre-Norm|前置归一化|先归一化再进子层，深层网络更稳|3
+SwiGLU|门控前馈层|用一路信号控制另一路的开关|3
+Residual|残差连接|输出 = 输入 + 改动，让梯度有直通的路|3
+KV Cache|KV 缓存|把算过的键和值存下来，生成时不必重算|4
+MQA|多查询注意力|所有查询头共用一组键值|4
+GQA|分组查询注意力|几个查询头共用一组键值|4
+MLA|多头潜在注意力|把键值压缩成短向量再存|4
+Sliding Window|滑动窗口注意力|每个词只看附近的若干词|4
+Sparse Attention|稀疏注意力|只计算一部分位置之间的注意力|4
+Linear Attention|线性注意力|换一种公式，计算量随长度线性增长|4
+SSM|状态空间模型|用固定大小的状态逐步记录历史，Mamba 属于这一类|4
+FlashAttention|快速精确注意力|分块计算，减少显存读写，结果不变|4
+MoE|混合专家|准备很多前馈网络，每个词只用其中几个|5
+Router|路由器|决定每个词交给哪些专家|5
+Load Balancing|负载均衡|避免少数专家过忙、其余闲置|5
+SGD|随机梯度下降|每次用一小批数据估计下山方向|6
+AdamW|自适应矩估计与解耦权重衰减|每个参数有自己的步长，目前最常用的优化器|6
+Muon|正交化动量优化器|把更新矩阵各方向的力度拉平|6
+Warmup|预热|开头用很小的学习率，慢慢升上去|6
+Gradient Clipping|梯度裁剪|梯度过大时按比例缩小|6
+BF16|脑浮点 16 位|范围与 32 位相同，精度较低，训练常用|6
+QAT|量化感知训练|训练时就模拟低精度，部署时少掉分|6
+Scaling Laws|缩放定律|损失随模型、数据和算力按幂律下降|7
+FLOPs|浮点运算次数|计算量的单位|7
+Mid-training|中训练|预训练之后、后训练之前，用高质量数据继续训练|7
+NTK-aware|按频率缩放|主要放慢低频维度的上下文扩展法|7
+YaRN|分段频率缩放|按维度转过的圈数分段处理，再调整温度|7
+MTP|多词元预测|训练时顺带预测后面第二、第三个词|7
+RAG|检索增强生成|先查资料，再把片段放进上下文回答|7
+Data Parallel|数据并行|每张卡一份模型，各算一部分数据|8
+Tensor Parallel|张量并行|把一层里的矩阵切给多张卡|8
+Pipeline Parallel|流水线并行|不同的层放在不同的卡上|8
+ZeRO|零冗余优化器|把优化器状态、梯度和参数分片存放|8
+Checkpointing|激活重算|少存中间结果，反向时重新算|8
+Quantization|量化|用更少的位数存放权重|8
+Speculative Decoding|投机解码|小模型先写草稿，大模型一次检查多个词|8
+Continuous Batching|连续批处理|有请求完成就立刻补进新请求|8
+TTFT|首词延迟|从发出请求到出现第一个词的时间|8
+SFT|监督微调|用“问题—标准答案”继续训练|9
+LoRA|低秩适配|冻结原权重，只训练两个细长矩阵|9
+QLoRA|量化低秩适配|基座压成 4 位，再配合 LoRA|9
+Distillation|蒸馏|让小模型模仿大模型的输出|9
+RFT|拒绝采样微调|让模型多做几遍，只留下做对的来训练|9
+KL Divergence|KL 散度|两个概率分布的差距|9
+Policy|策略|在强化学习里，就是模型本身|10
+Reward Model|奖励模型|学会给回答打分的模型|10
+Advantage|优势|这次比平均水平好多少|10
+RLHF|基于人类反馈的强化学习|人比较，奖励模型学打分，再用强化学习优化|10
+PPO|近端策略优化|截断更新幅度，防止一步迈太大|10
+DPO|直接偏好优化|不训练奖励模型，直接用偏好对更新|10
+KTO|卡尼曼—特沃斯基优化|只需要“好”或“不好”的单条反馈|10
+GRPO|组相对策略优化|同一题答多遍，用组内平均当基准|10
+RLVR|可验证奖励的强化学习|奖励来自程序判断对错|10
+Reward Hacking|奖励作弊|钻打分规则的空子，而不是真正做好|10
+PRM|过程奖励模型|给推理的每一步打分|10
+RLAIF|基于 AI 反馈的强化学习|用模型代替人来比较|10
+ViT|视觉 Transformer|把图片切成小块，当成 token|11
+CLIP|图文对比预训练|让配对的图和文靠近，不配对的远离|11
+Projector|投影层|把视觉特征换算成语言模型能读的向量|11
+M-RoPE|多模态旋转编码|时间、高、宽各用一部分维度旋转|11
+Diffusion|扩散模型|从噪声一步步还原图像|11
+Flow Matching|流匹配|学习从噪声走向数据的速度|11
+VLA|视觉—语言—动作模型|看图听指令，直接输出动作|11
+Benchmark|基准|固定的题目加固定的打分方法|12
+LLM-as-a-Judge|模型当评委|用大模型给回答打分|12
+Elo|等级分|从两两胜负推算相对实力|12
+pass@k|k 次通过率|做 k 遍，至少有一遍对的概率|12
+Contamination|污染|考题出现在训练数据里，分数虚高|12
+ANLS|平均归一化编辑相似度|允许少量拼写误差的文字匹配分数|13
+IoU|交并比|两个框的重叠面积除以总面积|13
+Hallucination|幻觉|说出图里或事实中并不存在的内容|13
+Agent|智能体|能循环地思考、行动、看结果的模型系统|14
+Harness|执行框架|包在模型外面，负责工具、上下文、权限和循环的程序|14
+Tool Calling|工具调用|模型写出结构化请求，由程序真正执行|14
+ReAct|推理与行动交替|想一步，做一步，看结果，再想|14
+ACI|智能体与计算机的界面|专为模型设计的命令和反馈|14
+MCP|模型上下文协议|连接模型与外部工具、数据的通用接口|14
+Trajectory|轨迹|一次任务从头到尾的全部思考、动作和结果|14
+Loss Mask|损失遮罩|工具返回的文字不计入损失|14
+Compaction|上下文压缩|快满时把旧内容总结成摘要|14
+Subagent|子智能体|在独立上下文里完成一块工作，只交回结论|14
+Prompt Injection|提示注入|藏在网页或文件里的文字企图指挥模型|14`.split('\n').map(l => l.split('|'));
+  let q = '', c = '0'; const box = h('div', { class: 'tw', style: 'max-height:480px;overflow:auto' }), say = h('p', { class: 'say' }), inp = h('input', { type: 'search', placeholder: '例如：RoPE、量化、奖励', 'aria-label': '搜索术语', oninput: () => { q = inp.value.trim().toLowerCase(); draw(); } });
+  const draw = () => { const L = D.filter(d => (c === '0' || d[3] === c) && (!q || d.slice(0, 3).join(' ').toLowerCase().includes(q))); box.replaceChildren(h('table', {}, h('thead', {}, h('tr', {}, ['术语', '中文', '一句话解释', '章'].map(t => h('th', { style: 'position:sticky;top:0' }, t)))), h('tbody', {}, L.map(d => h('tr', {}, h('td', { style: 'white-space:nowrap;font-weight:600' }, d[0]), h('td', {}, d[1]), h('td', {}, d[2]), h('td', { style: 'white-space:nowrap' }, h('a', { href: `llm-notes-${d[3].padStart(2, '0')}.html` }, `第 ${d[3]} 章`))))))); say.innerHTML = L.length ? `显示 <b>${L.length}</b> / ${D.length} 个术语。` : '没有找到。换个写法试试，或直接翻对应的章节。'; };
+  el.append(row(h('label', {}, '搜索', inp), select('章节', [['0', '全部'], ...range(1, 14, 13).map(n => [String(n), `第 ${n} 章`])], '0', v => { c = v; draw(); })), box, say); draw();
+};
+
+runDemos();})();</script>
 <style>@media print{#portal-links{display:none}}</style><div id="portal-links" style="position:fixed;right:16px;bottom:16px;z-index:8;background:#1b2930;border-radius:6px;font:14px/1.5 sans-serif;box-shadow:0 2px 8px #0005"><a href="../index.html" style="color:#fff;text-decoration:none;padding:9px 14px;display:inline-block">← 全部文章</a></div>
 </body>
 </html>
