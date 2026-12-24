@@ -143,5 +143,22 @@ window.ARTICLES = [
     "file": "papers/deepseek-v3.html",
     "cover": "covers/deepseek-v3.svg",
     "pdf": "papers/deepseek-v3.pdf"
+  },
+  {
+    "id": "deepseek-r1",
+    "title": "DeepSeek-R1：中文全译与注释",
+    "original": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "summary": "不教过程，只判对错，模型自己学会了长时间思考、反思和检查。依据 86 页的第 2 版翻译，含训练数据、超参数、成本、失败经验和全部评测例题。从思维链和 GRPO 讲起，另有一个截断比例的小实验。附研一视角的读书笔记。",
+    "tags": [
+      "大模型",
+      "强化学习",
+      "推理",
+      "后训练"
+    ],
+    "date": "2026-12-24",
+    "length": "约 4.9 万字",
+    "file": "papers/deepseek-r1.html",
+    "cover": "covers/deepseek-r1.svg",
+    "pdf": "papers/deepseek-r1.pdf"
   }
 ];
