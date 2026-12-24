@@ -193,5 +193,22 @@ window.ARTICLES = [
     "file": "papers/scaling-laws.html",
     "cover": "covers/scaling-laws.svg",
     "pdf": "papers/scaling-laws.pdf"
+  },
+  {
+    "id": "cot",
+    "title": "思维链提示激发大语言模型的推理能力：中文全译与注释",
+    "original": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "summary": "只在例题里写上解题过程，大模型的数学题正确率就从 18% 升到 57%。推理模型的起点。附研一视角的读书笔记和一个能运行的小实验。",
+    "tags": [
+      "大模型",
+      "经典论文",
+      "推理",
+      "提示"
+    ],
+    "date": "2026-12-24",
+    "length": "约 3 万字",
+    "file": "papers/cot.html",
+    "cover": "covers/cot.svg",
+    "pdf": "papers/cot.pdf"
   }
 ];
