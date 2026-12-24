@@ -210,5 +210,22 @@ window.ARTICLES = [
     "file": "papers/cot.html",
     "cover": "covers/cot.svg",
     "pdf": "papers/cot.pdf"
+  },
+  {
+    "id": "react",
+    "title": "ReAct：在语言模型中协同推理与行动：中文全译与注释",
+    "original": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "summary": "让模型想一步、做一步、看结果，再想下一步。今天各种智能体的骨架就来自这篇论文。含全部提示和轨迹的中文译文，附研一视角的读书笔记和能运行的小实验：会写“搜索”不等于会用搜索结果。",
+    "tags": [
+      "大模型",
+      "经典论文",
+      "智能体",
+      "提示"
+    ],
+    "date": "2026-12-24",
+    "length": "约 2.8 万字",
+    "file": "papers/react.html",
+    "cover": "covers/react.svg",
+    "pdf": "papers/react.pdf"
   }
 ];
