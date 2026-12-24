@@ -127,5 +127,21 @@ window.ARTICLES = [
     "file": "papers/deepseekmath.html",
     "cover": "covers/deepseekmath.svg",
     "pdf": "papers/deepseekmath.pdf"
+  },
+  {
+    "id": "deepseek-v3",
+    "title": "DeepSeek-V3 技术报告：中文全译与注释",
+    "original": "DeepSeek-V3 Technical Report",
+    "summary": "6710 亿参数，每个词只用 370 亿：DeepSeek-R1 的基座是怎样用 2048 张显卡训练出来的。从 KV 缓存、混合专家和 8 位训练讲起，逐式拆解 MLA、负载均衡和多 token 预测。附研一视角的读书笔记。",
+    "tags": [
+      "大模型",
+      "模型架构",
+      "训练系统"
+    ],
+    "date": "2026-12-24",
+    "length": "约 2.8 万字",
+    "file": "papers/deepseek-v3.html",
+    "cover": "covers/deepseek-v3.svg",
+    "pdf": "papers/deepseek-v3.pdf"
   }
 ];
