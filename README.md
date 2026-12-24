@@ -28,7 +28,7 @@ git push
 
 ## 大模型学习笔记和新版译文
 
-`papers/llm-notes.html` 是学习笔记的总目录，`llm-notes-01.html` 到 `llm-notes-14.html` 是各章。它们和 FineWeb、Mixtral、YaRN、QLoRA、LLaVA、SWE-agent、SWE-Gym 七篇译文都由 `src/` 里的 Markdown 生成，**不要直接改 `papers/` 里的这些网页**，改完源文件重新生成（需要 Node.js）：
+`papers/llm-notes.html` 是学习笔记的总目录，`llm-notes-01.html` 到 `llm-notes-16.html` 是各章。它们和 FineWeb、Mixtral、YaRN、QLoRA、LLaVA、SWE-agent、SWE-Gym 七篇译文都由 `src/` 里的 Markdown 生成，**不要直接改 `papers/` 里的这些网页**，改完源文件重新生成（需要 Node.js）：
 
 ```
 cd src

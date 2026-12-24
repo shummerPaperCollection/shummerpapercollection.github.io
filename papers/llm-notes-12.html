@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a class="here" href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-12-章-怎样评测-分数从哪来-能信几分">第 12 章　怎样评测：分数从哪来，能信几分</a></li><ul><li class="l2"><a href="#s-12-1-一个分数是怎么产生的">12.1 一个分数是怎么产生的</a></li><li class="l2"><a href="#s-12-2-六种打分方式">12.2 六种打分方式</a></li><ul><li class="l3"><a href="#s-12-2-1-困惑度">12.2.1 困惑度</a></li><li class="l3"><a href="#s-12-2-2-多次采样-pass-k-与-pass-k">12.2.2 多次采样：pass@k 与 pass^k</a></li><li class="l3"><a href="#s-12-2-3-对战排名-Elo-与-Bradley-Terry">12.2.3 对战排名：Elo 与 Bradley–Terry</a></li><li class="l3"><a href="#s-12-2-4-参考文本相似度-BLEU-与-ROUGE">12.2.4 参考文本相似度：BLEU 与 ROUGE</a></li><li class="l3"><a href="#s-12-2-5-校准-它说-九成把握-时-真有九成吗">12.2.5 校准：它说“九成把握”时，真有九成吗</a></li><li class="l3"><a href="#s-12-2-6-涌现-有时是指标造成的">12.2.6 “涌现”有时是指标造成的</a></li></ul><li class="l2"><a href="#s-12-3-差-1-分-真的更强吗">12.3 差 1 分，真的更强吗</a></li><li class="l2"><a href="#s-12-4-污染-考试前看过答案">12.4 污染：考试前看过答案</a></li><li class="l2"><a href="#s-12-5-让模型当评委-好用-但有偏见">12.5 让模型当评委：好用，但有偏见</a></li><li class="l2"><a href="#s-12-6-常见语言基准速查">12.6 常见语言基准速查</a></li><ul><li class="l3"><a href="#s-12-6-1-训练途中看什么">12.6.1 训练途中看什么</a></li><li class="l3"><a href="#s-12-6-2-长上下文-装得下不等于用得上">12.6.2 长上下文：装得下不等于用得上</a></li><li class="l3"><a href="#s-12-6-3-安全-两头都要测">12.6.3 安全：两头都要测</a></li><li class="l3"><a href="#s-12-6-4-基准会过期">12.6.4 基准会过期</a></li></ul><li class="l2"><a href="#s-12-7-读榜单的检查清单">12.7 读榜单的检查清单</a></li><li class="l2"><a href="#s-12-8-自己动手建一个评测集">12.8 自己动手建一个评测集</a></li><li class="l2"><a href="#s-12-9-动手-置信区间与成对检验">12.9 动手：置信区间与成对检验</a></li><li class="l2"><a href="#s-12-10-本章小结">12.10 本章小结</a></li><li class="l2"><a href="#s-来源">来源</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a class="here" href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-12-章-怎样评测-分数从哪来-能信几分">第 12 章　怎样评测：分数从哪来，能信几分</a></li><ul><li class="l2"><a href="#s-12-1-一个分数是怎么产生的">12.1 一个分数是怎么产生的</a></li><li class="l2"><a href="#s-12-2-六种打分方式">12.2 六种打分方式</a></li><ul><li class="l3"><a href="#s-12-2-1-困惑度">12.2.1 困惑度</a></li><li class="l3"><a href="#s-12-2-2-多次采样-pass-k-与-pass-k">12.2.2 多次采样：pass@k 与 pass^k</a></li><li class="l3"><a href="#s-12-2-3-对战排名-Elo-与-Bradley-Terry">12.2.3 对战排名：Elo 与 Bradley–Terry</a></li><li class="l3"><a href="#s-12-2-4-参考文本相似度-BLEU-与-ROUGE">12.2.4 参考文本相似度：BLEU 与 ROUGE</a></li><li class="l3"><a href="#s-12-2-5-校准-它说-九成把握-时-真有九成吗">12.2.5 校准：它说“九成把握”时，真有九成吗</a></li><li class="l3"><a href="#s-12-2-6-涌现-有时是指标造成的">12.2.6 “涌现”有时是指标造成的</a></li></ul><li class="l2"><a href="#s-12-3-差-1-分-真的更强吗">12.3 差 1 分，真的更强吗</a></li><li class="l2"><a href="#s-12-4-污染-考试前看过答案">12.4 污染：考试前看过答案</a></li><li class="l2"><a href="#s-12-5-让模型当评委-好用-但有偏见">12.5 让模型当评委：好用，但有偏见</a></li><li class="l2"><a href="#s-12-6-常见语言基准速查">12.6 常见语言基准速查</a></li><ul><li class="l3"><a href="#s-12-6-1-训练途中看什么">12.6.1 训练途中看什么</a></li><li class="l3"><a href="#s-12-6-2-长上下文-装得下不等于用得上">12.6.2 长上下文：装得下不等于用得上</a></li><li class="l3"><a href="#s-12-6-3-安全-两头都要测">12.6.3 安全：两头都要测</a></li><li class="l3"><a href="#s-12-6-4-基准会过期">12.6.4 基准会过期</a></li></ul><li class="l2"><a href="#s-12-7-读榜单的检查清单">12.7 读榜单的检查清单</a></li><li class="l2"><a href="#s-12-8-自己动手建一个评测集">12.8 自己动手建一个评测集</a></li><li class="l2"><a href="#s-12-9-动手-置信区间与成对检验">12.9 动手：置信区间与成对检验</a></li><li class="l2"><a href="#s-12-10-本章小结">12.10 本章小结</a></li><li class="l2"><a href="#s-来源">来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-12-章-怎样评测-分数从哪来-能信几分">第 12 章　怎样评测：分数从哪来，能信几分</h1>
@@ -412,6 +414,18 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <td>题少，波动大</td>
 </tr>
 <tr>
+<td></td>
+<td><strong>FrontierMath</strong></td>
+<td>数百道未公开的研究级难题</td>
+<td>专家也常要花几小时到几天，答案可由程序核对</td>
+</tr>
+<tr>
+<td>多语言</td>
+<td><strong>MGSM</strong>、MMMLU</td>
+<td>250 道小学应用题，人工译成十种语言；译成多种语言的 MMLU</td>
+<td>看能力在不同语言间差多少</td>
+</tr>
+<tr>
 <td>代码</td>
 <td><strong>HumanEval</strong>、MBPP</td>
 <td>164 道、974 道</td>
@@ -464,6 +478,24 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <td><strong>Chatbot Arena</strong>、MT-Bench</td>
 <td>真人投票；80 道多轮题</td>
 <td>反映整体体验</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>RewardBench</strong></td>
+<td>每题一个好回答、一个差回答</td>
+<td>考的是<strong>奖励模型</strong>会不会选</td>
+</tr>
+<tr>
+<td>真实工作</td>
+<td><strong>GDPval</strong></td>
+<td>44 种职业的真实工作任务</td>
+<td>由同行专家盲评，与人类的成果比较</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>METR 时间跨度</strong></td>
+<td>按“人需要多久”给任务排序</td>
+<td>找出模型有一半把握完成的任务时长。论文估计，2019 年以来约每 7 个月翻一倍</td>
 </tr>
 </tbody>
 </table></div>
@@ -660,6 +692,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>模型评委：<a href="https://arxiv.org/abs/2306.05685">MT-Bench 与 Chatbot Arena</a>、<a href="https://arxiv.org/abs/2404.04475">AlpacaEval 长度校正</a>。</li>
 <li>长上下文与安全：<a href="https://arxiv.org/abs/2404.06654">RULER</a>、<a href="https://arxiv.org/abs/2502.05167">NoLiMa</a>、<a href="https://arxiv.org/abs/2402.04249">HarmBench</a>、<a href="https://arxiv.org/abs/2308.01263">XSTest</a>、<a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>。</li>
 <li>事实与校准：<a href="https://arxiv.org/abs/2411.04368">SimpleQA</a>、<a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a>。</li>
+<li>补充内容：<a href="https://arxiv.org/abs/2411.04872">FrontierMath</a>、<a href="https://arxiv.org/abs/2210.03057">MGSM</a>、<a href="https://arxiv.org/abs/2403.13787">RewardBench</a>、<a href="https://arxiv.org/abs/2510.04374">GDPval</a>、<a href="https://arxiv.org/abs/2503.14499">METR 时间跨度</a>。</li>
 </ul>
 </div>
 <div class="pager"><a href="llm-notes-11.html"><small>上一章</small>第 11 章　多模态大模型</a><a href="llm-notes-13.html"><small>下一章</small>第 13 章　多模态 benchmark 详解</a></div>

@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a class="here" href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-8-章-基础设施-怎样让一万张卡不闲着">第 8 章　基础设施：怎样让一万张卡不闲着</a></li><ul><li class="l2"><a href="#s-8-1-一张卡里发生了什么">8.1 一张卡里发生了什么</a></li><ul><li class="l3"><a href="#s-8-1-1-算术强度与-roofline">8.1.1 算术强度与 roofline</a></li></ul><li class="l2"><a href="#s-8-2-训练时显存花在哪">8.2 训练时显存花在哪</a></li><li class="l2"><a href="#s-8-3-怎样把训练切到很多张卡上">8.3 怎样把训练切到很多张卡上</a></li><ul><li class="l3"><a href="#s-8-3-1-先认识几种-对话方式">8.3.1 先认识几种“对话方式”</a></li><li class="l3"><a href="#s-8-3-2-数据并行-DP-每人一本完整的书-各做各的题">8.3.2 数据并行（DP）：每人一本完整的书，各做各的题</a></li><li class="l3"><a href="#s-8-3-3-ZeRO-与-FSDP-书拆开-每人保管几页">8.3.3 ZeRO 与 FSDP：书拆开，每人保管几页</a></li><li class="l3"><a href="#s-8-3-4-张量并行-TP-一道大题-几个人同时算">8.3.4 张量并行（TP）：一道大题，几个人同时算</a></li><li class="l3"><a href="#s-8-3-5-流水线并行-PP-工厂流水线">8.3.5 流水线并行（PP）：工厂流水线</a></li><li class="l3"><a href="#s-8-3-6-专家并行-EP-与上下文并行-CP">8.3.6 专家并行（EP）与上下文并行（CP）</a></li><li class="l3"><a href="#s-8-3-7-组合起来">8.3.7 组合起来</a></li></ul><li class="l2"><a href="#s-8-4-省显存的几个常用招数">8.4 省显存的几个常用招数</a></li><li class="l2"><a href="#s-8-5-一万张卡-坏卡是常态">8.5 一万张卡，坏卡是常态</a></li><li class="l2"><a href="#s-8-6-推理-把模型变成服务">8.6 推理：把模型变成服务</a></li><ul><li class="l3"><a href="#s-8-6-1-两个阶段-两种脾气">8.6.1 两个阶段，两种脾气</a></li><li class="l3"><a href="#s-8-6-2-连续批处理-公交车改成地铁">8.6.2 连续批处理：公交车改成地铁</a></li><li class="l3"><a href="#s-8-6-3-KV-缓存怎么管">8.6.3 KV 缓存怎么管</a></li><li class="l3"><a href="#s-8-6-4-量化-用更少的位存权重">8.6.4 量化：用更少的位存权重</a></li><li class="l3"><a href="#s-8-6-5-投机解码-小助手先写草稿">8.6.5 投机解码：小助手先写草稿</a></li><li class="l3"><a href="#s-8-6-6-其他常见优化">8.6.6 其他常见优化</a></li></ul><li class="l2"><a href="#s-8-7-软件与硬件的适配">8.7 软件与硬件的适配</a></li><li class="l2"><a href="#s-8-8-动手-验证三个-结果完全一样">8.8 动手：验证三个“结果完全一样”</a></li><li class="l2"><a href="#s-8-9-本章小结">8.9 本章小结</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a class="here" href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-8-章-基础设施-怎样让一万张卡不闲着">第 8 章　基础设施：怎样让一万张卡不闲着</a></li><ul><li class="l2"><a href="#s-8-1-一张卡里发生了什么">8.1 一张卡里发生了什么</a></li><ul><li class="l3"><a href="#s-8-1-1-算术强度与-roofline">8.1.1 算术强度与 roofline</a></li></ul><li class="l2"><a href="#s-8-2-训练时显存花在哪">8.2 训练时显存花在哪</a></li><li class="l2"><a href="#s-8-3-怎样把训练切到很多张卡上">8.3 怎样把训练切到很多张卡上</a></li><ul><li class="l3"><a href="#s-8-3-1-先认识几种-对话方式">8.3.1 先认识几种“对话方式”</a></li><li class="l3"><a href="#s-8-3-2-数据并行-DP-每人一本完整的书-各做各的题">8.3.2 数据并行（DP）：每人一本完整的书，各做各的题</a></li><li class="l3"><a href="#s-8-3-3-ZeRO-与-FSDP-书拆开-每人保管几页">8.3.3 ZeRO 与 FSDP：书拆开，每人保管几页</a></li><li class="l3"><a href="#s-8-3-4-张量并行-TP-一道大题-几个人同时算">8.3.4 张量并行（TP）：一道大题，几个人同时算</a></li><li class="l3"><a href="#s-8-3-5-流水线并行-PP-工厂流水线">8.3.5 流水线并行（PP）：工厂流水线</a></li><li class="l3"><a href="#s-8-3-6-专家并行-EP-与上下文并行-CP">8.3.6 专家并行（EP）与上下文并行（CP）</a></li><li class="l3"><a href="#s-8-3-7-组合起来">8.3.7 组合起来</a></li><li class="l3"><a href="#s-8-3-8-卡不在同一个机房怎么办">8.3.8 卡不在同一个机房怎么办</a></li></ul><li class="l2"><a href="#s-8-4-省显存的几个常用招数">8.4 省显存的几个常用招数</a></li><li class="l2"><a href="#s-8-5-一万张卡-坏卡是常态">8.5 一万张卡，坏卡是常态</a></li><li class="l2"><a href="#s-8-6-推理-把模型变成服务">8.6 推理：把模型变成服务</a></li><ul><li class="l3"><a href="#s-8-6-1-两个阶段-两种脾气">8.6.1 两个阶段，两种脾气</a></li><li class="l3"><a href="#s-8-6-2-连续批处理-公交车改成地铁">8.6.2 连续批处理：公交车改成地铁</a></li><li class="l3"><a href="#s-8-6-3-KV-缓存怎么管">8.6.3 KV 缓存怎么管</a></li><li class="l3"><a href="#s-8-6-4-量化-用更少的位存权重">8.6.4 量化：用更少的位存权重</a></li><li class="l3"><a href="#s-8-6-5-投机解码-小助手先写草稿">8.6.5 投机解码：小助手先写草稿</a></li><li class="l3"><a href="#s-8-6-6-其他常见优化">8.6.6 其他常见优化</a></li><li class="l3"><a href="#s-8-6-7-剪枝-把模型真正变小">8.6.7 剪枝：把模型真正变小</a></li><li class="l3"><a href="#s-8-6-8-手机和个人电脑">8.6.8 手机和个人电脑</a></li><li class="l3"><a href="#s-8-6-9-服务很多种需求">8.6.9 服务很多种需求</a></li></ul><li class="l2"><a href="#s-8-7-软件与硬件的适配">8.7 软件与硬件的适配</a></li><li class="l2"><a href="#s-8-8-动手-验证三个-结果完全一样">8.8 动手：验证三个“结果完全一样”</a></li><li class="l2"><a href="#s-8-9-本章小结">8.9 本章小结</a></li><li class="l2"><a href="#s-本章补充内容的来源">本章补充内容的来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-8-章-基础设施-怎样让一万张卡不闲着">第 8 章　基础设施：怎样让一万张卡不闲着</h1>
@@ -272,6 +274,8 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 </tbody>
 </table></div>
 <p>原则很简单：<strong>通信越频繁的，放得越近</strong>。Llama 3 405B 在训练 128K 长序列时，用了 8 路张量、16 路上下文、16 路流水线和 8 路数据并行，乘起来正好是 16384 张卡。</p>
+<h3 id="s-8-3-8-卡不在同一个机房怎么办">8.3.8 卡不在同一个机房怎么办</h3>
+<p>以上方法都假定网络极快。若几个机房相距千里，每一步都同步梯度就不现实了。<strong>DiLoCo</strong> 的办法是：每个机房各自训练几百步，再交换一次<strong>权重的变化量</strong>，把它当作一个“大梯度”，用外层的优化器更新。论文在 8 组机器上做到与全同步训练效果相当，而通信次数减少了 500 倍。它与联邦学习同源，适合把分散的算力拼在一起；代价是训练行为更复杂，规模很大时仍在探索。</p>
 <h2 id="s-8-4-省显存的几个常用招数">8.4 省显存的几个常用招数</h2>
 <ul>
 <li><strong>梯度检查点</strong>（激活重算）：前向时只保存每层的入口，反向用到时再重算中间结果。大约多花三分之一的计算，激活显存降到十几分之一。</li>
@@ -403,6 +407,20 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>结构化输出</strong>：需要 JSON 时，每一步都把不合语法的词的概率设为 0，保证格式一定正确。</li>
 <li><strong>算子融合与编译</strong>：把很多小操作合成一个大操作，减少启动开销。</li>
 </ul>
+<h3 id="s-8-6-7-剪枝-把模型真正变小">8.6.7 剪枝：把模型真正变小</h3>
+<p>量化是每个数少用几位，剪枝是干脆去掉一些数：</p>
+<ul>
+<li><strong>非结构化剪枝</strong>：把不重要的单个权重设为 0。<strong>SparseGPT</strong> 可以在不重新训练的情况下，去掉至少一半的权重而精度损失很小；<strong>Wanda</strong> 更简单，按“权重大小 × 对应输入的大小”来判断是否重要。问题在于零散的 0 在 GPU 上几乎不能加速。</li>
+<li><strong>结构化剪枝</strong>：整个注意力头、整个神经元或整层去掉。真正变快，但伤害更大，需要再训练来恢复。</li>
+</ul>
+<p>实践中效果好的做法是<strong>先剪枝，再蒸馏</strong>：Minitron 从大模型上剪出小模型，再用大模型当老师教它（<a href="llm-notes-09.html">第 9 章</a>），只需要从头训练不到 3% 的数据量，就能得到同尺寸中很有竞争力的小模型。</p>
+<h3 id="s-8-6-8-手机和个人电脑">8.6.8 手机和个人电脑</h3>
+<p>端侧的瓶颈几乎总是<strong>内存带宽和容量</strong>，不是算力。一个 80 亿参数的模型压成 4 位约 4 到 5 GB，每写一个词都要把它读一遍；内存带宽是 100 GB/s 时，上限就是每秒二十来个词。所以端侧爱用小模型、MoE（每个词只读一小部分）、4 位量化和投机解码。常见的模型文件格式是 GGUF，由 llama.cpp 使用。</p>
+<h3 id="s-8-6-9-服务很多种需求">8.6.9 服务很多种需求</h3>
+<ul>
+<li><strong>一个底座，许多 LoRA</strong>：几百个客户各有自己的 LoRA，底座只加载一份，同一批里的不同请求各自加上自己的小矩阵，不必为每个客户单独占一张卡。</li>
+<li><strong>模型路由与级联</strong>：先用一个便宜的模型判断难度，简单的自己答，难的再交给大模型。关键在于判断要准，否则省下的钱会以错误答案的形式还回去。</li>
+</ul>
 <h2 id="s-8-7-软件与硬件的适配">8.7 软件与硬件的适配</h2>
 <div class="admonition concept">
 <p class="admonition-title"><span class="tag">概念</span>软件栈，从上到下</p>
@@ -476,6 +494,12 @@ print(&quot;草稿接受率&quot;, round(ok.float().mean().item(), 3), &quot; �
 </details>
 </div>
 <p><strong>接着读</strong>：<a href="llama3.html#s-3-3-%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD-%E6%89%A9%E5%B1%95%E4%B8%8E%E6%95%88%E7%8E%87">Llama 3 第 3.3 节</a>、<a href="minimax-m4.html#s-3-%E9%80%9A%E7%94%A8%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD">MiniMax-M4 第 3 章</a>、<a href="flashattention.html">FlashAttention</a>、<a href="deepseek-v3.html#s-3-%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD">DeepSeek-V3 第 3 节</a>。</p>
+<div class="refs">
+<h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>、<a href="https://arxiv.org/abs/2301.00774">SparseGPT</a>、<a href="https://arxiv.org/abs/2306.11695">Wanda</a>、<a href="https://arxiv.org/abs/2407.14679">Minitron</a>。</li>
+</ul>
+</div>
 <div class="pager"><a href="llm-notes-07.html"><small>上一章</small>第 7 章　缩放定律、预训练与长上下文</a><a href="llm-notes-09.html"><small>下一章</small>第 9 章　监督微调、LoRA 与蒸馏</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>

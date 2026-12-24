@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a class="here" href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-5-章-混合专家-MoE-参数很多-每次只用一点">第 5 章　混合专家 MoE：参数很多，每次只用一点</a></li><ul><li class="l2"><a href="#s-5-1-核心想法">5.1 核心想法</a></li><li class="l2"><a href="#s-5-2-为什么能省-算一笔账">5.2 为什么能省：算一笔账</a></li><li class="l2"><a href="#s-5-3-演化史-每一代解决了什么">5.3 演化史：每一代解决了什么</a></li><ul><li class="l3"><a href="#s-5-3-1-细粒度专家-把大科室拆成小科室">5.3.1 细粒度专家：把大科室拆成小科室</a></li><li class="l3"><a href="#s-5-3-2-共享专家-公共知识别重复学">5.3.2 共享专家：公共知识别重复学</a></li><li class="l3"><a href="#s-5-3-3-几种变体">5.3.3 几种变体</a></li></ul><li class="l2"><a href="#s-5-4-最大的麻烦-负载均衡">5.4 最大的麻烦：负载均衡</a></li><ul><li class="l3"><a href="#s-5-4-1-辅助损失-用罚款促进公平">5.4.1 辅助损失：用罚款促进公平</a></li><li class="l3"><a href="#s-5-4-2-无辅助损失-只调门槛-不动真心">5.4.2 无辅助损失：只调门槛，不动真心</a></li><li class="l3"><a href="#s-5-4-3-其他办法">5.4.3 其他办法</a></li><li class="l3"><a href="#s-5-4-4-怎么选">5.4.4 怎么选</a></li></ul><li class="l2"><a href="#s-5-5-专家住在哪-一个词的旅行">5.5 专家住在哪：一个词的旅行</a></li><li class="l2"><a href="#s-5-6-工程上还要注意什么">5.6 工程上还要注意什么</a></li><ul><li class="l3"><a href="#s-训练-MoE-时盯着看什么">训练 MoE 时盯着看什么</a></li><li class="l3"><a href="#s-动手写一个">动手写一个</a></li></ul><li class="l2"><a href="#s-5-7-本章小结">5.7 本章小结</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a class="here" href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-5-章-混合专家-MoE-参数很多-每次只用一点">第 5 章　混合专家 MoE：参数很多，每次只用一点</a></li><ul><li class="l2"><a href="#s-5-1-核心想法">5.1 核心想法</a></li><li class="l2"><a href="#s-5-2-为什么能省-算一笔账">5.2 为什么能省：算一笔账</a></li><li class="l2"><a href="#s-5-3-演化史-每一代解决了什么">5.3 演化史：每一代解决了什么</a></li><ul><li class="l3"><a href="#s-5-3-1-细粒度专家-把大科室拆成小科室">5.3.1 细粒度专家：把大科室拆成小科室</a></li><li class="l3"><a href="#s-5-3-2-共享专家-公共知识别重复学">5.3.2 共享专家：公共知识别重复学</a></li><li class="l3"><a href="#s-5-3-3-几种变体">5.3.3 几种变体</a></li></ul><li class="l2"><a href="#s-5-4-最大的麻烦-负载均衡">5.4 最大的麻烦：负载均衡</a></li><ul><li class="l3"><a href="#s-5-4-1-辅助损失-用罚款促进公平">5.4.1 辅助损失：用罚款促进公平</a></li><li class="l3"><a href="#s-5-4-2-无辅助损失-只调门槛-不动真心">5.4.2 无辅助损失：只调门槛，不动真心</a></li><li class="l3"><a href="#s-5-4-3-其他办法">5.4.3 其他办法</a></li><li class="l3"><a href="#s-5-4-4-怎么选">5.4.4 怎么选</a></li></ul><li class="l2"><a href="#s-5-5-专家住在哪-一个词的旅行">5.5 专家住在哪：一个词的旅行</a></li><li class="l2"><a href="#s-5-6-工程上还要注意什么">5.6 工程上还要注意什么</a></li><ul><li class="l3"><a href="#s-训练-MoE-时盯着看什么">训练 MoE 时盯着看什么</a></li><li class="l3"><a href="#s-动手写一个">动手写一个</a></li></ul><li class="l2"><a href="#s-5-7-本章小结">5.7 本章小结</a></li><li class="l2"><a href="#s-本章补充内容的来源">本章补充内容的来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-5-章-混合专家-MoE-参数很多-每次只用一点">第 5 章　混合专家 MoE：参数很多，每次只用一点</h1>
@@ -191,11 +193,24 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <p>每个专家都要懂一点基础语法，于是大家重复学习同样的东西，浪费容量。DeepSeekMoE 的办法是专门设一两个<strong>共享专家</strong>，所有词都必须经过，负责公共知识，其余专家就能专注于各自的特长。</p>
 <h3 id="s-5-3-3-几种变体">5.3.3 几种变体</h3>
 <ul>
-<li><strong>稀疏升级</strong>（sparse upcycling）：不从零训练，而是拿一个已经训好的稠密模型，把它的 FFN 复制 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 份当作初始专家，加上路由器继续训练。起点高、省算力，但专家们一开始一模一样，需要一段时间才能分化。</li>
-<li><strong>稠密与稀疏并联</strong>：保留一个普通 FFN，旁边再并联一组专家，两者相加。共享专家可以看成它的一个特例。</li>
-<li><strong>混合深度</strong>（Mixture-of-Depths）：不选“去哪个专家”，而是选“这一层要不要算”。简单的词直接从残差连接跳过去。</li>
-<li><strong>注意力也能路由</strong>：<a href="llm-notes-04.html">第 4 章</a>讲的 MoBA、MSA 用“给块打分、选前几块”的方式做稀疏注意力，和 MoE 是同一个思想，只是选的对象从专家变成了上下文。</li>
-<li><strong>多模态 MoE</strong>：图像 token 和文字 token 的分布差别很大。可以给每种模态分配专属专家，互不干扰；也可以共用一组专家，但用不同的路由规则。后一种让两种模态共享知识，参数利用率更高。</li>
+<li>
+<p><strong>稀疏升级</strong>（sparse upcycling）：不从零训练，而是拿一个已经训好的稠密模型，把它的 FFN 复制 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 份当作初始专家，加上路由器继续训练。起点高、省算力，但专家们一开始一模一样，需要一段时间才能分化。</p>
+</li>
+<li>
+<p><strong>稠密与稀疏并联</strong>：保留一个普通 FFN，旁边再并联一组专家，两者相加。共享专家可以看成它的一个特例。</p>
+</li>
+<li>
+<p><strong>混合深度</strong>（Mixture-of-Depths）：不选“去哪个专家”，而是选“这一层要不要算”。简单的词直接从残差连接跳过去。</p>
+</li>
+<li>
+<p><strong>注意力也能路由</strong>：<a href="llm-notes-04.html">第 4 章</a>讲的 MoBA、MSA 用“给块打分、选前几块”的方式做稀疏注意力，和 MoE 是同一个思想，只是选的对象从专家变成了上下文。</p>
+</li>
+<li>
+<p><strong>多模态 MoE</strong>：图像 token 和文字 token 的分布差别很大。可以给每种模态分配专属专家，互不干扰；也可以共用一组专家，但用不同的路由规则。后一种让两种模态共享知识，参数利用率更高。</p>
+</li>
+<li>
+<p><strong>条件记忆</strong>（Engram，2026）：MoE 是“有条件地计算”，它补上“有条件地查表”。固定搭配和人名这类知识，本来不必动用好几层网络去推算，直接按相邻的几个词查一张大表即可。论文发现，在总参数不变时，分一部分参数给查表，比全部用于专家更好，但也不能太多。</p>
+</li>
 </ul>
 <h2 id="s-5-4-最大的麻烦-负载均衡">5.4 最大的麻烦：负载均衡</h2>
 <p>如果放任不管，训练很快就会出现<strong>强者愈强</strong>：某个专家碰巧早期学得好一点，路由器就更爱选它；它得到更多训练，变得更好，于是更受欢迎。最后几个专家累死，其他专家从来没被训练过，叫<strong>路由坍缩</strong>。</p>
@@ -374,6 +389,12 @@ for step in range(61):
 </details>
 </div>
 <p><strong>接着读</strong>：<a href="mixtral.html">Mixtral 译文</a>、<a href="deepseek-v2.html#s-2-2-DeepSeekMoE-%E4%BB%A5%E7%BB%8F%E6%B5%8E%E7%9A%84%E6%88%90%E6%9C%AC%E8%AE%AD%E7%BB%83%E5%BC%BA%E5%A4%A7%E7%9A%84%E6%A8%A1%E5%9E%8B">DeepSeek-V2 第 2.2 节</a>、<a href="deepseek-v3.html#s-2-%E6%9E%B6%E6%9E%84">DeepSeek-V3 第 2 节</a>。</p>
+<div class="refs">
+<h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2601.07372">条件记忆 Engram</a>。</li>
+</ul>
+</div>
 <div class="pager"><a href="llm-notes-04.html"><small>上一章</small>第 4 章　注意力机制全家福</a><a href="llm-notes-06.html"><small>下一章</small>第 6 章　梯度下降与优化器</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>

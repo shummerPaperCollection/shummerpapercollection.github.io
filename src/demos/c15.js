@@ -1,0 +1,22 @@
+DEMO['rag'] = el => {
+  const DOC = '年假规定：入职满一年的员工每年享有十天带薪年假，满五年后增加到十五天。当年没有休完的年假，最多可以结转五天到下一年，结转部分必须在三月底之前使用，过期作废。请假流程：三天以内由直属主管批准，超过三天还需要部门负责人批准。病假规定：病假需要提交医院证明，每年前十天发全额工资，之后按百分之六十发放。报销规定：出差的交通费和住宿费凭发票报销，住宿标准为一线城市每晚六百元，其他城市每晚四百元。发票必须在出差结束后三十天内提交，逾期需要说明原因。餐费不需要发票，按每天一百元发放补贴。设备规定：员工可以申请一台笔记本电脑和一台显示器，使用满四年可以更换。电脑丢失应当在二十四小时内报告信息安全部门。居家办公：每周最多两天，需要提前一天在系统中登记，试用期员工不适用。';
+  const Q = { a: ['没休完的年假能留到明年吗？什么时候之前用掉？', '最多可以结转五天到下一年，结转部分必须在三月底之前使用'], b: ['去上海出差，住宿一晚最多报多少？', '住宿标准为一线城市每晚六百元'], c: ['笔记本电脑丢了怎么办？', '电脑丢失应当在二十四小时内报告信息安全部门'], d: ['新人可以在家上班吗？', '每周最多两天，需要提前一天在系统中登记，试用期员工不适用'] };
+  let size = 60, ov = 0, k = 2, q = 'a'; const box = h('div'), say = h('p', { class: 'say' });
+  const grams = t => { const c = t.replace(/[，。：？、\s]/g, ' '), g = []; for (let i = 0; i < c.length - 1; i++) if (c[i] !== ' ' && c[i + 1] !== ' ') g.push(c.slice(i, i + 2)); return g; };
+  const draw = () => {
+    const C = []; const step = Math.max(10, size - Math.round(size * ov)); for (let i = 0; i < DOC.length; i += step) { C.push([i, DOC.slice(i, i + size)]); if (i + size >= DOC.length) break; }
+    const G = C.map(c => grams(c[1])), avg = G.reduce((s, g) => s + g.length, 0) / G.length, qs = [...new Set(grams(Q[q][0]))];
+    const sc = G.map(g => qs.reduce((s, w) => { const f = g.filter(x => x === w).length, n = G.filter(x => x.includes(w)).length; return f ? s + Math.log(1 + (C.length - n + .5) / (n + .5)) * f * 2.5 / (f + 1.5 * (.25 + .75 * g.length / avg)) : s; }, 0));
+    const ord = sc.map((s, i) => [s, i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, k).map(x => x[1]), a0 = DOC.indexOf(Q[q][1]), a1 = a0 + Q[q][1].length, cov = new Set(); ord.forEach(i => { for (let j = C[i][0]; j < C[i][0] + C[i][1].length; j++) if (j >= a0 && j < a1) cov.add(j); });
+    const pct = cov.size / (a1 - a0), whole = ord.some(i => C[i][0] <= a0 && C[i][0] + C[i][1].length >= a1), mx = Math.max(...sc, 1e-9);
+    box.replaceChildren(...C.map(([s0, t], i) => { const on = ord.includes(i), p = h('span'); for (let j = 0; j < t.length;) { const hit = s0 + j >= a0 && s0 + j < a1; let e = j; while (e < t.length && (s0 + e >= a0 && s0 + e < a1) === hit) e++; p.append(hit ? h('b', { style: 'color:var(--s3)' }, t.slice(j, e)) : t.slice(j, e)); j = e; } return h('div', { style: `border:1px solid ${on ? 'var(--s1)' : 'var(--line)'};border-left-width:${on ? 5 : 1}px;border-radius:6px;padding:6px 10px;margin:5px 0;font-size:13.5px;line-height:1.6;opacity:${on ? 1 : .6}` }, h('div', { class: 'mut', style: 'font-size:12px' }, `第 ${i + 1} 块 · 得分 ${sc[i].toFixed(1)}${on ? ' · 第 ' + (ord.indexOf(i) + 1) + ' 名，送给模型' : ''}`), p); }));
+    say.innerHTML = `切成 ${C.length} 块，送给模型 ${ord.reduce((s, i) => s + C[i][1].length, 0)} 个字。答案（绿色加粗）${whole ? '<b>完整地落在同一块里</b>，模型很容易答对。' : pct === 1 ? '<b>被切成了几段</b>，好在都检索到了。' : pct > 0 ? `<b>只拿到了 ${Math.round(pct * 100)}%</b>，模型很可能答错或答漏。` : '<b>没有检索到</b>。再强的模型也答不出来。'}`;
+  };
+  el.append(row(select('问题', Object.entries(Q).map(([a, b]) => [a, b[0]]), q, v => { q = v; draw(); })), row(slider('每块字数', 20, 160, 10, size, v => { size = v; draw(); }), slider('重叠', 0, .5, .1, ov, v => { ov = v; draw(); }, v => Math.round(v * 100) + '%'), slider('取前几块', 1, 5, 1, k, v => { k = v; draw(); })), say, h('div', { style: 'max-height:380px;overflow:auto' }, box), h('p', { class: 'mut', style: 'margin:4px 0 0' }, '用相邻两个字作为“词”，按正文的 BM25 公式实时计算。')); draw();
+};
+DEMO['rrf'] = el => {
+  const D = [['错误码 E1042 的处理步骤', 1, 5], ['设备无法开机的常见原因', 4, 3], ['E1042：电源模块过热', 2, 1], ['如何清洁设备外壳', 6, 6], ['过热保护与自动断电', 5, 2], ['错误码总表', 3, 4]];
+  let K = 60, w = .5; const box = h('div', { class: 'tw' }), say = h('p', { class: 'say' });
+  const draw = () => { const R = D.map(d => [...d, 2 * (1 - w) / (K + d[1]) + 2 * w / (K + d[2])]).sort((a, b) => b[3] - a[3]), m = R[0][3]; box.replaceChildren(h('table', {}, h('thead', {}, h('tr', {}, ['融合后', '文档', '关键词名次', '向量名次', '融合得分'].map(t => h('th', {}, t)))), h('tbody', {}, R.map((r, i) => h('tr', {}, h('td', { style: 'font-weight:700' }, i + 1), h('td', {}, r[0]), h('td', {}, r[1]), h('td', {}, r[2]), h('td', {}, h('span', { style: `display:inline-block;height:10px;border-radius:3px;background:var(--s1);width:${Math.round(90 * r[3] / m)}px;margin-right:8px` }), r[3].toFixed(4))))))); say.innerHTML = `问题：“机器报 E1042 然后自己关了”。关键词检索认准了编号，向量检索懂得“自己关了”等于“自动断电”。融合后第一名是 <b>${R[0][0]}</b>。`; };
+  el.append(row(slider('常数 k', 1, 100, 1, K, v => { K = v; draw(); }), slider('向量检索的权重', 0, 1, .1, w, v => { w = v; draw(); }, v => Math.round(v * 100) + '%')), box, say); draw();
+};

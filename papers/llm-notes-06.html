@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a class="here" href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-6-章-梯度下降与优化器-从-SGD-到-Muon">第 6 章　梯度下降与优化器：从 SGD 到 Muon</a></li><ul><li class="l2"><a href="#s-6-1-梯度下降-蒙着眼睛下山">6.1 梯度下降：蒙着眼睛下山</a></li><ul><li class="l3"><a href="#s-6-1-1-梯度从哪来-反向传播">6.1.1 梯度从哪来：反向传播</a></li></ul><li class="l2"><a href="#s-6-2-优化器家谱">6.2 优化器家谱</a></li><ul><li class="l3"><a href="#s-6-2-1-动量-给它惯性">6.2.1 动量：给它惯性</a></li><li class="l3"><a href="#s-6-2-2-自适应步长-AdaGrad-RMSProp">6.2.2 自适应步长：AdaGrad、RMSProp</a></li><li class="l3"><a href="#s-6-2-3-Adam-与-AdamW">6.2.3 Adam 与 AdamW</a></li><li class="l3"><a href="#s-6-2-4-Muon-把矩阵当矩阵看">6.2.4 Muon：把矩阵当矩阵看</a></li><li class="l3"><a href="#s-6-2-5-其他优化器速查">6.2.5 其他优化器速查</a></li></ul><li class="l2"><a href="#s-6-3-学习率调度-什么时候快-什么时候慢">6.3 学习率调度：什么时候快，什么时候慢</a></li><li class="l2"><a href="#s-6-4-批大小与梯度裁剪">6.4 批大小与梯度裁剪</a></li><li class="l2"><a href="#s-6-5-用多少位来算-数值精度">6.5 用多少位来算：数值精度</a></li><li class="l2"><a href="#s-6-6-初始化与超参数迁移">6.6 初始化与超参数迁移</a></li><li class="l2"><a href="#s-6-7-动手-20-行实现-AdamW-与-Muon">6.7 动手：20 行实现 AdamW 与 Muon</a></li><li class="l2"><a href="#s-6-8-把一切拼起来-一个完整的训练循环">6.8 把一切拼起来：一个完整的训练循环</a></li><ul><li class="l3"><a href="#s-看曲线诊断问题">看曲线诊断问题</a></li></ul><li class="l2"><a href="#s-6-9-本章小结">6.9 本章小结</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a class="here" href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-6-章-梯度下降与优化器-从-SGD-到-Muon">第 6 章　梯度下降与优化器：从 SGD 到 Muon</a></li><ul><li class="l2"><a href="#s-6-1-梯度下降-蒙着眼睛下山">6.1 梯度下降：蒙着眼睛下山</a></li><ul><li class="l3"><a href="#s-6-1-1-梯度从哪来-反向传播">6.1.1 梯度从哪来：反向传播</a></li></ul><li class="l2"><a href="#s-6-2-优化器家谱">6.2 优化器家谱</a></li><ul><li class="l3"><a href="#s-6-2-1-动量-给它惯性">6.2.1 动量：给它惯性</a></li><li class="l3"><a href="#s-6-2-2-自适应步长-AdaGrad-RMSProp">6.2.2 自适应步长：AdaGrad、RMSProp</a></li><li class="l3"><a href="#s-6-2-3-Adam-与-AdamW">6.2.3 Adam 与 AdamW</a></li><li class="l3"><a href="#s-6-2-4-Muon-把矩阵当矩阵看">6.2.4 Muon：把矩阵当矩阵看</a></li><li class="l3"><a href="#s-6-2-5-其他优化器速查">6.2.5 其他优化器速查</a></li></ul><li class="l2"><a href="#s-6-3-学习率调度-什么时候快-什么时候慢">6.3 学习率调度：什么时候快，什么时候慢</a></li><li class="l2"><a href="#s-6-4-批大小与梯度裁剪">6.4 批大小与梯度裁剪</a></li><li class="l2"><a href="#s-6-5-用多少位来算-数值精度">6.5 用多少位来算：数值精度</a></li><li class="l2"><a href="#s-6-6-初始化与超参数迁移">6.6 初始化与超参数迁移</a></li><ul><li class="l3"><a href="#s-过拟合-双下降与顿悟">过拟合、双下降与顿悟</a></li></ul><li class="l2"><a href="#s-6-7-动手-20-行实现-AdamW-与-Muon">6.7 动手：20 行实现 AdamW 与 Muon</a></li><li class="l2"><a href="#s-6-8-把一切拼起来-一个完整的训练循环">6.8 把一切拼起来：一个完整的训练循环</a></li><ul><li class="l3"><a href="#s-看曲线诊断问题">看曲线诊断问题</a></li></ul><li class="l2"><a href="#s-6-9-本章小结">6.9 本章小结</a></li><li class="l2"><a href="#s-本章补充内容的来源">本章补充内容的来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-6-章-梯度下降与优化器-从-SGD-到-Muon">第 6 章　梯度下降与优化器：从 SGD 到 Muon</h1>
@@ -443,6 +445,14 @@ s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span></span>。目标是让信号穿过每一层后，方差大致不变。</p>
 <p><strong>μP</strong>（最大更新参数化）：大模型只能训一次，没机会调学习率。如果在小模型上找到的最佳学习率，能直接用到大模型上就好了。直接照搬不行，因为网络变宽时，每层输出对学习率的敏感程度会变。μP 从理论上推出：宽度变化时，各类参数的初始化、学习率、输出缩放应当怎样按宽度调整，才能使最佳超参数保持不变。这样就能<strong>在小模型上调参，在大模型上直接用</strong>。</p>
+<h3 id="s-过拟合-双下降与顿悟">过拟合、双下降与顿悟</h3>
+<p>训练损失一直在降，不代表模型真的学会了。拿没见过的数据来测，才知道它是理解了还是背下了。</p>
+<ul>
+<li><strong>过拟合</strong>：训练损失继续下降，测试损失却开始上升。常见对策是增加数据、权重衰减、dropout、提前停止。预训练的数据多到大部分只看一遍，过拟合通常不明显，所以大模型预训练一般不用 dropout；<strong>微调数据少，才是过拟合的高发区</strong>。</li>
+<li><strong>双下降</strong>：传统观点认为模型越大越容易过拟合。实际观察到的是，随着模型变大，测试误差先降，在“刚好能背下全部训练数据”的规模附近升高，继续变大后<strong>又降下来</strong>。直觉是：刚好够用时，只有一种勉强的方式穿过所有数据点；参数充裕时，优化器可以在许多种方式中选到较平滑的一种。</li>
+<li><strong>顿悟</strong>（grokking）：在模运算这类小任务上，模型早早就把训练题全背对了，测试准确率却长期接近瞎猜；继续训练很久之后，测试准确率突然升到接近满分。权重衰减会让它更早出现：背诵需要较大的权重，规律更简洁，持续的“减肥”最终使规律胜出。</li>
+</ul>
+<p>顿悟主要出现在小数据、小任务的实验中，不要指望靠“多训练一会儿”来解决大模型的问题。</p>
 <h2 id="s-6-7-动手-20-行实现-AdamW-与-Muon">6.7 动手：20 行实现 AdamW 与 Muon</h2>
 <pre><code class="language-python">import torch
 
@@ -613,6 +623,12 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </details>
 </div>
 <p><strong>接着读</strong>：<a href="minimax-m4.html#s-2-3-Muon-%E4%BC%98%E5%8C%96%E5%99%A8">MiniMax-M4 第 2.3 节 Muon</a>、<a href="deepseek-v3.html#s-3-3-FP8-%E8%AE%AD%E7%BB%83">DeepSeek-V3 第 3.3 节 FP8 训练</a>。</p>
+<div class="refs">
+<h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1912.02292">双下降</a>、<a href="https://arxiv.org/abs/2201.02177">顿悟</a>。</li>
+</ul>
+</div>
 <div class="pager"><a href="llm-notes-05.html"><small>上一章</small>第 5 章　混合专家 MoE</a><a href="llm-notes-07.html"><small>下一章</small>第 7 章　缩放定律、预训练与长上下文</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>

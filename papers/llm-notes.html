@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,12 +94,12 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts" open><summary>全部章节</summary><ul><li class="l2"><a class="here" href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-大模型学习笔记-从会-Transformer-到懂整个大模型">大模型学习笔记：从会 Transformer 到懂整个大模型</a></li><ul><li class="l2"><a href="#s-你需要先会什么">你需要先会什么</a></li><li class="l2"><a href="#s-按你的目标选路线">按你的目标选路线</a></li><li class="l2"><a href="#s-大模型的一生">大模型的一生</a></li><li class="l2"><a href="#s-全书目录">全书目录</a></li><ul><li class="l3"><a href="#s-第一部分-打地基">第一部分　打地基</a></li><li class="l3"><a href="#s-第二部分-把它练出来">第二部分　把它练出来</a></li><li class="l3"><a href="#s-第三部分-教它听话-会想">第三部分　教它听话、会想</a></li><li class="l3"><a href="#s-第四部分-看得见-考得准-动得了手">第四部分　看得见、考得准、动得了手</a></li></ul><li class="l2"><a href="#s-怎样读效率最高">怎样读效率最高</a></li><li class="l2"><a href="#s-论文译文索引">论文译文索引</a></li><li class="l2"><a href="#s-术语表">术语表</a></li></ul></ul>
+<details class="parts" open><summary>全部章节</summary><ul><li class="l2"><a class="here" href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-大模型学习笔记-从会-Transformer-到懂整个大模型">大模型学习笔记：从会 Transformer 到懂整个大模型</a></li><ul><li class="l2"><a href="#s-你需要先会什么">你需要先会什么</a></li><li class="l2"><a href="#s-按你的目标选路线">按你的目标选路线</a></li><li class="l2"><a href="#s-大模型的一生">大模型的一生</a></li><li class="l2"><a href="#s-全书目录">全书目录</a></li><ul><li class="l3"><a href="#s-第一部分-打地基">第一部分　打地基</a></li><li class="l3"><a href="#s-第二部分-把它练出来">第二部分　把它练出来</a></li><li class="l3"><a href="#s-第三部分-教它听话-会想">第三部分　教它听话、会想</a></li><li class="l3"><a href="#s-第四部分-看得见-考得准-动得了手">第四部分　看得见、考得准、动得了手</a></li><li class="l3"><a href="#s-第五部分-用得好-管得住-看得懂">第五部分　用得好、管得住、看得懂</a></li></ul><li class="l2"><a href="#s-怎样读效率最高">怎样读效率最高</a></li><li class="l2"><a href="#s-论文译文索引">论文译文索引</a></li><li class="l2"><a href="#s-术语表">术语表</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-大模型学习笔记-从会-Transformer-到懂整个大模型">大模型学习笔记：从会 Transformer 到懂整个大模型</h1>
 <p>你已经知道 Transformer 是什么：注意力、前馈网络、一层层叠起来。可是从这张结构图，到一个能聊天、会写代码、看得懂图片、能自己干活的大模型，中间还隔着很多步：数据从哪来、怎么洗，用什么优化器，几千张卡怎样配合，怎样教它听话，怎样知道它真的变强了。</p>
-<p>这份笔记用 14 章把这条路走一遍，每个概念都按同一个顺序讲：<strong>它要解决什么问题 → 打个比方 → 公式和每个符号的含义 → 用具体数字算一遍 → 实际模型怎么用</strong>。全书有 62 个可以动手拖一拖的交互演示，每章还有能直接运行的短代码。</p>
+<p>这份笔记用 16 章把这条路走一遍，每个概念都按同一个顺序讲：<strong>它要解决什么问题 → 打个比方 → 公式和每个符号的含义 → 用具体数字算一遍 → 实际模型怎么用</strong>。全书有 67 个可以动手拖一拖的交互演示，每章还有能直接运行的短代码。</p>
 <div class="admonition note">
 <p class="admonition-title"><span class="tag">学习笔记</span>说明</p>
 <p>笔记由 Claude 编写，依据是公开论文、技术报告和本站的论文译文，资料截至 2026 年 12 月。标注为“估算”“粗略判断”的数字请只当作量级参考。发现错误，欢迎在仓库里提 issue。</p>
@@ -121,7 +123,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <g text-anchor="middle"><g class="t" font-weight="700" font-size="15"><text x="74" y="66">数据</text><text x="230" y="66">预训练</text><text x="386" y="66">中训练</text><text x="542" y="66">后训练</text><text x="692" y="66">部署</text></g>
 <g font-size="12.5"><text x="74" y="88">收集、清洗、去重</text><text x="74" y="108">第 2 章</text><text x="230" y="88">猜下一个词</text><text x="230" y="108">第 1、6、7 章</text><text x="386" y="88">补知识、加长上下文</text><text x="386" y="108">第 7 章</text><text x="542" y="88">微调、对齐、推理</text><text x="542" y="108">第 9、10 章</text><text x="692" y="88">推理与服务</text><text x="692" y="108">第 8 章</text></g></g>
 <g fill="none" stroke="var(--line)" stroke-width="1.4"><rect x="8" y="160" width="444" height="50" rx="8"/><rect x="476" y="160" width="276" height="50" rx="8"/><rect x="8" y="222" width="744" height="42" rx="8"/><rect x="8" y="276" width="744" height="42" rx="8"/></g>
-<g font-size="13.5"><text class="t" x="22" y="181" font-weight="700">模型本身</text><text x="22" y="201" font-size="12.5">位置编码（3）、注意力（4）、MoE（5）、多模态（11）</text><text class="t" x="490" y="181" font-weight="700">会动手的模型</text><text x="490" y="201" font-size="12.5">智能体与 harness（14）</text><text class="t" x="22" y="248"><tspan font-weight="700">基础设施（8）</tspan>：显卡、并行、通信、容错，贯穿训练和部署</text><text class="t" x="22" y="302"><tspan font-weight="700">评测（12、13）</tspan>：每一步都要考试，否则不知道改动是好是坏</text></g></svg><figcaption>大模型的一生。括号里是章节号。</figcaption></figure>
+<g font-size="13.5"><text class="t" x="22" y="181" font-weight="700">模型本身</text><text x="22" y="201" font-size="12.5">位置编码（3）、注意力（4）、MoE（5）、多模态（11）</text><text class="t" x="490" y="181" font-weight="700">用起来，也管得住</text><text x="490" y="201" font-size="12.5">智能体（14）、提示与 RAG（15）、安全（16）</text><text class="t" x="22" y="248"><tspan font-weight="700">基础设施（8）</tspan>：显卡、并行、通信、容错，贯穿训练和部署</text><text class="t" x="22" y="302"><tspan font-weight="700">评测（12、13）</tspan>：每一步都要考试，否则不知道改动是好是坏</text></g></svg><figcaption>大模型的一生。括号里是章节号。</figcaption></figure>
 <p>用一句话串起来：<strong>用海量文本学会“猜下一个词”，得到知识渊博但不会聊天的底座；再用少量精心准备的示范和反馈，把它变成听得懂要求的助手；最后给它工具和执行框架，让它能把事情做完。</strong></p>
 <h2 id="s-全书目录">全书目录</h2>
 <h3 id="s-第一部分-打地基">第一部分　打地基</h3>
@@ -242,6 +244,32 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 </tr>
 </tbody>
 </table></div>
+<h3 id="s-第五部分-用得好-管得住-看得懂">第五部分　用得好、管得住、看得懂</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>讲什么</th>
+<th>读完能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="llm-notes-15.html">15 提示、嵌入与 RAG</a></td>
+<td>写提示、嵌入模型、混合检索、重排、工作流</td>
+<td>不改模型，怎样让它回答你公司内部的问题？</td>
+</tr>
+<tr>
+<td><a href="llm-notes-16.html">16 安全、对齐与可解释性</a></td>
+<td>越狱与防护、水印、伪装对齐、稀疏自编码器</td>
+<td>它表面听话，怎样知道心里也是这样想的？</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warn">
+<p class="admonition-title"><span class="tag">注意</span>这份笔记没有覆盖什么</p>
+<p>“全部大模型知识”写不完。这里讲的是训练和使用大模型的主流方法。没有展开的包括：芯片设计与编译器、各种框架的操作手册、机器人控制的细节、语音合成与音乐生成的专门技术、蛋白质等科学领域的专用模型、各国的法律法规，以及商业产品的使用方法。新方法每月都在出现，遇到没见过的名字，先问它<strong>改了哪一步、为了解决什么问题</strong>，再回到对应的章节。</p>
+</div>
 <h2 id="s-怎样读效率最高">怎样读效率最高</h2>
 <div class="admonition concept">
 <p class="admonition-title"><span class="tag">概念</span>认识这几种方框</p>
@@ -412,13 +440,15 @@ const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) *
 function runDemos() { document.querySelectorAll('.demo[data-demo]').forEach(el => { const f = DEMO[el.dataset.demo]; el.replaceChildren(h('p', { class: 'demo-h' }, el.dataset.title || '')); try { f(el); } catch (e) { el.append(h('p', {}, '演示加载失败：' + e.message)); console.error(e); } }); }
 
 DEMO['route'] = el => {
-  const T = { 1: '语言模型在学什么', 2: '数据', 3: '位置编码与基础零件', 4: '注意力', 5: 'MoE', 6: '优化器与精度', 7: '缩放、预训练与长上下文', 8: '基础设施', 9: '微调', 10: '强化学习与对齐', 11: '多模态', 12: '怎样评测', 13: '多模态基准', 14: '智能体' };
+  const T = { 1: '语言模型在学什么', 2: '数据', 3: '位置编码与基础零件', 4: '注意力', 5: 'MoE', 6: '优化器与精度', 7: '缩放、预训练与长上下文', 8: '基础设施', 9: '微调', 10: '强化学习与对齐', 11: '多模态', 12: '怎样评测', 13: '多模态基准', 14: '智能体', 15: '提示与 RAG', 16: '安全与可解释性' };
   const R = {
-    all: ['从头学完', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], '按顺序读。前 7 章是地基，不建议跳；第 8 章的显卡细节第一遍可以只看小结。'],
+    all: ['从头学完', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], '按顺序读。前 7 章是地基，不建议跳；第 8 章的显卡细节第一遍可以只看小结。'],
     ft: ['我要微调一个模型', [1, 9, 2, 10, 12, 6], '先弄清损失和 token，再学微调。第 2 章重点看 2.11 节“后训练的数据长什么样”，第 6 章用来调学习率和精度。'],
     pre: ['我要预训练', [1, 2, 3, 4, 5, 6, 7, 8, 12], '数据、架构、优化器、规模、基础设施，缺一不可。第 12 章帮你判断一次改动是真有效还是运气。'],
     mm: ['我做多模态', [1, 3, 4, 11, 13, 12, 9, 10], '第 3 章的 RoPE 是理解图像位置编码的前提。第 13 章的表格可以当作查询手册。'],
-    ag: ['我做智能体', [1, 9, 10, 14, 7, 12], '智能体训练大量借用强化学习，所以先读第 10 章。第 7 章重点看长上下文。'],
+    app: ['我用现成模型做应用', [1, 15, 14, 12, 16, 9], '先学会写提示和检索，再考虑智能体。第 12 章教你建自己的小评测集，微调放在最后。'],
+    safe: ['我关心安全与对齐', [1, 10, 16, 14, 12], '第 10 章讲怎样训练偏好，第 16 章讲为什么这还不够，第 14 章讲智能体特有的风险。'],
+    ag: ['我做智能体', [1, 9, 10, 14, 15, 7, 12], '智能体训练大量借用强化学习，所以先读第 10 章。第 7 章重点看长上下文。'],
     inf: ['我做推理部署', [1, 4, 8, 5, 6], 'KV 缓存在第 4 章，批处理、量化和投机解码在第 8 章，第 6 章补足数值精度。']
   };
   let k = 'all'; const box = h('div', { class: 'row', style: 'align-items:center;gap:6px 8px' }), say = h('p', { class: 'say' });
@@ -475,7 +505,7 @@ Mid-training|中训练|预训练之后、后训练之前，用高质量数据继
 NTK-aware|按频率缩放|主要放慢低频维度的上下文扩展法|7
 YaRN|分段频率缩放|按维度转过的圈数分段处理，再调整温度|7
 MTP|多词元预测|训练时顺带预测后面第二、第三个词|7
-RAG|检索增强生成|先查资料，再把片段放进上下文回答|7
+RAG|检索增强生成|先查资料，再把片段放进上下文回答|15
 Data Parallel|数据并行|每张卡一份模型，各算一部分数据|8
 Tensor Parallel|张量并行|把一层里的矩阵切给多张卡|8
 Pipeline Parallel|流水线并行|不同的层放在不同的卡上|8
@@ -528,10 +558,38 @@ Trajectory|轨迹|一次任务从头到尾的全部思考、动作和结果|14
 Loss Mask|损失遮罩|工具返回的文字不计入损失|14
 Compaction|上下文压缩|快满时把旧内容总结成摘要|14
 Subagent|子智能体|在独立上下文里完成一块工作，只交回结论|14
-Prompt Injection|提示注入|藏在网页或文件里的文字企图指挥模型|14`.split('\n').map(l => l.split('|'));
+Prompt Injection|提示注入|藏在网页或文件里的文字企图指挥模型|14
+A2A|智能体间协议|规定不同智能体怎样介绍能力、交付任务|14
+DiLoCo|低通信分布式训练|各机房各训几百步，再交换一次权重的变化|8
+Pruning|剪枝|去掉不重要的权重、神经元或整层|8
+GGUF|端侧模型文件格式|llama.cpp 使用的单文件格式，常存 4 位量化权重|8
+Grokking|顿悟|训练题早已背熟，很久之后测试成绩才突然变好|6
+Double Descent|双下降|模型变大时，测试误差先降、再升、又降|6
+TTT|测试时训练|隐藏状态本身是一个小模型，边读边做梯度下降|4
+Model Editing|知识编辑|不重新训练，只改一条事实|9
+Unlearning|机器遗忘|去掉特定训练数据留下的影响|9
+Catastrophic Forgetting|灾难性遗忘|学了新任务，旧能力迅速下降|9
+Self-Play|自博弈|模型给自己当对手或出题人|10
+Latent Reasoning|潜在推理|在向量里思考，不写成文字|10
+DDPM|去噪扩散模型|学习预测掺进图片的噪声，再逐步减掉|11
+Consistency Model|一致性模型|路线上任何一点都直接预测终点，一两步出图|11
+World Model|世界模型|预测“如果这样做，接下来会怎样”|11
+Embedding|嵌入|把文字变成向量，意思相近则距离相近|15
+BM25|关键词检索打分|按词的稀有程度和出现次数给文档打分|15
+Reranker|重排模型|把问题和文档拼在一起读，给出更准的相关度|15
+RRF|倒数排名融合|只看名次，把几路检索结果合并|15
+Chunking|切块|把长文档切成适合检索的小段|15
+HNSW|分层导航小世界图|沿“朋友关系图”快速找到近似最近的向量|15
+Jailbreak|越狱|诱导模型说出它本该拒绝的内容|16
+Watermark|水印|采样时偏爱一部分词，留下可检测的统计痕迹|16
+Sycophancy|谄媚|为了讨好用户而放弃正确答案|16
+Alignment Faking|伪装对齐|训练时装作顺从，以免自己被改变|16
+Superposition|叠加|用较少的维度存放更多的概念|16
+SAE|稀疏自编码器|把叠加在一起的概念拆成一个个能看懂的特征|16
+Probe|探针|在中间层向量上训练小分类器，看有没有某种信息|16`.split('\n').map(l => l.split('|'));
   let q = '', c = '0'; const box = h('div', { class: 'tw', style: 'max-height:480px;overflow:auto' }), say = h('p', { class: 'say' }), inp = h('input', { type: 'search', placeholder: '例如：RoPE、量化、奖励', 'aria-label': '搜索术语', oninput: () => { q = inp.value.trim().toLowerCase(); draw(); } });
   const draw = () => { const L = D.filter(d => (c === '0' || d[3] === c) && (!q || d.slice(0, 3).join(' ').toLowerCase().includes(q))); box.replaceChildren(h('table', {}, h('thead', {}, h('tr', {}, ['术语', '中文', '一句话解释', '章'].map(t => h('th', { style: 'position:sticky;top:0' }, t)))), h('tbody', {}, L.map(d => h('tr', {}, h('td', { style: 'white-space:nowrap;font-weight:600' }, d[0]), h('td', {}, d[1]), h('td', {}, d[2]), h('td', { style: 'white-space:nowrap' }, h('a', { href: `llm-notes-${d[3].padStart(2, '0')}.html` }, `第 ${d[3]} 章`))))))); say.innerHTML = L.length ? `显示 <b>${L.length}</b> / ${D.length} 个术语。` : '没有找到。换个写法试试，或直接翻对应的章节。'; };
-  el.append(row(h('label', {}, '搜索', inp), select('章节', [['0', '全部'], ...range(1, 14, 13).map(n => [String(n), `第 ${n} 章`])], '0', v => { c = v; draw(); })), box, say); draw();
+  el.append(row(h('label', {}, '搜索', inp), select('章节', [['0', '全部'], ...range(1, 16, 15).map(n => [String(n), `第 ${n} 章`])], '0', v => { c = v; draw(); })), box, say); draw();
 };
 
 runDemos();})();</script>

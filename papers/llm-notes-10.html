@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a class="here" href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-10-章-后训练-下-从人类偏好到自己练出推理能力">第 10 章　后训练（下）：从人类偏好到自己练出推理能力</a></li><ul><li class="l2"><a href="#s-10-1-把写作文看成一场游戏">10.1 把写作文看成一场游戏</a></li><li class="l2"><a href="#s-10-2-策略梯度-做得好的-以后多做">10.2 策略梯度：做得好的，以后多做</a></li><ul><li class="l3"><a href="#s-10-2-1-基线-和-平时水平-比">10.2.1 基线：和“平时水平”比</a></li><li class="l3"><a href="#s-10-2-2-优势怎么估-GAE">10.2.2 优势怎么估：GAE</a></li></ul><li class="l2"><a href="#s-10-3-PPO-一步别迈太大">10.3 PPO：一步别迈太大</a></li><li class="l2"><a href="#s-10-4-RLHF-让人类偏好变成分数">10.4 RLHF：让人类偏好变成分数</a></li><ul><li class="l3"><a href="#s-10-4-1-奖励模型">10.4.1 奖励模型</a></li><li class="l3"><a href="#s-10-4-2-一根绳子-KL-惩罚">10.4.2 一根绳子：KL 惩罚</a></li><li class="l3"><a href="#s-10-4-3-让-AI-来当评委-RLAIF-与宪法-AI">10.4.3 让 AI 来当评委：RLAIF 与宪法 AI</a></li></ul><li class="l2"><a href="#s-10-5-DPO-不要奖励模型行不行">10.5 DPO：不要奖励模型行不行</a></li><ul><li class="l3"><a href="#s-10-5-1-DPO-家族">10.5.1 DPO 家族</a></li></ul><li class="l2"><a href="#s-10-6-RLVR-与-GRPO-对错分明时-自己练">10.6 RLVR 与 GRPO：对错分明时，自己练</a></li><ul><li class="l3"><a href="#s-10-6-1-GRPO-和自己的平均水平比">10.6.1 GRPO：和自己的平均水平比</a></li><li class="l3"><a href="#s-10-6-2-后来的改进">10.6.2 后来的改进</a></li></ul><li class="l2"><a href="#s-10-7-推理模型-学会-多想一会儿">10.7 推理模型：学会“多想一会儿”</a></li><ul><li class="l3"><a href="#s-10-7-1-不训练-先看推理时能做什么">10.7.1 不训练，先看推理时能做什么</a></li><li class="l3"><a href="#s-10-7-2-把-多想-练进模型">10.7.2 把“多想”练进模型</a></li><li class="l3"><a href="#s-10-7-3-过程奖励还是结果奖励">10.7.3 过程奖励还是结果奖励</a></li><li class="l3"><a href="#s-10-7-4-想多久才合适">10.7.4 想多久才合适</a></li></ul><li class="l2"><a href="#s-10-8-把很多专家合成一个-同策略蒸馏">10.8 把很多专家合成一个：同策略蒸馏</a></li><li class="l2"><a href="#s-10-9-强化学习的工程难点">10.9 强化学习的工程难点</a></li><li class="l2"><a href="#s-10-10-安全对齐">10.10 安全对齐</a></li><li class="l2"><a href="#s-10-11-动手-三种方法走到同一个终点">10.11 动手：三种方法走到同一个终点</a></li><li class="l2"><a href="#s-10-12-本章小结">10.12 本章小结</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a class="here" href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-10-章-后训练-下-从人类偏好到自己练出推理能力">第 10 章　后训练（下）：从人类偏好到自己练出推理能力</a></li><ul><li class="l2"><a href="#s-10-1-把写作文看成一场游戏">10.1 把写作文看成一场游戏</a></li><li class="l2"><a href="#s-10-2-策略梯度-做得好的-以后多做">10.2 策略梯度：做得好的，以后多做</a></li><ul><li class="l3"><a href="#s-10-2-1-基线-和-平时水平-比">10.2.1 基线：和“平时水平”比</a></li><li class="l3"><a href="#s-10-2-2-优势怎么估-GAE">10.2.2 优势怎么估：GAE</a></li></ul><li class="l2"><a href="#s-10-3-PPO-一步别迈太大">10.3 PPO：一步别迈太大</a></li><li class="l2"><a href="#s-10-4-RLHF-让人类偏好变成分数">10.4 RLHF：让人类偏好变成分数</a></li><ul><li class="l3"><a href="#s-10-4-1-奖励模型">10.4.1 奖励模型</a></li><li class="l3"><a href="#s-10-4-2-一根绳子-KL-惩罚">10.4.2 一根绳子：KL 惩罚</a></li><li class="l3"><a href="#s-10-4-3-让-AI-来当评委-RLAIF-与宪法-AI">10.4.3 让 AI 来当评委：RLAIF 与宪法 AI</a></li></ul><li class="l2"><a href="#s-10-5-DPO-不要奖励模型行不行">10.5 DPO：不要奖励模型行不行</a></li><ul><li class="l3"><a href="#s-10-5-1-DPO-家族">10.5.1 DPO 家族</a></li></ul><li class="l2"><a href="#s-10-6-RLVR-与-GRPO-对错分明时-自己练">10.6 RLVR 与 GRPO：对错分明时，自己练</a></li><ul><li class="l3"><a href="#s-10-6-1-GRPO-和自己的平均水平比">10.6.1 GRPO：和自己的平均水平比</a></li><li class="l3"><a href="#s-10-6-2-后来的改进">10.6.2 后来的改进</a></li><li class="l3"><a href="#s-10-6-3-两个还在争论的问题">10.6.3 两个还在争论的问题</a></li></ul><li class="l2"><a href="#s-10-7-推理模型-学会-多想一会儿">10.7 推理模型：学会“多想一会儿”</a></li><ul><li class="l3"><a href="#s-10-7-1-不训练-先看推理时能做什么">10.7.1 不训练，先看推理时能做什么</a></li><li class="l3"><a href="#s-10-7-2-把-多想-练进模型">10.7.2 把“多想”练进模型</a></li><li class="l3"><a href="#s-10-7-3-过程奖励还是结果奖励">10.7.3 过程奖励还是结果奖励</a></li><li class="l3"><a href="#s-10-7-4-想多久才合适">10.7.4 想多久才合适</a></li><li class="l3"><a href="#s-10-7-5-不写出来-也能想吗">10.7.5 不写出来，也能想吗</a></li></ul><li class="l2"><a href="#s-10-8-把很多专家合成一个-同策略蒸馏">10.8 把很多专家合成一个：同策略蒸馏</a></li><li class="l2"><a href="#s-10-9-强化学习的工程难点">10.9 强化学习的工程难点</a></li><li class="l2"><a href="#s-10-10-安全对齐">10.10 安全对齐</a></li><li class="l2"><a href="#s-10-11-动手-三种方法走到同一个终点">10.11 动手：三种方法走到同一个终点</a></li><li class="l2"><a href="#s-10-12-本章小结">10.12 本章小结</a></li><li class="l2"><a href="#s-本章补充内容的来源">本章补充内容的来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-10-章-后训练-下-从人类偏好到自己练出推理能力">第 10 章　后训练（下）：从人类偏好到自己练出推理能力</h1>
@@ -300,6 +302,14 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 </tbody>
 </table></div>
 <p>CISPO 与 PPO 的差别可以在上面的截断演示里切换对比，推导见 <a href="minimax-m4.html#s-6-2-%E9%A2%86%E5%9F%9F%E4%B8%93%E7%B2%BE%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">MiniMax-M4 第 6.2 节</a>。</p>
+<h3 id="s-10-6-3-两个还在争论的问题">10.6.3 两个还在争论的问题</h3>
+<p><strong>价值模型真的不需要了吗？</strong> GRPO 省掉它，是因为它难训练、占显存。但它能指出一条长解答从<strong>哪一步</strong>开始走偏，而组内平均只知道最终对错。<strong>VAPO</strong> 重新把价值模型用好：先单独预热、让 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span> 随长度变化、更重视早期的词，在同样条件下成绩超过了 DAPO。任务越长，这个优势可能越重要。</p>
+<p><strong>题目能不能自己出？</strong> 可验证的题目总会用完。<strong>自博弈</strong>让模型给自己当对手或出题人：</p>
+<ul>
+<li><strong>SPIN</strong>：让新版本的回答与上一版区分开，把人写的示范当作胜方、自己上一轮的回答当作负方，反复迭代，不需要新的标注。</li>
+<li><strong>Absolute Zero</strong>：同一个模型既出题又解题，题目是能运行的小程序，由解释器判定答案。出题人的奖励在题目“<strong>不太难也不太容易</strong>”时最高，于是难度会跟着自己的水平上升。</li>
+</ul>
+<p>围棋能靠自博弈超越人类，是因为胜负规则完全明确。自然语言任务没有这样的裁判，这是它难以照搬的根本原因。</p>
 <h2 id="s-10-7-推理模型-学会-多想一会儿">10.7 推理模型：学会“多想一会儿”</h2>
 <h3 id="s-10-7-1-不训练-先看推理时能做什么">10.7.1 不训练，先看推理时能做什么</h3>
 <ul>
@@ -327,6 +337,13 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <li><strong>长度惩罚</strong>：在答对的前提下，越短奖励越高。惩罚要等模型学会解题之后再加，否则它会学会随便猜一个答案。</li>
 <li><strong>思考预算</strong>：到了上限就强制结束思考，开始作答。</li>
 </ul>
+<h3 id="s-10-7-5-不写出来-也能想吗">10.7.5 不写出来，也能想吗</h3>
+<p>思维链要把每个想法都写成文字，又慢又受语言限制。<strong>潜在推理</strong>尝试在向量里思考：</p>
+<ul>
+<li><strong>Coconut</strong>：把最后一层的隐藏向量直接当作下一步的输入，不转换成文字，转几圈之后再开口回答。</li>
+<li><strong>循环深度</strong>：让同一组层反复运行，难题多转几圈。每写一个词可以思考得更深，上下文却不会变长。</li>
+</ul>
+<p>它们可能更高效，但有一个严重的代价：人再也看不到模型在想什么，思维链监控（<a href="llm-notes-16.html">第 16 章</a>）随之失效。目前仍处于研究阶段。</p>
 <h2 id="s-10-8-把很多专家合成一个-同策略蒸馏">10.8 把很多专家合成一个：同策略蒸馏</h2>
 <p>让一个模型同时练数学、代码、操作电脑，会互相拖累：有的任务一轮就结束，有的要几百轮，打分方式也不同。近期的做法是<strong>先分科，再合班</strong>：</p>
 <ol>
@@ -350,6 +367,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <li><strong>审慎对齐</strong>：把安全规范原文教给模型，让它在思考时主动对照规范推理，而不是死记“见到某个词就拒绝”。</li>
 <li><strong>外部护栏</strong>：在模型之外加输入、输出分类器，多一道防线。</li>
 </ul>
+<p>这里只是概要。越狱与防护、分类器的取舍、伪装对齐、可扩展监督和可解释性，见<a href="llm-notes-16.html">第 16 章</a>。</p>
 <p>三个目标常被概括为 <strong>3H</strong>：有用（helpful）、诚实（honest）、无害（harmless）。它们有时互相冲突，如何取舍是产品和伦理问题，不只是技术问题。</p>
 <h2 id="s-10-11-动手-三种方法走到同一个终点">10.11 动手：三种方法走到同一个终点</h2>
 <p>下面用一个只有 5 种回答的“玩具语言模型”，验证本章最重要的一条公式：带 KL 约束时，最优策略是 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1741em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">re</span><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span></span></span></span></span></span></span></span></span></span></span></span>。我们分别用策略梯度和 DPO 去逼近它。</p>
@@ -416,6 +434,12 @@ show(&quot;DPO&quot;, torch.softmax(w, 0))
 </details>
 </div>
 <p><strong>接着读</strong>：<a href="ppo.html">PPO</a> → <a href="instructgpt.html">InstructGPT</a> → <a href="dpo.html">DPO</a> → <a href="deepseekmath.html#s-4-%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">DeepSeekMath 第 4 节</a> → <a href="deepseek-r1.html">DeepSeek-R1</a> → <a href="minimax-m4.html#s-6-%E5%90%8E%E8%AE%AD%E7%BB%83">MiniMax-M4 第 6 章</a>。</p>
+<div class="refs">
+<h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2504.05118">VAPO</a>、<a href="https://arxiv.org/abs/2401.01335">SPIN</a>、<a href="https://arxiv.org/abs/2505.03335">Absolute Zero</a>、<a href="https://arxiv.org/abs/2412.06769">Coconut</a>、<a href="https://arxiv.org/abs/2502.05171">循环深度</a>。</li>
+</ul>
+</div>
 <div class="pager"><a href="llm-notes-09.html"><small>上一章</small>第 9 章　监督微调、LoRA 与蒸馏</a><a href="llm-notes-11.html"><small>下一章</small>第 11 章　多模态大模型</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>

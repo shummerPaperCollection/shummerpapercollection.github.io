@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a class="here" href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-14-章-智能体-让模型动手做事-并学会使用-harness">第 14 章　智能体：让模型动手做事，并学会使用 harness</a></li><ul><li class="l2"><a href="#s-14-1-从一问一答到循环">14.1 从一问一答到循环</a></li><li class="l2"><a href="#s-14-2-模型怎样-调用工具">14.2 模型怎样“调用工具”</a></li><ul><li class="l3"><a href="#s-14-2-1-本质仍是生成文字">14.2.1 本质仍是生成文字</a></li><li class="l3"><a href="#s-14-2-2-四种动作形式">14.2.2 四种动作形式</a></li><li class="l3"><a href="#s-14-2-3-MCP-工具的统一接口">14.2.3 MCP：工具的统一接口</a></li></ul><li class="l2"><a href="#s-14-3-harness-里有什么">14.3 harness 里有什么</a></li><ul><li class="l3"><a href="#s-14-3-1-最稀缺的资源是上下文">14.3.1 最稀缺的资源是上下文</a></li><li class="l3"><a href="#s-14-3-2-界面设计-给模型用的工具-要为模型设计">14.3.2 界面设计：给模型用的工具，要为模型设计</a></li></ul><li class="l2"><a href="#s-14-4-动手-五十行写一个最小-harness">14.4 动手：五十行写一个最小 harness</a></li><li class="l2"><a href="#s-14-5-为什么长任务这么难-错误会累积">14.5 为什么长任务这么难：错误会累积</a></li><li class="l2"><a href="#s-14-6-怎样训练智能体">14.6 怎样训练智能体</a></li><ul><li class="l3"><a href="#s-14-6-1-总路线">14.6.1 总路线</a></li><li class="l3"><a href="#s-14-6-2-任务的三要素">14.6.2 任务的三要素</a></li><li class="l3"><a href="#s-14-6-3-第一步-模仿成功的轨迹">14.6.3 第一步：模仿成功的轨迹</a></li><li class="l3"><a href="#s-14-6-4-第二步-在环境中强化学习">14.6.4 第二步：在环境中强化学习</a></li><li class="l3"><a href="#s-14-6-5-任务从哪里来">14.6.5 任务从哪里来</a></li><li class="l3"><a href="#s-14-6-6-智能体版的奖励作弊">14.6.6 智能体版的奖励作弊</a></li></ul><li class="l2"><a href="#s-14-7-训练模型使用-harness">14.7 训练模型使用 harness</a></li><ul><li class="l3"><a href="#s-14-7-1-为什么需要专门训练">14.7.1 为什么需要专门训练</a></li><li class="l3"><a href="#s-14-7-2-网关-不改-harness-也能训练">14.7.2 网关：不改 harness 也能训练</a></li><li class="l3"><a href="#s-14-7-3-训练系统是什么样子">14.7.3 训练系统是什么样子</a></li></ul><li class="l2"><a href="#s-14-8-几类典型智能体">14.8 几类典型智能体</a></li><li class="l2"><a href="#s-14-9-不更新权重-也能变强">14.9 不更新权重，也能变强</a></li><li class="l2"><a href="#s-14-10-智能体的基准">14.10 智能体的基准</a></li><li class="l2"><a href="#s-14-11-安全-会动手的模型-风险也不同">14.11 安全：会动手的模型，风险也不同</a></li><li class="l2"><a href="#s-14-12-本章小结">14.12 本章小结</a></li><li class="l2"><a href="#s-来源">来源</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a class="here" href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-14-章-智能体-让模型动手做事-并学会使用-harness">第 14 章　智能体：让模型动手做事，并学会使用 harness</a></li><ul><li class="l2"><a href="#s-14-1-从一问一答到循环">14.1 从一问一答到循环</a></li><li class="l2"><a href="#s-14-2-模型怎样-调用工具">14.2 模型怎样“调用工具”</a></li><ul><li class="l3"><a href="#s-14-2-1-本质仍是生成文字">14.2.1 本质仍是生成文字</a></li><li class="l3"><a href="#s-14-2-2-四种动作形式">14.2.2 四种动作形式</a></li><li class="l3"><a href="#s-14-2-3-MCP-工具的统一接口">14.2.3 MCP：工具的统一接口</a></li></ul><li class="l2"><a href="#s-14-3-harness-里有什么">14.3 harness 里有什么</a></li><ul><li class="l3"><a href="#s-14-3-1-最稀缺的资源是上下文">14.3.1 最稀缺的资源是上下文</a></li><li class="l3"><a href="#s-14-3-2-界面设计-给模型用的工具-要为模型设计">14.3.2 界面设计：给模型用的工具，要为模型设计</a></li></ul><li class="l2"><a href="#s-14-4-动手-五十行写一个最小-harness">14.4 动手：五十行写一个最小 harness</a></li><li class="l2"><a href="#s-14-5-为什么长任务这么难-错误会累积">14.5 为什么长任务这么难：错误会累积</a></li><li class="l2"><a href="#s-14-6-怎样训练智能体">14.6 怎样训练智能体</a></li><ul><li class="l3"><a href="#s-14-6-1-总路线">14.6.1 总路线</a></li><li class="l3"><a href="#s-14-6-2-任务的三要素">14.6.2 任务的三要素</a></li><li class="l3"><a href="#s-14-6-3-第一步-模仿成功的轨迹">14.6.3 第一步：模仿成功的轨迹</a></li><li class="l3"><a href="#s-14-6-4-第二步-在环境中强化学习">14.6.4 第二步：在环境中强化学习</a></li><li class="l3"><a href="#s-14-6-5-任务从哪里来">14.6.5 任务从哪里来</a></li><li class="l3"><a href="#s-14-6-6-智能体版的奖励作弊">14.6.6 智能体版的奖励作弊</a></li></ul><li class="l2"><a href="#s-14-7-训练模型使用-harness">14.7 训练模型使用 harness</a></li><ul><li class="l3"><a href="#s-14-7-1-为什么需要专门训练">14.7.1 为什么需要专门训练</a></li><li class="l3"><a href="#s-14-7-2-网关-不改-harness-也能训练">14.7.2 网关：不改 harness 也能训练</a></li><li class="l3"><a href="#s-14-7-3-训练系统是什么样子">14.7.3 训练系统是什么样子</a></li></ul><li class="l2"><a href="#s-14-8-几类典型智能体">14.8 几类典型智能体</a></li><li class="l2"><a href="#s-14-9-不更新权重-也能变强">14.9 不更新权重，也能变强</a></li><li class="l2"><a href="#s-14-10-智能体的基准">14.10 智能体的基准</a></li><li class="l2"><a href="#s-14-11-安全-会动手的模型-风险也不同">14.11 安全：会动手的模型，风险也不同</a></li><li class="l2"><a href="#s-14-12-本章小结">14.12 本章小结</a></li><li class="l2"><a href="#s-来源">来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-14-章-智能体-让模型动手做事-并学会使用-harness">第 14 章　智能体：让模型动手做事，并学会使用 harness</h1>
@@ -101,6 +103,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <h2 id="s-14-1-从一问一答到循环">14.1 从一问一答到循环</h2>
 <div class="flow"><div><b>1. 看</b>把任务和目前所有记录交给模型</div><div><b>2. 想</b>模型分析现状，决定下一步</div><div><b>3. 做</b>输出一个工具调用</div><div><b>4. 得到结果</b>程序执行，把输出追加到记录</div><div><b>5. 重复</b>直到模型认为完成，或超出预算</div></div>
 <p><a href="react.html">ReAct</a> 在 2022 年提出了这种“思考与行动交替”的形式，今天几乎所有智能体都沿用这个骨架。</p>
+<p>更早让模型<strong>学会</strong>用工具的代表是 <strong>Toolformer</strong>（2023）：先让模型在普通文章里到处试着插入工具调用，只留下那些“看了结果之后，后文更容易猜对”的调用，再用它们微调。整个过程几乎不需要人工标注。</p>
 <div class="admonition concept">
 <p class="admonition-title"><span class="tag">概念</span>三个容易混淆的词</p>
 <ul>
@@ -163,6 +166,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <p>CodeAct 论文报告，用可执行代码代替固定格式的工具调用，成功率最多提高约 20%。</p>
 <h3 id="s-14-2-3-MCP-工具的统一接口">14.2.3 MCP：工具的统一接口</h3>
 <p>过去，每个 harness 接每个工具都要单独写代码。MCP（Model Context Protocol，2024 年 11 月发布）规定了统一的协议：工具方提供一个 MCP 服务器，任何支持协议的 harness 都能连接，自动得知有哪些工具和数据。它像 USB 接口，解决的是<strong>连接</strong>问题，并不会让模型自动变得会用这些工具。</p>
+<p>类似的还有 <strong>A2A</strong>（Agent2Agent，2025 年由谷歌提出）：MCP 连接的是智能体与<strong>工具</strong>，A2A 连接的是智能体与<strong>另一个智能体</strong>，规定怎样介绍自己的能力、交付任务和汇报进度。</p>
 <h2 id="s-14-3-harness-里有什么">14.3 harness 里有什么</h2>
 <div class="tw"><table>
 <thead>
@@ -457,12 +461,14 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </tr>
 </tbody>
 </table></div>
+<p><strong>深度研究</strong>是搜索智能体的长版本：先列出研究计划，拆成几个方向分别搜索（常常交给几个子智能体并行），边读边记下结论和出处，发现缺口再补搜，最后写成带引用的报告。最难的不是搜到资料，而是判断来源是否可靠、处理互相矛盾的说法，以及核对<strong>每条引用真的支持那句话</strong>。</p>
 <p>搜索智能体的强化学习有一个小技巧：搜索返回的内容同样要从损失中屏蔽，与代码任务的工具输出道理相同。</p>
 <h2 id="s-14-9-不更新权重-也能变强">14.9 不更新权重，也能变强</h2>
 <ul>
 <li><strong>反思</strong>（Reflexion）：失败后让模型写下“哪里错了，下次怎么做”，放进下一次尝试的上下文。这需要可靠的反馈信号，否则会反思出错误的结论。</li>
 <li><strong>记忆</strong>：把用户偏好、项目约定、过去的经验写进文件，需要时检索。关键在于<strong>该忘的要忘</strong>，过期的记忆比没有更糟。</li>
-<li><strong>技能</strong>：把成功的做法整理成说明文档或脚本，下次直接使用。</li>
+<li><strong>技能</strong>：把成功的做法整理成说明文档或脚本，下次直接使用。早期代表是 <strong>Voyager</strong>：在《我的世界》里，它把每次成功写成一段可复用的代码，存进技能库，越玩越熟练，而模型的权重一直没变。</li>
+<li><strong>自动改提示</strong>：用一批任务来测试，让程序自动修改系统提示和工具说明，见<a href="llm-notes-15.html">第 15 章</a>的 DSPy 与 GEPA。</li>
 <li><strong>多智能体</strong>：并行探索不同方向，或让一个写、一个审。适合能拆成独立部分的任务；需要紧密配合的任务，沟通成本往往超过收益。</li>
 </ul>
 <h2 id="s-14-10-智能体的基准">14.10 智能体的基准</h2>
@@ -521,6 +527,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li><strong>避免三者同时具备</strong>：能读私密数据、会接触不可信内容、能对外发送信息。三者凑齐，数据就可能被偷走。</li>
 <li><strong>留下记录</strong>：每一步都可以追溯和回滚。</li>
 </ul>
+<p>更一般的攻防方法和监控手段，见<a href="llm-notes-16.html">第 16 章</a>。</p>
 <p>训练时也要加入相应的数据：识别注入，拒绝越权，遇到不确定就停下来询问，并且如实报告哪些没有做完。</p>
 <h2 id="s-14-12-本章小结">14.12 本章小结</h2>
 <div class="admonition summary">
@@ -559,9 +566,10 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <ul>
 <li><a href="https://arxiv.org/abs/2405.15793">SWE-agent</a>（界面消融数据出自表 3）、<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a>、<a href="https://arxiv.org/abs/2412.21139">SWE-Gym</a>、<a href="https://arxiv.org/abs/2402.01030">CodeAct</a>、<a href="https://arxiv.org/abs/2303.11366">Reflexion</a>、<a href="https://arxiv.org/abs/2406.12045">τ-bench</a>、<a href="https://arxiv.org/abs/2601.11868">Terminal-Bench 2.0</a>。</li>
 <li>工业实践部分参考 MiniMax-M4 技术报告第 6 节。</li>
+<li>补充内容：<a href="https://arxiv.org/abs/2302.04761">Toolformer</a>、<a href="https://arxiv.org/abs/2305.16291">Voyager</a>。</li>
 </ul>
 </div>
-<div class="pager"><a href="llm-notes-13.html"><small>上一章</small>第 13 章　多模态 benchmark 详解</a><span></span></div>
+<div class="pager"><a href="llm-notes-13.html"><small>上一章</small>第 13 章　多模态 benchmark 详解</a><a href="llm-notes-15.html"><small>下一章</small>第 15 章　提示、嵌入与 RAG</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>
 <script>

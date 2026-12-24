@@ -82,7 +82,9 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .demo .bar{height:12px;border-radius:0 4px 4px 0;background:var(--s1);min-width:1px}
 .admonition.try{--c:var(--link)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
+figure.svg svg{fill:var(--fg)}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
@@ -92,7 +94,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a class="here" href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li></ul></details><ul><li class="l1"><a href="#s-第-9-章-后训练-上-把-会接话-变成-会帮忙">第 9 章　后训练（上）：把“会接话”变成“会帮忙”</a></li><ul><li class="l2"><a href="#s-9-1-监督微调-给它看标准答案">9.1 监督微调：给它看标准答案</a></li><ul><li class="l3"><a href="#s-9-1-1-对话模板-给每句话贴上标签">9.1.1 对话模板：给每句话贴上标签</a></li><li class="l3"><a href="#s-9-1-2-损失屏蔽-只学自己该说的话">9.1.2 损失屏蔽：只学自己该说的话</a></li><li class="l3"><a href="#s-9-1-3-数据从哪来">9.1.3 数据从哪来</a></li><li class="l3"><a href="#s-9-1-4-训练时的常用设置">9.1.4 训练时的常用设置</a></li></ul><li class="l2"><a href="#s-9-2-到底需不需要微调">9.2 到底需不需要微调</a></li><li class="l2"><a href="#s-9-3-参数高效微调-只改一点点">9.3 参数高效微调：只改一点点</a></li><ul><li class="l3"><a href="#s-9-3-1-LoRA-在旁边加一条小路">9.3.1 LoRA：在旁边加一条小路</a></li><li class="l3"><a href="#s-9-3-2-QLoRA-再把基座压成-4-位">9.3.2 QLoRA：再把基座压成 4 位</a></li><li class="l3"><a href="#s-9-3-3-其他方法">9.3.3 其他方法</a></li></ul><li class="l2"><a href="#s-9-4-蒸馏-让小模型向大模型学习">9.4 蒸馏：让小模型向大模型学习</a></li><ul><li class="l3"><a href="#s-9-4-1-三种蒸馏方式">9.4.1 三种蒸馏方式</a></li><li class="l3"><a href="#s-9-4-2-正向-KL-与反向-KL">9.4.2 正向 KL 与反向 KL</a></li></ul><li class="l2"><a href="#s-9-5-拒绝采样微调-从-SFT-走向强化学习">9.5 拒绝采样微调：从 SFT 走向强化学习</a></li><li class="l2"><a href="#s-9-6-模型合并-不训练也能变强">9.6 模型合并：不训练也能变强</a></li><li class="l2"><a href="#s-9-7-动手-自己写一个-LoRA">9.7 动手：自己写一个 LoRA</a></li><li class="l2"><a href="#s-9-8-本章小结">9.8 本章小结</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li><li class="l2"><a href="llm-notes-07.html">第 7 章　缩放定律、预训练与长上下文</a></li><li class="l2"><a href="llm-notes-08.html">第 8 章　基础设施：训练与推理</a></li><li class="l2"><a class="here" href="llm-notes-09.html">第 9 章　监督微调、LoRA 与蒸馏</a></li><li class="l2"><a href="llm-notes-10.html">第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></li><li class="l2"><a href="llm-notes-11.html">第 11 章　多模态大模型</a></li><li class="l2"><a href="llm-notes-12.html">第 12 章　怎样评测大模型</a></li><li class="l2"><a href="llm-notes-13.html">第 13 章　多模态 benchmark 详解</a></li><li class="l2"><a href="llm-notes-14.html">第 14 章　智能体与 harness</a></li><li class="l2"><a href="llm-notes-15.html">第 15 章　提示、嵌入与 RAG</a></li><li class="l2"><a href="llm-notes-16.html">第 16 章　安全、对齐与可解释性</a></li></ul></details><ul><li class="l1"><a href="#s-第-9-章-后训练-上-把-会接话-变成-会帮忙">第 9 章　后训练（上）：把“会接话”变成“会帮忙”</a></li><ul><li class="l2"><a href="#s-9-1-监督微调-给它看标准答案">9.1 监督微调：给它看标准答案</a></li><ul><li class="l3"><a href="#s-9-1-1-对话模板-给每句话贴上标签">9.1.1 对话模板：给每句话贴上标签</a></li><li class="l3"><a href="#s-9-1-2-损失屏蔽-只学自己该说的话">9.1.2 损失屏蔽：只学自己该说的话</a></li><li class="l3"><a href="#s-9-1-3-数据从哪来">9.1.3 数据从哪来</a></li><li class="l3"><a href="#s-9-1-4-训练时的常用设置">9.1.4 训练时的常用设置</a></li></ul><li class="l2"><a href="#s-9-2-到底需不需要微调">9.2 到底需不需要微调</a></li><li class="l2"><a href="#s-9-3-参数高效微调-只改一点点">9.3 参数高效微调：只改一点点</a></li><ul><li class="l3"><a href="#s-9-3-1-LoRA-在旁边加一条小路">9.3.1 LoRA：在旁边加一条小路</a></li><li class="l3"><a href="#s-9-3-2-QLoRA-再把基座压成-4-位">9.3.2 QLoRA：再把基座压成 4 位</a></li><li class="l3"><a href="#s-9-3-3-其他方法">9.3.3 其他方法</a></li></ul><li class="l2"><a href="#s-9-4-蒸馏-让小模型向大模型学习">9.4 蒸馏：让小模型向大模型学习</a></li><ul><li class="l3"><a href="#s-9-4-1-三种蒸馏方式">9.4.1 三种蒸馏方式</a></li><li class="l3"><a href="#s-9-4-2-正向-KL-与反向-KL">9.4.2 正向 KL 与反向 KL</a></li></ul><li class="l2"><a href="#s-9-5-拒绝采样微调-从-SFT-走向强化学习">9.5 拒绝采样微调：从 SFT 走向强化学习</a></li><li class="l2"><a href="#s-9-6-模型合并-不训练也能变强">9.6 模型合并：不训练也能变强</a></li><li class="l2"><a href="#s-9-7-改掉一条知识-忘掉一段内容-不断学习新东西">9.7 改掉一条知识、忘掉一段内容、不断学习新东西</a></li><ul><li class="l3"><a href="#s-9-7-1-知识编辑-只改一条">9.7.1 知识编辑：只改一条</a></li><li class="l3"><a href="#s-9-7-2-机器遗忘-让它真的忘掉">9.7.2 机器遗忘：让它真的忘掉</a></li><li class="l3"><a href="#s-9-7-3-持续学习-学新的-不忘旧的">9.7.3 持续学习：学新的，不忘旧的</a></li></ul><li class="l2"><a href="#s-9-8-动手-自己写一个-LoRA">9.8 动手：自己写一个 LoRA</a></li><li class="l2"><a href="#s-9-9-本章小结">9.9 本章小结</a></li><li class="l2"><a href="#s-本章补充内容的来源">本章补充内容的来源</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-9-章-后训练-上-把-会接话-变成-会帮忙">第 9 章　后训练（上）：把“会接话”变成“会帮忙”</h1>
@@ -316,6 +318,16 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <td>LoRA 的改进，常有小幅提升</td>
 </tr>
 <tr>
+<td><strong>PiSSA</strong></td>
+<td>用原权重最主要的奇异方向来初始化 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span>，而不是随机数和 0</td>
+<td>收敛更快</td>
+</tr>
+<tr>
+<td><strong>NEFTune</strong></td>
+<td>不是 LoRA 的变体：训练时给词向量加一点随机噪声</td>
+<td>一行代码，有时能改善对话质量</td>
+</tr>
+<tr>
 <td><strong>rsLoRA / LoRA+</strong></td>
 <td>改缩放为 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0503em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;padding-left:0.833em;">r</span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
@@ -370,7 +382,51 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>TIES、DARE</strong> 等：合并前先剔除互相冲突或微小的改动，减少干扰。</li>
 </ul>
 <p>前提是它们来自同一个基座，权重处在同一片“盆地”里；毫无关系的两个模型直接平均，只会得到一堆噪声。</p>
-<h2 id="s-9-7-动手-自己写一个-LoRA">9.7 动手：自己写一个 LoRA</h2>
+<h2 id="s-9-7-改掉一条知识-忘掉一段内容-不断学习新东西">9.7 改掉一条知识、忘掉一段内容、不断学习新东西</h2>
+<p>模型训练好之后，世界还在变。三种需求看似相近，难度却很不一样。</p>
+<h3 id="s-9-7-1-知识编辑-只改一条">9.7.1 知识编辑：只改一条</h3>
+<p>“某公司的首席执行官换人了”，能不能只改这一条，而不重新训练？研究者用激活修补（<a href="llm-notes-16.html">第 16 章</a>）发现，这类“主语—关系—宾语”的事实，主要由中间几层的前馈网络在读到主语时取出。于是把前馈网络看成一张“键—值”表：主语是键，事实是值。<strong>ROME</strong> 直接算出一个秩为 1 的改动，把对应的值换掉。</p>
+<p>检查是否成功，要看三件事：换种问法也答新答案（<strong>推广</strong>）；无关的知识不受影响（<strong>局部</strong>）；相关的推论也跟着变，比如“这家公司的老板毕业于哪里”（<strong>连带</strong>）。第三点至今做得很差，连续修改几百条后，模型还可能整体变坏。所以实际产品中，<strong>会变的事实应当放在检索里</strong>（<a href="llm-notes-15.html">第 15 章</a>），而不是写进权重。</p>
+<h3 id="s-9-7-2-机器遗忘-让它真的忘掉">9.7.2 机器遗忘：让它真的忘掉</h3>
+<p>出于隐私、版权或安全的理由，需要去掉某些内容的影响。最彻底的办法是删掉数据后重新训练，但代价太大。近似的办法有：</p>
+<ul>
+<li><strong>梯度上升</strong>：在要忘的内容上反着训练，让损失变大。容易连带伤害其他能力，所以要同时在需要保留的内容上正常训练。</li>
+<li><strong>改换目标</strong>：把要忘的内容当作偏好训练里“被拒绝”的回答，或训练模型对它回答“不知道”。</li>
+</ul>
+<p>难点在于<strong>验证</strong>：不再说出来，不等于真的忘了。换种语言提问、稍微微调几步，内容有时又会回来。TOFU 等基准用虚构的人物来测试：因为人物是编的，可以拿一个从没见过这些内容的模型作为标准答案。</p>
+<h3 id="s-9-7-3-持续学习-学新的-不忘旧的">9.7.3 持续学习：学新的，不忘旧的</h3>
+<p>直接在新数据上训练，旧能力会迅速下降，这叫<strong>灾难性遗忘</strong>。三类对策：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>思路</th>
+<th>做法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>复习</strong></td>
+<td>在新数据中混入一部分旧数据</td>
+<td>最简单，也最有效，工业界的默认选择</td>
+</tr>
+<tr>
+<td><strong>约束</strong></td>
+<td>对旧任务重要的参数，少动</td>
+<td>代表是弹性权重固化（EWC）</td>
+</tr>
+<tr>
+<td><strong>隔离</strong></td>
+<td>新知识放进新的参数里</td>
+<td>每个任务一个 LoRA，或新增专家</td>
+</tr>
+</tbody>
+</table></div>
+<p>EWC 的损失是</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">新</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.6491em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">λ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-2.453em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9531em;vertical-align:-0.2587em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-2.4413em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span></span></span></span> 是旧模型的参数，<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>（费雪信息）衡量第 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 个参数对旧任务有多重要。好比用弹簧把每个参数拴在原处，越重要的弹簧越硬。</p>
+<p>给已有模型补充某个领域的知识，通常的顺序是：在领域文本上<strong>继续预训练</strong>（混入通用数据复习）→ 指令微调 → 用 RAG 补上时效性强的内容。</p>
+<h2 id="s-9-8-动手-自己写一个-LoRA">9.8 动手：自己写一个 LoRA</h2>
 <p>下面先训练一个小网络完成任务一，再冻结它，只用 LoRA 学会任务二，最后验证合并前后输出一致。</p>
 <pre><code class="language-python">import torch, torch.nn as nn, torch.nn.functional as F
 torch.manual_seed(0)
@@ -415,7 +471,7 @@ masked = labels.clone(); masked[:4] = -100                         # 前 4 个�
 print(&quot;只算回答部分：&quot;, torch.isclose(F.cross_entropy(logits, masked, ignore_index=-100), F.cross_entropy(logits[4:], labels[4:])).item())
 </code></pre>
 <p>真实改动的秩是 2，所以秩为 1 时学不会，秩为 2 就够了，再大也没有额外好处。</p>
-<h2 id="s-9-8-本章小结">9.8 本章小结</h2>
+<h2 id="s-9-9-本章小结">9.9 本章小结</h2>
 <div class="admonition summary">
 <p class="admonition-title"><span class="tag">小结</span>带走这几句话</p>
 <ul>
@@ -444,6 +500,12 @@ print(&quot;只算回答部分：&quot;, torch.isclose(F.cross_entropy(logits, m
 </details>
 </div>
 <p><strong>接着读</strong>：<a href="qlora.html">QLoRA 译文</a>、<a href="instructgpt.html#s-3-%E6%96%B9%E6%B3%95%E4%B8%8E%E5%AE%9E%E9%AA%8C%E7%BB%86%E8%8A%82">InstructGPT 第 3 节</a>、<a href="deepseekmath.html#s-%E9%A2%84%E5%A4%87-4-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%E5%92%8C%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E4%B9%8B%E9%97%B4%E7%9A%84%E8%BF%87%E6%B8%A1-RFT">DeepSeekMath 预备 4</a>、<a href="llama3.html#s-4-%E5%90%8E%E8%AE%AD%E7%BB%83">Llama 3 第 4 节</a>。</p>
+<div class="refs">
+<h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2202.05262">ROME</a>、<a href="https://arxiv.org/abs/2401.06121">TOFU</a>、<a href="https://arxiv.org/abs/1612.00796">弹性权重固化</a>、<a href="https://arxiv.org/abs/2404.02948">PiSSA</a>、<a href="https://arxiv.org/abs/2310.05914">NEFTune</a>。</li>
+</ul>
+</div>
 <div class="pager"><a href="llm-notes-08.html"><small>上一章</small>第 8 章　基础设施：训练与推理</a><a href="llm-notes-10.html"><small>下一章</small>第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></div>
 </article></main>
 <div id="zoom"><img alt=""></div>
