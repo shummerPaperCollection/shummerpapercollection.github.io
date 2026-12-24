@@ -1,0 +1,11 @@
+<svg viewBox="0 0 900 250" width="900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker></defs>
+<g fill="none" stroke="#667085" stroke-width="1.5" marker-end="url(#ar)"><path d="M168 75H190"/><path d="M348 75H370"/><path d="M528 75H550"/><path d="M708 75H730"/></g>
+<g stroke-width="1.4"><rect x="10" y="30" width="158" height="90" rx="6" fill="#e3effb" stroke="#2563a8"/><rect x="192" y="30" width="156" height="90" rx="6" fill="#e3effb" stroke="#2563a8"/><rect x="372" y="30" width="156" height="90" rx="6" fill="#fdeedb" stroke="#a85a00"/><rect x="552" y="30" width="156" height="90" rx="6" fill="#fbe5e2" stroke="#b42318"/><rect x="732" y="30" width="158" height="90" rx="6" fill="#e2f3ec" stroke="#0f7b6c"/></g>
+<g text-anchor="middle" fill="#1f2328"><g font-weight="700" font-size="15"><text x="89" y="58">预训练</text><text x="270" y="58">中训练</text><text x="450" y="58">监督微调 SFT</text><text x="630" y="58">强化学习 RL</text><text x="811" y="58">合并与部署</text></g>
+<g font-size="13"><text x="89" y="82">读海量网页、书、代码</text><text x="89" y="102">学会“续写”</text><text x="270" y="82">加长上下文</text><text x="270" y="102">混入智能体轨迹</text><text x="450" y="82">模仿高质量示范</text><text x="450" y="102">学会“按要求回答”</text><text x="630" y="82">自己尝试、按结果奖惩</text><text x="630" y="102">学会“把事做成”</text><text x="811" y="82">多个专家蒸馏成一个</text><text x="811" y="102">高效推理服务用户</text></g>
+<g font-size="13" fill="#667085"><text x="89" y="150">M4：第 4 章</text><text x="270" y="150">M4：第 5 章 阶段 1、2</text><text x="450" y="150">M4：第 5 章 阶段 3</text><text x="630" y="150">M4：6.1、6.2 节</text><text x="811" y="150">M4：6.3、3.3 节</text></g></g>
+<path d="M372 178H890" stroke="#667085" stroke-width="1.2"/><text x="631" y="200" text-anchor="middle" fill="#667085">通常所说的“后训练”（post-training）</text>
+<path d="M10 178H350" stroke="#667085" stroke-width="1.2"/><text x="180" y="200" text-anchor="middle" fill="#667085">打底子：知识和语言能力</text>
+<text x="450" y="235" text-anchor="middle" fill="#667085">M4 的算力分配：若预训练为 100，则中训练约 20，强化学习约 21</text>
+</svg>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文精读</title>
+<meta name="description" content="大模型论文的中文全译与注释，面向初学者。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--soft:light-dark(#4b5860,#a9b7bf);--panel:light-dark(#e3ecf0,#1b2930);--red:light-dark(#d3100a,#ff6a5e);--line:light-dark(#c3d0d6,#33454e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+header{padding-top:44px}
+header::before{content:"";display:block;width:56px;height:14px;background:var(--red);margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0}
+header p{color:var(--soft);margin:10px 0 28px}
+#top{background:var(--panel)}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:36px}
+#top img{width:100%;display:block;background:#fff;border-radius:4px;padding:14px}
+#top.nocover .wrap{grid-template-columns:minmax(0,1fr)}
+#top h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin:0 0 6px}
+h2 a,h3 a{text-decoration:none}
+h2 a:hover,h3 a:hover{text-decoration:underline;text-underline-offset:5px}
+.orig{color:var(--soft);font-size:15px;margin:0 0 12px;overflow-wrap:anywhere}
+.info{color:var(--soft);font-size:14px;margin:12px 0 0}
+.go{display:inline-block;margin-top:18px;padding:10px 22px;min-height:44px;background:var(--red);color:light-dark(#fff,#10191e);font-weight:700;text-decoration:none;border-radius:4px}
+.pdf{margin-left:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding-top:32px}
+input,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 14px}
+input{flex:1 1 240px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#list{padding-block:12px 80px}
+article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+article time{color:var(--soft);font-size:15px;padding-top:3px}
+h3{font-size:20px;line-height:1.4;margin:0 0 4px}
+article p{margin:6px 0;max-width:70ch}
+footer{color:var(--soft);font-size:14px;padding-block:0 48px}
+#none{padding:32px 0;color:var(--soft)}
+@media(max-width:760px){#top .wrap,article{grid-template-columns:minmax(0,1fr)}article{gap:2px}}
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="wrap"><h1>论文精读</h1><p id="count"></p></header>
+  <section id="top"><div class="wrap"></div></section>
+  <main class="wrap">
+    <div class="tools" id="tools" hidden><input id="q" type="search" placeholder="搜索标题、简介或标签" aria-label="搜索文章"></div>
+    <div id="list"></div>
+  </main>
+  <footer class="wrap">译文与注释由 Claude 生成，非官方翻译。论文及图片版权归原作者所有，如有异议请到 <a href="https://github.com/shummerPaperCollection/shummerpapercollection.github.io/issues">GitHub</a> 提出。</footer>
+</div>
+<script src="articles.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const all = [...(window.ARTICLES || [])].sort((a, b) => b.date.localeCompare(a.date));
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const link = (a, text, cls) => { const e = el('a', text, cls); e.href = a.file; return e; };
+const info = a => el('p', [a.length, ...(a.tags || [])].filter(Boolean).join(' · '), 'info');
+const heading = (tag, a) => { const h = el(tag); h.append(link(a, a.title)); return h; };
+let tag = '';
+
+$('count').textContent = all.length ? `共 ${all.length} 篇，最近更新于 ${all[0].date}` : '还没有文章';
+
+// 最新一篇
+const first = all[0];
+if (first) {
+  const box = $('top').firstElementChild, text = el('div');
+  if (first.cover) { const i = el('img'); i.src = first.cover; i.alt = first.title + ' 配图'; box.append(i); } else $('top').className = 'nocover';
+  text.append(heading('h2', first), el('p', first.original, 'orig'), el('div', first.summary), info(first), link(first, '开始阅读', 'go'));
+  if (first.pdf) { const d = el('a', '下载 PDF', 'pdf'); d.href = first.pdf; text.append(d); }
+  box.append(text);
+} else $('top').hidden = true;
+
+// 其余文章；搜索或筛选时在全部文章里找
+const draw = () => {
+  const q = $('q').value.trim().toLowerCase(), filtering = q || tag;
+  const hit = (filtering ? all : all.slice(1)).filter(a =>
+    (!tag || (a.tags || []).includes(tag)) &&
+    [a.title, a.original, a.summary, ...(a.tags || [])].join(' ').toLowerCase().includes(q));
+  $('top').hidden = !first || !!filtering;
+  $('list').replaceChildren(...hit.map(a => {
+    const r = el('article'), d = el('div');
+    d.append(heading('h3', a), el('p', a.original, 'orig'), el('p', a.summary), info(a));
+    if (a.pdf) { const f = el('a', '下载 PDF'); f.href = a.pdf; d.append(f); }
+    r.append(el('time', a.date), d);
+    return r;
+  }));
+  if (filtering && !hit.length) { const n = el('p', '没有找到相关文章，换个词试试。'); n.id = 'none'; $('list').append(n); }
+};
+if (all.length > 3) {
+  $('tools').hidden = false;
+  $('q').oninput = draw;
+  for (const t of new Set(all.flatMap(a => a.tags || []))) {
+    const b = el('button', t);
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      tag = tag === t ? '' : t;
+      $('tools').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.textContent === tag)));
+      draw();
+    };
+    $('tools').append(b);
+  }
+}
+draw();
+}
+</script>
+</body>
+</html>
