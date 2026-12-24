@@ -18,7 +18,7 @@ function chart({ w = 760, ht = 260, x: [x0, x1], y: [y0, y1], xt, yt, series, xl
   const L = 56, R = 16, T = 22, B = 38, g = svg(w, ht, label), lx = v => logx ? Math.log10(v) : v, ly = v => logy ? Math.log10(v) : v;
   const X = v => L + (lx(v) - lx(x0)) / (lx(x1) - lx(x0)) * (w - L - R), Y = v => ht - B - (ly(v) - ly(y0)) / (ly(y1) - ly(y0)) * (ht - T - B);
   for (const v of yt) g.append(s('path', { class: 'ax', d: `M${L} ${Y(v)}H${w - R}` }), s('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, String(fy(v))));
-  for (const v of xt) g.append(s('text', { x: X(v), y: ht - B + 18, 'text-anchor': 'middle' }, String(fx(v))));
+  for (const v of xt) g.append(s('text', { x: X(v), y: ht - B + 18, 'text-anchor': X(v) > w - R - 20 ? 'end' : 'middle' }, String(fx(v))));
   g.append(s('text', { x: L, y: 13 }, yl), s('text', { x: w - R, y: ht - 4, 'text-anchor': 'end' }, xl));
   for (const m of marks) { if (m.x != null) g.append(s('path', { d: `M${X(m.x)} ${T}V${ht - B}`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }), s('text', { x: X(m.x) + 5, y: T + 10 }, m.t || '')); if (m.y != null) g.append(s('path', { d: `M${L} ${Y(m.y)}H${w - R}`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }), s('text', { x: w - R, y: Y(m.y) - 5, 'text-anchor': 'end' }, m.t || '')); }
   const cy = v => Math.max(T - 6, Math.min(ht - B + 2, Y(v)));

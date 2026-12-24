@@ -91,7 +91,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <button id="menu">目录</button>
 <nav>
 <div class="ctl"><button id="tn">只看正文</button><button id="th">深色</button></div>
-<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a class="here" href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li></ul></details><ul><li class="l1"><a href="#s-第-1-章-语言模型在学什么-目标-分词-解码与提示">第 1 章　语言模型在学什么：目标、分词、解码与提示</a></li><ul><li class="l2"><a href="#s-1-1-一句话定义-给下一个词打分的机器">1.1 一句话定义：给下一个词打分的机器</a></li><li class="l2"><a href="#s-1-2-损失函数-交叉熵与困惑度">1.2 损失函数：交叉熵与困惑度</a></li><li class="l2"><a href="#s-1-3-不只有-猜下一个词-六种语言建模方式">1.3 不只有“猜下一个词”：六种语言建模方式</a></li><li class="l2"><a href="#s-1-4-分词-把文字切成-token">1.4 分词：把文字切成 token</a></li><ul><li class="l3"><a href="#s-1-4-1-BPE-最常见的一对-就粘起来">1.4.1 BPE：最常见的一对，就粘起来</a></li><li class="l3"><a href="#s-1-4-2-其他分词算法">1.4.2 其他分词算法</a></li><li class="l3"><a href="#s-1-4-3-分词会带来哪些怪毛病">1.4.3 分词会带来哪些怪毛病</a></li></ul><li class="l2"><a href="#s-1-5-从-token-到概率-完整走一遍">1.5 从 token 到概率：完整走一遍</a></li><li class="l2"><a href="#s-1-6-解码-从概率到文字">1.6 解码：从概率到文字</a></li><li class="l2"><a href="#s-1-7-不训练也能学-零样本-少样本与上下文学习">1.7 不训练也能学：零样本、少样本与上下文学习</a></li><li class="l2"><a href="#s-1-8-本章小结">1.8 本章小结</a></li></ul></ul>
+<details class="parts"><summary>全部章节</summary><ul><li class="l2"><a href="llm-notes.html">导读与学习路线</a></li><li class="l2"><a class="here" href="llm-notes-01.html">第 1 章　语言模型在学什么</a></li><li class="l2"><a href="llm-notes-02.html">第 2 章　数据：从网页到训练样本</a></li><li class="l2"><a href="llm-notes-03.html">第 3 章　位置编码与基础零件</a></li><li class="l2"><a href="llm-notes-04.html">第 4 章　注意力机制全家福</a></li><li class="l2"><a href="llm-notes-05.html">第 5 章　混合专家 MoE</a></li><li class="l2"><a href="llm-notes-06.html">第 6 章　梯度下降与优化器</a></li></ul></details><ul><li class="l1"><a href="#s-第-1-章-语言模型在学什么-目标-分词-解码与提示">第 1 章　语言模型在学什么：目标、分词、解码与提示</a></li><ul><li class="l2"><a href="#s-1-1-一句话定义-给下一个词打分的机器">1.1 一句话定义：给下一个词打分的机器</a></li><li class="l2"><a href="#s-1-2-损失函数-交叉熵与困惑度">1.2 损失函数：交叉熵与困惑度</a></li><li class="l2"><a href="#s-1-3-不只有-猜下一个词-六种语言建模方式">1.3 不只有“猜下一个词”：六种语言建模方式</a></li><li class="l2"><a href="#s-1-4-分词-把文字切成-token">1.4 分词：把文字切成 token</a></li><ul><li class="l3"><a href="#s-1-4-1-BPE-最常见的一对-就粘起来">1.4.1 BPE：最常见的一对，就粘起来</a></li><li class="l3"><a href="#s-1-4-2-其他分词算法">1.4.2 其他分词算法</a></li><li class="l3"><a href="#s-1-4-3-分词会带来哪些怪毛病">1.4.3 分词会带来哪些怪毛病</a></li></ul><li class="l2"><a href="#s-1-5-从-token-到概率-完整走一遍">1.5 从 token 到概率：完整走一遍</a></li><li class="l2"><a href="#s-1-6-解码-从概率到文字">1.6 解码：从概率到文字</a></li><li class="l2"><a href="#s-1-7-不训练也能学-零样本-少样本与上下文学习">1.7 不训练也能学：零样本、少样本与上下文学习</a></li><li class="l2"><a href="#s-1-8-本章小结">1.8 本章小结</a></li></ul></ul>
 </nav>
 <main><article>
 <h1 id="s-第-1-章-语言模型在学什么-目标-分词-解码与提示">第 1 章　语言模型在学什么：目标、分词、解码与提示</h1>
@@ -454,7 +454,7 @@ print(&quot;&quot;.join(chars[i] for i in out))
 <div class="admonition intuition">
 <p class="admonition-title"><span class="tag">直觉</span>为什么写出过程会更准</p>
 <p>Transformer 的层数是固定的，每写一个 token 能做的计算量也就固定。一道需要 20 步的题，硬要它一个 token 之内给出答案，等于要求它在固定的层数里心算完。</p>
-<p>写出中间步骤，就把一次大计算拆成许多次小计算，每一步的结果写在纸上，成为下一步的输入。**草稿纸给了模型更多的计算时间，也给了它外部存储。**第 10 章会看到，推理模型就是用强化学习把这种习惯练到极致。</p>
+<p>写出中间步骤，就把一次大计算拆成许多次小计算，每一步的结果写在纸上，成为下一步的输入。<strong>草稿纸给了模型更多的计算时间，也给了它外部存储。</strong>第 10 章会看到，推理模型就是用强化学习把这种习惯练到极致。</p>
 </div>
 <p>由此还衍生出一组不需要训练的技巧：</p>
 <ul>
@@ -505,7 +505,6 @@ print(&quot;&quot;.join(chars[i] for i in out))
 </ol>
 </details>
 </div>
-<p>:::</p>
 <p><strong>接着读</strong>：<a href="attention.html">《Attention Is All You Need》</a>、<a href="bert.html">BERT</a>、<a href="gpt3.html">GPT-3</a>、<a href="cot.html">思维链</a>。下一章讲这些模型吃的“粮食”从哪里来。</p>
 <div class="pager"><a href="llm-notes.html"><small>上一章</small>导读与学习路线</a><a href="llm-notes-02.html"><small>下一章</small>第 2 章　数据：从网页到训练样本</a></div>
 </article></main>
@@ -549,7 +548,7 @@ function chart({ w = 760, ht = 260, x: [x0, x1], y: [y0, y1], xt, yt, series, xl
   const L = 56, R = 16, T = 22, B = 38, g = svg(w, ht, label), lx = v => logx ? Math.log10(v) : v, ly = v => logy ? Math.log10(v) : v;
   const X = v => L + (lx(v) - lx(x0)) / (lx(x1) - lx(x0)) * (w - L - R), Y = v => ht - B - (ly(v) - ly(y0)) / (ly(y1) - ly(y0)) * (ht - T - B);
   for (const v of yt) g.append(s('path', { class: 'ax', d: `M${L} ${Y(v)}H${w - R}` }), s('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, String(fy(v))));
-  for (const v of xt) g.append(s('text', { x: X(v), y: ht - B + 18, 'text-anchor': 'middle' }, String(fx(v))));
+  for (const v of xt) g.append(s('text', { x: X(v), y: ht - B + 18, 'text-anchor': X(v) > w - R - 20 ? 'end' : 'middle' }, String(fx(v))));
   g.append(s('text', { x: L, y: 13 }, yl), s('text', { x: w - R, y: ht - 4, 'text-anchor': 'end' }, xl));
   for (const m of marks) { if (m.x != null) g.append(s('path', { d: `M${X(m.x)} ${T}V${ht - B}`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }), s('text', { x: X(m.x) + 5, y: T + 10 }, m.t || '')); if (m.y != null) g.append(s('path', { d: `M${L} ${Y(m.y)}H${w - R}`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }), s('text', { x: w - R, y: Y(m.y) - 5, 'text-anchor': 'end' }, m.t || '')); }
   const cy = v => Math.max(T - 6, Math.min(ht - B + 2, Y(v)));

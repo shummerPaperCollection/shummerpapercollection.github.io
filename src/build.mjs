@@ -53,6 +53,16 @@ const slug = s => 's-' + s.replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '
 
 function render(src, file, dir) {
   const md = new MarkdownIt({ html: true, linkify: false, typographer: false });
+  // 中文标点紧贴文字时，标准规则会认不出加粗的边界；把中文标点当作普通文字处理
+  const S = md.inline.State.prototype, cjk = c => /[\u3000-\u303f\uff00-\uffef\u2014\u2018-\u201d\u2026]/.test(c);
+  if (!S.cjkFixed) {
+    const old = S.scanDelims; S.cjkFixed = true;
+    S.scanDelims = function (start, split) {
+      const r = old.call(this, start, split), a = this.src[start - 1] || ' ', b = this.src[start + r.length] || ' ';
+      if (this.src[start] !== '*' || !(cjk(a) || cjk(b))) return r;
+      return { ...r, can_open: !/\s/.test(b), can_close: !/\s/.test(a) };
+    };
+  }
   mathPlugin(md, () => file);
   for (const [k, tag] of Object.entries(BOX)) md.use(container, k, {
     render(tokens, i) {
@@ -80,6 +90,8 @@ function render(src, file, dir) {
   let html = md.render(src);
   // 单独成段的图片变成 figure；其后以“图注：”开头的段落变成 figcaption
   html = html.replace(/<p>(<img [^>]+>)<\/p>\s*(?:<p>图注：([\s\S]*?)<\/p>)?/g, (_, img, cap) => `<figure>${img}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`);
+  const plain = html.replace(/<(pre|code|svg)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+  for (const m of plain.matchAll(/.{0,14}(?:\*\*|:::).{0,14}/g)) problems.push(`${file}: 残留的标记 ${m[0]}`);
   return { html, heads };
 }
 
