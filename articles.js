@@ -94,5 +94,21 @@ window.ARTICLES = [
     "file": "papers/instructgpt.html",
     "cover": "covers/instructgpt.svg",
     "pdf": "papers/instructgpt.pdf"
+  },
+  {
+    "id": "ppo",
+    "title": "PPO 近端策略优化算法：中文全译与注释",
+    "original": "Proximal Policy Optimization Algorithms",
+    "summary": "RLHF 用的强化学习算法，从零讲起。核心只有一个公式：方向对了，走够 20% 就停；方向错了，随时纠正。附一份能运行的 PPO 代码。",
+    "tags": [
+      "经典论文",
+      "强化学习",
+      "后训练"
+    ],
+    "date": "2026-12-24",
+    "length": "约 8500 字",
+    "file": "papers/ppo.html",
+    "cover": "covers/ppo.svg",
+    "pdf": "papers/ppo.pdf"
   }
 ];
