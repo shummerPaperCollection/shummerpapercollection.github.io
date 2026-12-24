@@ -118,9 +118,9 @@ const noteFile = n => n.id + '.html';
 const btn = 'color:#fff;text-decoration:none;padding:9px 14px;display:inline-block';
 
 function page(m, isNote) {
-  const name = path.basename(m.file), { html, heads } = render(m.body, name, path.dirname(m.file));
+  const plain = isNote || m.kind === 'read', name = path.basename(m.file), { html, heads } = render(m.body, name, path.dirname(m.file));
   const demos = [...new Set([...html.matchAll(/data-demo="([\w-]+)"/g)].map(x => x[1]))];
-  let js = pageJs.replace("p?'显示注释':'只看译文'", isNote ? "p?'显示方框':'只看正文'" : "p?'显示注释':'只看译文'");
+  let js = pageJs.replace("p?'显示注释':'只看译文'", plain ? "p?'显示方框':'只看正文'" : "p?'显示注释':'只看译文'");
   if (demos.length) {
     const all = fs.readdirSync(path.join(HERE, 'demos')).filter(f => f.endsWith('.js') && f !== 'core.js').map(f => read(path.join(HERE, 'demos', f)));
     const need = all.filter(s => demos.some(d => s.includes(`DEMO['${d}']`)));
@@ -146,7 +146,7 @@ function page(m, isNote) {
 <body>
 <button id="menu">目录</button>
 <nav>
-<div class="ctl"><button id="tn">${isNote ? '只看正文' : '只看译文'}</button><button id="th">深色</button></div>
+<div class="ctl"><button id="tn">${plain ? '只看正文' : '只看译文'}</button><button id="th">深色</button></div>
 ${partNav}${toc(heads)}
 </nav>
 <main><article>
