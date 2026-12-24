@@ -227,5 +227,22 @@ window.ARTICLES = [
     "file": "papers/react.html",
     "cover": "covers/react.svg",
     "pdf": "papers/react.pdf"
+  },
+  {
+    "id": "flashattention",
+    "title": "FlashAttention：快速且节省内存的精确注意力：中文全译与注释",
+    "original": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "summary": "注意力慢，主要不是算得慢，而是搬数据慢。把大矩阵切成小块，在片上存储里一次算完，结果完全相同，速度快几倍，显存从平方变成一次方。附研一视角的读书笔记和可在 8GB 显卡上运行的测速实验。",
+    "tags": [
+      "大模型",
+      "经典论文",
+      "注意力",
+      "系统"
+    ],
+    "date": "2026-12-24",
+    "length": "约 2.3 万字",
+    "file": "papers/flashattention.html",
+    "cover": "covers/flashattention.svg",
+    "pdf": "papers/flashattention.pdf"
   }
 ];
