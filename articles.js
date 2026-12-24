@@ -244,5 +244,22 @@ window.ARTICLES = [
     "file": "papers/flashattention.html",
     "cover": "covers/flashattention.svg",
     "pdf": "papers/flashattention.pdf"
+  },
+  {
+    "id": "llama3",
+    "title": "Llama 3 模型家族：中文全译与注释",
+    "original": "The Llama 3 Herd of Models",
+    "summary": "Meta 公开的 4050 亿参数模型的完整制作过程：15 万亿词元怎么清洗，1.6 万块显卡怎么协同，机器坏了怎么办，后训练怎么循环六轮，以及看图和听语音的实验。附研一视角的读书笔记和三个几秒钟跑完的小实验。",
+    "tags": [
+      "大模型",
+      "技术报告",
+      "预训练",
+      "后训练"
+    ],
+    "date": "2026-12-24",
+    "length": "约 7 万字",
+    "file": "papers/llama3.html",
+    "cover": "covers/llama3.svg",
+    "pdf": "papers/llama3.pdf"
   }
 ];
