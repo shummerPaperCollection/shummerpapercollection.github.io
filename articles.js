@@ -78,5 +78,21 @@ window.ARTICLES = [
     "file": "papers/chinchilla.html",
     "cover": "covers/chinchilla.svg",
     "pdf": "papers/chinchilla.pdf"
+  },
+  {
+    "id": "instructgpt",
+    "title": "InstructGPT 用人类反馈训练语言模型：中文全译与注释",
+    "original": "Training language models to follow instructions with human feedback",
+    "summary": "ChatGPT 的前身。先学人写的示范，再训练打分员，最后用强化学习反复练习：13 亿参数的小模型，比 1750 亿参数的 GPT-3 更受人喜欢。",
+    "tags": [
+      "经典论文",
+      "后训练",
+      "强化学习"
+    ],
+    "date": "2026-12-24",
+    "length": "约 4 万字",
+    "file": "papers/instructgpt.html",
+    "cover": "covers/instructgpt.svg",
+    "pdf": "papers/instructgpt.pdf"
   }
 ];
