@@ -3,7 +3,7 @@ window.ARTICLES = [
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
-    "summary": "78 页技术报告的中文全译，配约 240 个注释框。先用 15 节预备知识补齐 KV 缓存、MoE、强化学习和蒸馏，再逐章讲 2.74T 参数的模型怎样设计、训练和部署。只懂 Transformer 就能读。",
+    "summary": "78 页技术报告的中文全译，配约 240 个注释框。先用 15 节预备知识补齐 KV 缓存、MoE、强化学习和蒸馏，再逐章讲 2.74T 参数的模型怎样设计、训练和部署。只懂 Transformer 就能读。附研一视角的读书笔记。",
     "tags": [
       "大模型",
       "模型架构",
@@ -11,7 +11,7 @@ window.ARTICLES = [
       "强化学习"
     ],
     "date": "2026-12-24",
-    "length": "约 6.4 万字",
+    "length": "约 6.6 万字",
     "file": "papers/minimax-m4.html",
     "cover": "covers/minimax-m4.svg",
     "pdf": "papers/minimax-m4.pdf"
@@ -20,13 +20,13 @@ window.ARTICLES = [
     "id": "attention",
     "title": "Attention Is All You Need：中文全译与注释",
     "original": "Attention Is All You Need",
-    "summary": "Transformer 的开山之作。先补齐 RNN、编码器与解码器、BLEU 等 2017 年的背景，再逐节翻译和拆解公式，最后对照今天的大模型：哪些设计留了下来，哪些被换掉了。",
+    "summary": "Transformer 的开山之作。先补齐 RNN、编码器与解码器、BLEU 等 2017 年的背景，再逐节翻译和拆解公式，最后对照今天的大模型：哪些设计留了下来，哪些被换掉了。附研一视角的读书笔记。",
     "tags": [
       "经典论文",
       "模型架构"
     ],
     "date": "2026-12-24",
-    "length": "约 1.4 万字",
+    "length": "约 1.5 万字",
     "file": "papers/attention.html",
     "cover": "covers/attention.svg",
     "pdf": "papers/attention.pdf"
@@ -35,14 +35,14 @@ window.ARTICLES = [
     "id": "dpo",
     "title": "DPO 直接偏好优化：中文全译与注释",
     "original": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
-    "summary": "不用强化学习，也能让模型学会人类偏好。从对数概率、KL 散度和 Bradley-Terry 模型讲起，一步步推出 DPO 损失，手算一条数据，并附全部证明和后来的改良方法。",
+    "summary": "不用强化学习，也能让模型学会人类偏好。从对数概率、KL 散度和 Bradley-Terry 模型讲起，一步步推出 DPO 损失，手算一条数据，并附全部证明和后来的改良方法。附研一视角的读书笔记。",
     "tags": [
       "经典论文",
       "后训练",
       "强化学习"
     ],
     "date": "2026-12-24",
-    "length": "约 2.2 万字",
+    "length": "约 2.4 万字",
     "file": "papers/dpo.html",
     "cover": "covers/dpo.svg",
     "pdf": "papers/dpo.pdf"
@@ -51,14 +51,14 @@ window.ARTICLES = [
     "id": "gpt3",
     "title": "GPT-3 语言模型是少样本学习者：中文全译与注释",
     "original": "Language Models are Few-Shot Learners",
-    "summary": "1750 亿参数的 GPT-3 证明：模型够大，只要在提示里给几个例子就能做新任务，不必再训练。从预备知识讲起，逐表解读全部实验、数据污染、偏见分析和附录，并指出原文多处前后不一的数字。",
+    "summary": "1750 亿参数的 GPT-3 证明：模型够大，只要在提示里给几个例子就能做新任务，不必再训练。从预备知识讲起，逐表解读全部实验、数据污染、偏见分析和附录，并指出原文多处前后不一的数字。附研一视角的读书笔记。",
     "tags": [
       "经典论文",
       "预训练",
       "少样本学习"
     ],
     "date": "2026-12-24",
-    "length": "约 4.4 万字",
+    "length": "约 4.6 万字",
     "file": "papers/gpt3.html",
     "cover": "covers/gpt3.svg",
     "pdf": "papers/gpt3.pdf"
@@ -67,14 +67,14 @@ window.ARTICLES = [
     "id": "chinchilla",
     "title": "Chinchilla 训练算力最优的大语言模型：中文全译与注释",
     "original": "Training Compute-Optimal Large Language Models",
-    "summary": "算力固定时，模型该多大、数据该多少？三种方法都指向同一答案：参数和数据同比例增长，约每个参数 20 个 token。逐步推导最优公式，核对全部表格，并说明后来哪些结论被修正。",
+    "summary": "算力固定时，模型该多大、数据该多少？三种方法都指向同一答案：参数和数据同比例增长，约每个参数 20 个 token。逐步推导最优公式，核对全部表格，并说明后来哪些结论被修正。附研一视角的读书笔记。",
     "tags": [
       "经典论文",
       "预训练",
       "缩放定律"
     ],
     "date": "2026-12-24",
-    "length": "约 1.7 万字",
+    "length": "约 1.9 万字",
     "file": "papers/chinchilla.html",
     "cover": "covers/chinchilla.svg",
     "pdf": "papers/chinchilla.pdf"
@@ -83,14 +83,14 @@ window.ARTICLES = [
     "id": "instructgpt",
     "title": "InstructGPT 用人类反馈训练语言模型：中文全译与注释",
     "original": "Training language models to follow instructions with human feedback",
-    "summary": "ChatGPT 的前身。先学人写的示范，再训练打分员，最后用强化学习反复练习：13 亿参数的小模型，比 1750 亿参数的 GPT-3 更受人喜欢。",
+    "summary": "ChatGPT 的前身。先学人写的示范，再训练打分员，最后用强化学习反复练习：13 亿参数的小模型，比 1750 亿参数的 GPT-3 更受人喜欢。附研一视角的读书笔记。",
     "tags": [
       "经典论文",
       "后训练",
       "强化学习"
     ],
     "date": "2026-12-24",
-    "length": "约 4 万字",
+    "length": "约 4.2 万字",
     "file": "papers/instructgpt.html",
     "cover": "covers/instructgpt.svg",
     "pdf": "papers/instructgpt.pdf"
@@ -99,14 +99,14 @@ window.ARTICLES = [
     "id": "ppo",
     "title": "PPO 近端策略优化算法：中文全译与注释",
     "original": "Proximal Policy Optimization Algorithms",
-    "summary": "RLHF 用的强化学习算法，从零讲起。核心只有一个公式：方向对了，走够 20% 就停；方向错了，随时纠正。附一份能运行的 PPO 代码。",
+    "summary": "RLHF 用的强化学习算法，从零讲起。核心只有一个公式：方向对了，走够 20% 就停；方向错了，随时纠正。附一份能运行的 PPO 代码。附研一视角的读书笔记。",
     "tags": [
       "经典论文",
       "强化学习",
       "后训练"
     ],
     "date": "2026-12-24",
-    "length": "约 8500 字",
+    "length": "约 1 万字",
     "file": "papers/ppo.html",
     "cover": "covers/ppo.svg",
     "pdf": "papers/ppo.pdf"
