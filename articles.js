@@ -160,5 +160,21 @@ window.ARTICLES = [
     "file": "papers/deepseek-r1.html",
     "cover": "covers/deepseek-r1.svg",
     "pdf": "papers/deepseek-r1.pdf"
+  },
+  {
+    "id": "bert",
+    "title": "BERT 双向 Transformer 预训练：中文全译与注释",
+    "original": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "summary": "挖掉 15% 的词让模型填回去，于是每个词都能同时看左右两边。讲清预训练和微调的分工、[CLS] 和 [MASK] 的用处、四类任务怎样接到同一个模型上，以及它为什么不会聊天。附研一视角的读书笔记和可运行的小实验。",
+    "tags": [
+      "大模型",
+      "经典论文",
+      "预训练"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.7 万字",
+    "file": "papers/bert.html",
+    "cover": "covers/bert.svg",
+    "pdf": "papers/bert.pdf"
   }
 ];
