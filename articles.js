@@ -62,5 +62,21 @@ window.ARTICLES = [
     "file": "papers/gpt3.html",
     "cover": "covers/gpt3.svg",
     "pdf": "papers/gpt3.pdf"
+  },
+  {
+    "id": "chinchilla",
+    "title": "Chinchilla 训练算力最优的大语言模型：中文全译与注释",
+    "original": "Training Compute-Optimal Large Language Models",
+    "summary": "算力固定时，模型该多大、数据该多少？三种方法都指向同一答案：参数和数据同比例增长，约每个参数 20 个 token。逐步推导最优公式，核对全部表格，并说明后来哪些结论被修正。",
+    "tags": [
+      "经典论文",
+      "预训练",
+      "缩放定律"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.7 万字",
+    "file": "papers/chinchilla.html",
+    "cover": "covers/chinchilla.svg",
+    "pdf": "papers/chinchilla.pdf"
   }
 ];
