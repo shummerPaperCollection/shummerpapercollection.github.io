@@ -167,7 +167,7 @@ C4 由 2019-18 的抓取构建，应用了启发式过滤器，包括丢弃没�
 
 图注：**图 9：FineWeb 中的每个处理步骤都带来表现的提升。** 自下而上：基础过滤（绿）、加单独 MinHash 去重（粉）、加 C4 过滤器（蓝）、加自定义过滤器即 FineWeb（橙）。
 
-<figure><svg viewBox="0 0 760 200" role="img" aria-label="FineWeb 流水线各步骤后剩余的 token 数量">
+<figure class="svg"><svg viewBox="0 0 760 200" role="img" aria-label="FineWeb 流水线各步骤后剩余的 token 数量">
 <g font-size="13" fill="currentColor">
 <text x="10" y="42">基础过滤后</text><rect x="150" y="26" width="540" height="22" rx="3" fill="#7a9cc6"/><text x="698" y="42">36 万亿</text>
 <text x="10" y="82">单独去重后</text><rect x="150" y="66" width="300" height="22" rx="3" fill="#7a9cc6"/><text x="458" y="82">20 万亿</text>

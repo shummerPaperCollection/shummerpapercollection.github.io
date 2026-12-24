@@ -84,6 +84,7 @@ pre{white-space:pre-wrap}.ptoc ul{list-style:none;margin:0;padding-left:16px}.pt
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:1.2em 0;font:14px/1.5 "Microsoft YaHei",sans-serif}.flow>div{flex:1 1 120px;border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:6px;padding:8px 12px;background:var(--side)}.flow b{display:block}
 figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
+@media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
 </style>
 </head>
@@ -500,7 +501,7 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(spy)},{passiv
 const DEMO = {}, NS = 'http://www.w3.org/2000/svg';
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e[k] = v : k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kids.flat()); return e; };
 const s = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids.flat()); return e; };
-const svg = (w, ht, label) => s('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': label });
+const svg = (w, ht, label) => s('svg', { class: w > 500 ? 'wide' : '', viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': label });
 const row = (...k) => h('div', { class: 'row' }, ...k);
 const slider = (name, min, max, step, val, fn, fmt = v => v) => { const b = h('b', {}, String(fmt(val))), i = h('input', { type: 'range', min, max, step, value: val }); i.oninput = () => { b.textContent = fmt(+i.value); fn(+i.value); }; const l = h('label', {}, name, i, b); l.set = v => { i.value = v; b.textContent = fmt(v); }; return l; };
 const select = (name, opts, val, fn) => { const e = h('select', {}, opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; const x = h('option', { value: v }, t); if (v === val) x.selected = true; return x; })); e.onchange = () => fn(e.value); return h('label', {}, name, e); };
@@ -512,7 +513,7 @@ const fmtB = x => { const u = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB']; let i = 
 const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const softmax = (a, T = 1) => { const m = Math.max(...a), e = a.map(x => Math.exp((x - m) / T)), z = e.reduce((p, c) => p + c, 0); return e.map(x => x / z); };
 // 折线图：series=[{name,color,pts:[[x,y]],dash}]，悬停显示数值
-function chart({ w = 760, ht = 260, x: [x0, x1], y: [y0, y1], xt, yt, series, xl = '', yl = '', logx = false, logy = false, fx = v => +v.toFixed(2), fy = v => +v.toFixed(3), marks = [], label = '折线图' }) {
+function chart({ w = innerWidth < 600 ? 400 : 760, ht = 260, x: [x0, x1], y: [y0, y1], xt, yt, series, xl = '', yl = '', logx = false, logy = false, fx = v => +v.toFixed(2), fy = v => +v.toFixed(3), marks = [], label = '折线图' }) {
   const L = 56, R = 16, T = 22, B = 38, g = svg(w, ht, label), lx = v => logx ? Math.log10(v) : v, ly = v => logy ? Math.log10(v) : v;
   const X = v => L + (lx(v) - lx(x0)) / (lx(x1) - lx(x0)) * (w - L - R), Y = v => ht - B - (ly(v) - ly(y0)) / (ly(y1) - ly(y0)) * (ht - T - B);
   for (const v of yt) g.append(s('path', { class: 'ax', d: `M${L} ${Y(v)}H${w - R}` }), s('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, String(fy(v))));

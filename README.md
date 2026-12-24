@@ -26,10 +26,26 @@ git push
 
 双击 `index.html` 可以在本地预览。
 
+## 大模型学习笔记和新版译文
+
+`papers/llm-notes.html` 是学习笔记的总目录，`llm-notes-01.html` 到 `llm-notes-14.html` 是各章。它们和 FineWeb、Mixtral、YaRN、QLoRA、LLaVA、SWE-agent、SWE-Gym 七篇译文都由 `src/` 里的 Markdown 生成，**不要直接改 `papers/` 里的这些网页**，改完源文件重新生成（需要 Node.js）：
+
+```
+cd src
+npm install          # 只需一次
+node build.mjs       # 生成全部；node build.mjs 03 只生成文件名含 03 的
+```
+
+- `src/notes/`：笔记各章。`src/papers/`：论文译文，图片在 `src/papers/img/`。
+- `src/demos/`：交互演示，`cNN.js` 对应第 NN 章。正文里写 `<div class="demo" data-demo="名字" data-title="标题"></div>` 就能插入。
+- 生成时会检查公式、图片、演示和站内链接，有问题会列出来。
+
+首页的标题、简介和标签在 `articles.js` 里改。笔记只登记总目录一条，各章从总目录进入。
+
 ## 删一篇文章
 
 删掉 `papers/` 里对应的文件，再删掉 `articles.js` 里对应的那一段，提交并推送。
 
 ## 说明
 
-译文与注释由 Claude 生成，是非官方翻译，仅供学习，请以原文为准。论文及图片版权归原作者所有，如有异议请提 issue。
+译文、注释与学习笔记由 Claude 生成，译文是非官方翻译，仅供学习，请以原文为准。论文及图片版权归原作者所有，如有异议请提 issue。

@@ -1,5 +1,24 @@
 window.ARTICLES = [
   {
+    "id": "llm-notes",
+    "title": "大模型学习笔记：从会 Transformer 到懂整个大模型",
+    "original": "共 14 章，附 62 个交互演示、学习路线和术语表",
+    "summary": "写给刚学会 Transformer 的你。从网页怎样变成训练数据讲起，依次讲位置编码、注意力、混合专家、优化器、预训练、基础设施、微调、强化学习对齐、多模态、评测，一直到怎样训练会用工具的智能体。每个概念都有比方、公式拆解和手算例子，很多还能动手拖一拖。",
+    "tags": [
+      "学习笔记",
+      "大模型",
+      "预训练",
+      "后训练",
+      "多模态",
+      "智能体"
+    ],
+    "date": "2026-12-24",
+    "length": "约 6.2 万字",
+    "file": "papers/llm-notes.html",
+    "cover": "covers/llm-notes.svg",
+    "pdf": ""
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
@@ -278,5 +297,119 @@ window.ARTICLES = [
     "file": "papers/deepseek-r1.html",
     "cover": "covers/deepseek-r1.svg",
     "pdf": "papers/deepseek-r1.pdf"
+  },
+  {
+    "id": "fineweb",
+    "title": "FineWeb 从网页到训练数据：正文全译与注释",
+    "original": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+    "summary": "15 万亿 token 的公开预训练数据集，每一步清洗都有对照实验：正文怎样抽取，为什么全局去重反而有害，50 多种规则怎样筛到 3 条，怎样让大模型给网页打教育分。含去重概率的可操作演示。",
+    "tags": [
+      "大模型",
+      "预训练",
+      "数据"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.2 万字",
+    "file": "papers/fineweb.html",
+    "cover": "covers/fineweb.svg",
+    "pdf": "papers/fineweb.pdf"
+  },
+  {
+    "id": "mixtral",
+    "title": "Mixtral 8x7B 混合专家模型：中文全译与注释",
+    "original": "Mixtral of Experts",
+    "summary": "8 个专家，每个词只请 2 个：总参数 467 亿，计算量只相当于 129 亿的模型。逐项核对参数量，讲清路由器怎样工作、专家到底学到了什么。学习混合专家最适合先读的一篇。",
+    "tags": [
+      "大模型",
+      "模型架构",
+      "混合专家"
+    ],
+    "date": "2026-12-24",
+    "length": "约 0.6 万字",
+    "file": "papers/mixtral.html",
+    "cover": "covers/mixtral.svg",
+    "pdf": "papers/mixtral.pdf"
+  },
+  {
+    "id": "yarn",
+    "title": "YaRN 高效扩展上下文窗口：中文全译与注释",
+    "original": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "summary": "模型只在短文本上训练过，怎样读懂长文？只放慢转得慢的那些维度，再调一调注意力的温度。从 RoPE 的旋转角度讲起，一步步推到 YaRN 的完整公式。",
+    "tags": [
+      "大模型",
+      "模型架构",
+      "注意力",
+      "长上下文"
+    ],
+    "date": "2026-12-24",
+    "length": "约 0.9 万字",
+    "file": "papers/yarn.html",
+    "cover": "covers/yarn.svg",
+    "pdf": "papers/yarn.pdf"
+  },
+  {
+    "id": "qlora",
+    "title": "QLoRA 量化大模型的高效微调：正文全译与注释",
+    "original": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "summary": "把 650 亿参数的模型压成 4 位，在一张 48 GB 的显卡上微调。讲清 NF4 的 16 个取值从哪来、二次量化省了多少显存，附一段可以算出 NF4 全部取值的代码，并标出原文几处算错的数字。",
+    "tags": [
+      "大模型",
+      "后训练",
+      "微调"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.6 万字",
+    "file": "papers/qlora.html",
+    "cover": "covers/qlora.svg",
+    "pdf": "papers/qlora.pdf"
+  },
+  {
+    "id": "llava",
+    "title": "LLaVA 视觉指令微调：正文全译与注释",
+    "original": "Visual Instruction Tuning",
+    "summary": "一个现成的视觉编码器、一个现成的语言模型，中间只接一个线性层，再用 GPT-4 写的约 15.8 万条对话训练，就得到能看图聊天的助手。今天多数开源多模态模型的起点。",
+    "tags": [
+      "大模型",
+      "多模态",
+      "后训练"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.1 万字",
+    "file": "papers/llava.html",
+    "cover": "covers/llava.svg",
+    "pdf": "papers/llava.pdf"
+  },
+  {
+    "id": "swe-agent",
+    "title": "SWE-agent 智能体与计算机的界面：正文全译与注释",
+    "original": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "summary": "模型一个字没改，只换了工具的设计，修复真实 bug 的成功率就明显提高。逐条翻译界面设计原则和消融实验，是理解智能体 harness 的必读论文。",
+    "tags": [
+      "大模型",
+      "智能体",
+      "harness"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1 万字",
+    "file": "papers/swe-agent.html",
+    "cover": "covers/swe-agent.svg",
+    "pdf": "papers/swe-agent.pdf"
+  },
+  {
+    "id": "swe-gym",
+    "title": "SWE-Gym 训练软件工程智能体与验证器：正文全译与注释",
+    "original": "Training Software Engineering Agents and Verifiers with SWE-Gym",
+    "summary": "怎样训练一个会修 bug 的模型？2438 个能运行、能自动判分的真实任务，用成功的轨迹微调，再训练一个验证器从多次尝试里挑最好的，解决率从 7% 提高到 32%。",
+    "tags": [
+      "大模型",
+      "智能体",
+      "后训练",
+      "harness"
+    ],
+    "date": "2026-12-24",
+    "length": "约 1.2 万字",
+    "file": "papers/swe-gym.html",
+    "cover": "covers/swe-gym.svg",
+    "pdf": "papers/swe-gym.pdf"
   }
 ];
