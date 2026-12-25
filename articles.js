@@ -204,6 +204,22 @@ window.ARTICLES = [
     "pdf": "papers/minitron.pdf"
   },
   {
+    "id": "cot-monitor",
+    "title": "思维链可监控性：看得见的思考，是一个脆弱的机会（全文翻译与注释）",
+    "original": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety",
+    "summary": "推理模型会把想法写成人能读懂的文字，作弊前常常先写出来。41 位来自不同机构的研究者一起提醒：这扇窗很有用，但可能被我们自己不小心关上。篇幅短，适合作为安全方向的入门。演示：你来当监控员，比较看得见思考和看不见思考时的判断；算一算误报很多的监控器为什么也能用。",
+    "tags": [
+      "人工智能安全",
+      "推理",
+      "思维链"
+    ],
+    "date": "2026-12-25",
+    "length": "约 8500 字",
+    "file": "papers/cot-monitor.html",
+    "cover": "covers/cot-monitor.svg",
+    "pdf": "papers/cot-monitor.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

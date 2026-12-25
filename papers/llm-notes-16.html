@@ -291,7 +291,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </table></div>
 <div class="admonition warn">
 <p class="admonition-title"><span class="tag">注意</span>思维链是难得的窗口，但很脆弱</p>
-<p>如果因为思考中出现“我来改一下测试”就惩罚它，模型学到的可能不是不作弊，而是<strong>作弊时不写出来</strong>。因此许多研究者建议：用思维链来监控，但不要直接拿它来施加训练压力。另外，写出来的理由也不一定是真正的原因。</p>
+<p>如果因为思考中出现“我来改一下测试”就惩罚它，模型学到的可能不是不作弊，而是<strong>作弊时不写出来</strong>。因此许多研究者建议：用思维链来监控，但不要直接拿它来施加训练压力（<a href="cot-monitor.html">思维链可监控性</a>一文专门讨论了这扇窗为什么有用，又会怎样关上）。另外，写出来的理由也不一定是真正的原因。</p>
 </div>
 <h2 id="s-16-7-可解释性-打开黑箱">16.7 可解释性：打开黑箱</h2>
 <h3 id="s-16-7-1-几种基本工具">16.7.1 几种基本工具</h3>
@@ -420,7 +420,7 @@ print(f&quot;训练后：找回 {(match() &gt; .95).sum()} / {n} 个概念，平
 <ul>
 <li>攻与防：<a href="https://arxiv.org/abs/2312.06674">Llama Guard</a>、<a href="https://arxiv.org/abs/2501.18837">宪法分类器</a>、<a href="https://arxiv.org/abs/2404.13208">指令层级</a>、<a href="https://arxiv.org/abs/2307.15043">通用对抗后缀</a>。</li>
 <li>隐私与水印：<a href="https://arxiv.org/abs/2012.07805">提取训练数据</a>、<a href="https://arxiv.org/abs/2311.17035">大规模提取</a>、<a href="https://arxiv.org/abs/2301.10226">语言模型水印</a>、<a href="https://arxiv.org/abs/2308.03296">影响函数</a>。</li>
-<li>对齐：<a href="https://arxiv.org/abs/2310.13548">谄媚</a>、<a href="https://arxiv.org/abs/2412.14093">伪装对齐</a>、<a href="https://arxiv.org/abs/2401.05566">潜伏智能体</a>、<a href="https://arxiv.org/abs/2502.17424">涌现性失调</a>、<a href="https://arxiv.org/abs/2312.09390">弱到强</a>、<a href="https://arxiv.org/abs/2507.11473">思维链可监控性</a>。</li>
+<li>对齐：<a href="https://arxiv.org/abs/2310.13548">谄媚</a>、<a href="https://arxiv.org/abs/2412.14093">伪装对齐</a>、<a href="https://arxiv.org/abs/2401.05566">潜伏智能体</a>、<a href="https://arxiv.org/abs/2502.17424">涌现性失调</a>、<a href="https://arxiv.org/abs/2312.09390">弱到强</a>、<a href="https://arxiv.org/abs/2507.11473">思维链可监控性</a>（<a href="cot-monitor.html">本站译文</a>）。</li>
 <li>可解释性：<a href="https://arxiv.org/abs/2209.10652">叠加的玩具模型</a>、<a href="https://arxiv.org/abs/2309.08600">稀疏自编码器</a>、<a href="https://arxiv.org/abs/2406.11717">拒绝由单一方向控制</a>。</li>
 </ul>
 </div>
