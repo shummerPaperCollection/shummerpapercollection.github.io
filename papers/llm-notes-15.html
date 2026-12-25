@@ -222,7 +222,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <div class="admonition warn">
 <p class="admonition-title"><span class="tag">注意</span>有些检索任务，单个向量在原理上就做不到</p>
 <p>把一段文字压成一个几百维的向量，信息必然丢失。编号、人名、否定词尤其容易出问题：“不含花生”和“含花生”的向量往往非常接近。</p>
-<p>理论研究进一步指出，维度固定时，能够表示的“哪几篇应该一起被找出来”的组合数量有上限；作者构造了一组很简单的测试，当时最好的嵌入模型也表现很差。所以实际系统几乎都会搭配关键词检索和重排。</p>
+<p>理论研究进一步指出，维度固定、得分又要明显拉开时，能够表示的“哪几篇应该一起被找出来”的组合数量有上限；作者构造了一组很简单的测试，当时最好的嵌入模型也表现很差（<a href="embedding-limits.html">全文翻译</a>，里面可以在圆周上亲手试出“找不到的组合”）。所以实际系统几乎都会搭配关键词检索和重排。</p>
 </div>
 <p>选择嵌入模型时可以参考 MTEB 这类榜单，它涵盖检索、分类、聚类等任务。但最终要用<strong>自己的问题</strong>来测。</p>
 <h2 id="s-15-3-RAG-一步一步搭起来">15.3 RAG：一步一步搭起来</h2>
@@ -506,7 +506,7 @@ for i in sorted(rrf, key=lambda i: -rrf[i]):
 <h2 id="s-来源">来源</h2>
 <ul>
 <li>检索与 RAG：<a href="https://arxiv.org/abs/2005.11401">RAG</a>、<a href="https://arxiv.org/abs/2004.04906">DPR</a>、<a href="https://arxiv.org/abs/2004.12832">ColBERT</a>、<a href="https://arxiv.org/abs/2212.10496">HyDE</a>、<a href="https://arxiv.org/abs/2404.16130">GraphRAG</a>、<a href="https://arxiv.org/abs/2407.01449">ColPali</a>、<a href="https://arxiv.org/abs/2112.04426">RETRO</a>、<a href="https://arxiv.org/abs/2309.15217">Ragas</a>。</li>
-<li>嵌入：<a href="https://arxiv.org/abs/2205.13147">Matryoshka</a>、<a href="https://arxiv.org/abs/2210.07316">MTEB</a>、<a href="https://arxiv.org/abs/2508.21038">嵌入检索的理论局限</a>。</li>
+<li>嵌入：<a href="https://arxiv.org/abs/2205.13147">Matryoshka</a>、<a href="https://arxiv.org/abs/2210.07316">MTEB</a>、<a href="https://arxiv.org/abs/2508.21038">嵌入检索的理论局限</a>（<a href="embedding-limits.html">本站译文</a>）。</li>
 <li>提示优化：<a href="https://arxiv.org/abs/2310.03714">DSPy</a>、<a href="https://arxiv.org/abs/2507.19457">GEPA</a>。</li>
 <li>工作流的五种搭法参考 <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a>。</li>
 </ul>

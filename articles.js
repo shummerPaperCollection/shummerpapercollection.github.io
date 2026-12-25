@@ -220,6 +220,22 @@ window.ARTICLES = [
     "pdf": "papers/cot-monitor.pdf"
   },
   {
+    "id": "embedding-limits",
+    "title": "向量检索的理论上限（全文翻译与注释）",
+    "original": "On the Theoretical Limitations of Embedding-Based Retrieval",
+    "summary": "每篇文档变成一个向量，再找最接近问题的几个，这是知识库问答的常见做法。论文证明它有上限：维度固定时，总有一些文档组合怎么问都找不出来。作者还出了一份像小学题的测试，最好的嵌入模型几乎全军覆没，老式的关键词检索却接近满分。演示：在圆周上亲手找出“找不到的组合”，计算需要多少维，并在浏览器里重做论文的优化实验。",
+    "tags": [
+      "检索",
+      "嵌入",
+      "RAG"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.5 万字",
+    "file": "papers/embedding-limits.html",
+    "cover": "covers/embedding-limits.svg",
+    "pdf": "papers/embedding-limits.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
