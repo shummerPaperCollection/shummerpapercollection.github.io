@@ -139,6 +139,23 @@ window.ARTICLES = [
     "pdf": "papers/ruler.pdf"
   },
   {
+    "id": "titans",
+    "title": "Titans 在测试时学习记忆：全文翻译与注释",
+    "original": "Titans: Learning to Memorize at Test Time",
+    "summary": "让模型在读文章时更新自己的一小块参数，越出乎意料的内容记得越牢。正文和附录全译，附两个真实计算的演示，并指出原文几处对不上的数字。",
+    "tags": [
+      "大模型",
+      "注意力",
+      "长上下文",
+      "架构"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.9 万字",
+    "file": "papers/titans.html",
+    "cover": "covers/titans.svg",
+    "pdf": "papers/titans.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
