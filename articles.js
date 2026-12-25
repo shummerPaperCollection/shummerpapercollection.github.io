@@ -172,6 +172,22 @@ window.ARTICLES = [
     "pdf": "papers/terminal-bench.pdf"
   },
   {
+    "id": "absolute-zero",
+    "title": "Absolute Zero 自己出题、自己解题的推理训练：正文全译与注释",
+    "original": "Absolute Zero: Reinforced Self-play Reasoning with Zero Data",
+    "summary": "题目用完了怎么办？让同一个模型轮流当老师和学生，Python 负责检查题目、给出答案和判分。强化学习阶段不用任何人写的题。演示：出题者的奖励为什么会偏爱“四次能对一次”的题；演绎、溯因、归纳三种考法你来做。注释里拆解了“零数据”和“领先 1.8 分”该怎样理解。",
+    "tags": [
+      "强化学习",
+      "推理",
+      "自我博弈"
+    ],
+    "date": "2026-12-25",
+    "length": "约 2.2 万字",
+    "file": "papers/absolute-zero.html",
+    "cover": "covers/absolute-zero.svg",
+    "pdf": "papers/absolute-zero.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
