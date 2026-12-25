@@ -188,6 +188,22 @@ window.ARTICLES = [
     "pdf": "papers/absolute-zero.pdf"
   },
   {
+    "id": "minitron",
+    "title": "Minitron 用剪枝和蒸馏得到小模型：全文翻译与注释",
+    "original": "Compact Language Models via Pruning and Knowledge Distillation",
+    "summary": "只训最大的模型，小的从它身上剪出来，再让大模型当老师教一教，每个小模型只需四十分之一的词元。论文把剪哪里、怎样打分、怎样教都试了一遍，写成十条经验。演示：亲手剪一个小网络，看名次怎样在再训练后翻转；算一算为什么省 40 倍最后只剩 1.8 倍。",
+    "tags": [
+      "模型压缩",
+      "剪枝",
+      "知识蒸馏"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.4 万字",
+    "file": "papers/minitron.html",
+    "cover": "covers/minitron.svg",
+    "pdf": "papers/minitron.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
