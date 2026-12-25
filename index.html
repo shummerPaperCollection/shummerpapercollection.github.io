@@ -59,14 +59,16 @@ footer{color:var(--soft);font-size:14px;padding-block:0 48px}
 <script>
 {
 const $ = i => document.getElementById(i);
-const all = [...(window.ARTICLES || [])].sort((a, b) => b.date.localeCompare(a.date));
+// 置顶的排最前，其余按日期从新到旧
+const all = [...(window.ARTICLES || [])].sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.date.localeCompare(a.date));
+const newest = all.reduce((d, a) => a.date > d ? a.date : d, '');
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const link = (a, text, cls) => { const e = el('a', text, cls); e.href = a.file; return e; };
 const info = a => el('p', [a.length, ...(a.tags || [])].filter(Boolean).join(' · '), 'info');
 const heading = (tag, a) => { const h = el(tag); h.append(link(a, a.title)); return h; };
 let tag = '';
 
-$('count').textContent = all.length ? `共 ${all.length} 篇，最近更新于 ${all[0].date}` : '还没有文章';
+$('count').textContent = all.length ? `共 ${all.length} 篇，最近更新于 ${newest}` : '还没有文章';
 
 // 最新一篇
 const first = all[0];

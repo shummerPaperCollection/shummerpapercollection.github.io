@@ -848,7 +848,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <div class="admonition note">
 <p class="admonition-title"><span class="tag">学习笔记</span>后来的发展</p>
 <ul>
-<li><strong>V-JEPA 2</strong>（2025）：把视频增加到 100 万小时以上，再用少量机器人数据训练出能根据动作预测未来的版本，用于规划抓取。见<a href="llm-notes-11.html">笔记第 11 章</a>的世界模型部分。</li>
+<li><strong><a href="vjepa2.html">V-JEPA 2</a></strong>（2025，本站有全译）：把视频增加到 100 万小时以上，再用少量机器人数据训练出能根据动作预测未来的版本，用于规划抓取。见<a href="llm-notes-11.html">笔记第 11 章</a>的世界模型部分。</li>
 <li><strong>不再依赖“老师”</strong>：LeJEPA、LeWorldModel 用统计正则直接约束表示的分布，去掉了滑动平均。它们为什么仍会坍缩、怎样补救，见 <a href="sadl.html">SADL 精读</a>。</li>
 </ul>
 </div>
@@ -932,7 +932,7 @@ function chart({ w = innerWidth < 600 ? 400 : 760, ht = 260, x: [x0, x1], y: [y0
 const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 function runDemos() { document.querySelectorAll('.demo[data-demo]').forEach(el => { const f = DEMO[el.dataset.demo]; el.replaceChildren(h('p', { class: 'demo-h' }, el.dataset.title || '')); try { f(el); } catch (e) { el.append(h('p', {}, '演示加载失败：' + e.message)); console.error(e); } }); }
 
-// JEPA 三篇（I-JEPA、V-JEPA、SADL）的演示
+// JEPA 四篇（I-JEPA、V-JEPA、V-JEPA 2、SADL）的演示
 const jBlock = (r, lo, hi, a0 = .75, a1 = 1.5, S = 14) => { const n = S * S * (lo + r() * (hi - lo)), ar = a0 + r() * (a1 - a0), h = Math.min(S, Math.round(Math.sqrt(n * ar))), w = Math.min(S, Math.round(Math.sqrt(n / ar))), y = Math.floor(r() * (S - h + 1)), x = Math.floor(r() * (S - w + 1)), a = []; for (let i = y; i < y + h; i++) for (let j = x; j < x + w; j++) a.push(i * S + j); return a; };
 const jGrid = (g, x0, y0, c, col, op) => { for (let i = 0; i < 196; i++) g.append(s('rect', { x: x0 + (i % 14) * c, y: y0 + Math.floor(i / 14) * c, width: c - 1.5, height: c - 1.5, rx: 2, fill: col(i), 'fill-opacity': op ? op(i) : 1 })); };
 
@@ -1010,6 +1010,37 @@ DEMO['sadl'] = el => {
   const mk = () => [slider('公共分量的大小', 0, 9, .1, sh, v => { run++; sh = v; draw(); }, v => v.toFixed(1)), slider('主方向的差异', .1, 2, .05, s1, v => { run++; s1 = v; draw(); }, v => v.toFixed(2)), slider('次方向的差异', .02, 2, .02, s2, v => { run++; s2 = v; draw(); }, v => v.toFixed(2))], ctl = h('div', { class: 'row' }, ...mk());
   const fix = () => { const id = ++run; let v = [Math.max(sh, .02), s1, s2].map(Math.log), n = 0; const f = () => { if (id !== run) return; for (let i = 0; i < 3; i++) { q0 = cap(...v.map(Math.exp)).q; const L = loss(v); if (L < 1e-7) { n = 999; break; } const gr = v.map((_, k) => { const p = [...v], m = [...v]; p[k] += 1e-4; m[k] -= 1e-4; return (loss(p) - loss(m)) / 2e-4; }), z = Math.hypot(...gr) || 1; v = v.map((x, k) => x - Math.min(.06, .4 * z) * gr[k] / z); } [sh, s1, s2] = v.map(Math.exp); draw(); if (++n < 160) requestAnimationFrame(f); else ctl.replaceChildren(...mk()); }; f(); };
   el.append(ctl, row(button('加上 SADL，自动修正', fix), button('恢复开头的样子', () => { run++; [sh, s1, s2] = [8, .35, .15]; ctl.replaceChildren(...mk()); draw(); })), box, st, say, h('p', { class: 'mut', style: 'margin:4px 0 0' }, '80 个二维样本，按论文公式实时计算（γ = 9）。为便于演示，假定端点正则的满足程度固定为 0.9，并只使用“激发”这一项供给。')); draw();
+};
+
+DEMO['cem'] = el => {
+  // 平面到达任务：真实位移 = 动作；世界模型以为位移 = 动作转过 θ 角（相机歪了）。每个动作最多 7.5 厘米
+  const LIM = .075, S0 = [.02, .02], G = [.3, -.22], TOP = 10; let N = 200, th = 0, open = false, seed = 5, run = 0, p, im, path, mu, sd, it, pts;
+  const box = h('div'), say = h('p', { class: 'say' }), clip = v => { const L = Math.hypot(...v); return L > LIM ? v.map(x => x * LIM / L) : v; }, dist = q => Math.hypot(q[0] - G[0], q[1] - G[1]); let r;
+  const gs = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r()), rot = a => { const t = th * Math.PI / 180; return [a[0] * Math.cos(t) - a[1] * Math.sin(t), a[0] * Math.sin(t) + a[1] * Math.cos(t)]; };
+  const imag = a => { const d = rot(a), q = open ? im : p; return [q[0] + d[0], q[1] + d[1]]; }, E = a => { const q = imag(a); return Math.hypot(q[0] - G[0], q[1] - G[1]); };
+  const fresh = () => { mu = [0, 0]; sd = [LIM * .6, LIM * .6]; it = 0; pts = []; }, reset = () => { run++; r = rng(seed); p = [...S0]; im = [...S0]; path = [[...S0]]; fresh(); };
+  const cem = () => { const a = Array.from({ length: N }, () => { const v = clip([0, 1].map(k => mu[k] + sd[k] * gs())); return [E(v), v]; }).sort((x, y) => x[0] - y[0]), b = a.slice(0, TOP); mu = clip([0, 1].map(k => b.reduce((s, x) => s + x[1][k], 0) / TOP)); sd = [0, 1].map(k => Math.sqrt(b.reduce((s, x) => s + (x[1][k] - mu[k]) ** 2, 0) / TOP) + 1e-5); pts = a.map((x, i) => [x[1], i < TOP]); it++; };
+  const act = () => { while (it < 10) cem(); im = imag(mu); p = [p[0] + mu[0], p[1] + mu[1]]; path.push([...p]); fresh(); };
+  const draw = () => {
+    const g = svg(760, 300, '规划过程与离目标的距离'), xs = [...path, G].map(q => q[0]), ys = [...path, G].map(q => q[1]), x0 = Math.min(-.03, ...xs), y1 = Math.max(.07, ...ys), K = Math.min(640, 350 / (Math.max(.42, ...xs) - x0), 236 / (y1 - Math.min(-.28, ...ys))), X = q => [26 + (q[0] - x0) * K, 44 + (y1 - q[1]) * K], dot = (q, R, c, o = {}) => { const [x, y] = X(q); return s('circle', { cx: x, cy: y, r: R, fill: c, ...o }); };
+    g.append(s('rect', { x: 6, y: 6, width: 400, height: 288, rx: 6, fill: 'none', stroke: 'var(--line)' }), s('text', { class: 't', x: 16, y: 26 }, '桌面俯视图'));
+    const cl = s('g', {}); g.append(cl); pts.forEach(([a, top]) => { const q = [p[0] + a[0], p[1] + a[1]]; cl.append(dot(q, top ? 3.4 : 1.8, top ? 'var(--s2)' : 'var(--s1)', { 'fill-opacity': top ? 1 : .35 })); });
+    g.append(s('path', { d: 'M' + path.map(q => X(q).map(v => v.toFixed(1)).join(' ')).join('L'), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2 })); path.forEach(q => g.append(dot(q, 3, 'var(--s1)')));
+    const [gx, gy] = X(G), [px, py] = X(p); g.append(s('circle', { cx: gx, cy: gy, r: 9, fill: 'none', stroke: 'var(--s3)', 'stroke-width': 3 }), s('text', { class: 't', x: gx + 14, y: gy + 5 }, '目标'), s('circle', { cx: px, cy: py, r: 7, fill: 'var(--s1)', stroke: 'var(--bg)', 'stroke-width': 2 }));
+    if (it) { const [mx, my] = X([p[0] + mu[0], p[1] + mu[1]]); g.append(s('path', { d: `M${px} ${py}L${mx} ${my}`, stroke: 'var(--s2)', 'stroke-width': 3 })); }
+    const D = path.map(dist), n = Math.max(10, D.length - 1), top = Math.max(.45, ...D), x = i => 462 + i / n * 280, y = v => 262 - v / top * 220;
+    g.append(s('text', { class: 't', x: 440, y: 26 }, '每一步之后离目标多远（厘米）'), s('path', { d: `M462 42V262H742`, fill: 'none', stroke: 'var(--line)' }));
+    [0, .2, .4].forEach(v => g.append(s('text', { class: 't', x: 454, y: y(v) + 4, 'text-anchor': 'end' }, String(Math.round(v * 100))))); [0, Math.round(n / 2), n].forEach(i => g.append(s('text', { class: 't', x: x(i), y: 282, 'text-anchor': 'middle' }, i + ' 步')));
+    g.append(s('path', { d: 'M' + D.map((v, i) => x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('L'), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2 })); D.forEach((v, i) => g.append(s('circle', { cx: x(i), cy: y(v), r: 3.5, fill: 'var(--s1)' })));
+    box.replaceChildren(g); const d = dist(p) * 100, k = path.length - 1, grow = k > 1 && D[k] > D[0];
+    say.innerHTML = it ? `第 ${k + 1} 个动作，第 ${it} 轮撒点：蓝点是 ${N} 个候选动作的落点，橙点是模型认为最好的 ${TOP} 个。散布约 ${(sd[0] * 100).toFixed(2)} × ${(sd[1] * 100).toFixed(2)} 厘米${it > 2 ? '，已经收得很紧' : '，再撒几轮会更集中'}。${th ? '橙线偏离了目标方向，因为模型对坐标轴的理解歪了。' : ''}`
+      : !k ? '先点“撒一轮”，看候选动作怎样一轮轮收紧；再点“执行这一步”。' : `走了 ${k} 步，离目标还有 <b>${d.toFixed(1)} 厘米</b>。` + (d < 4 ? '到达了（论文中三个到达任务的误差都在 4 厘米以内）。' : grow ? '越走越远：坐标轴歪得太厉害，“重新看一眼”也救不回来。' : open ? '闭着眼走时，机器人只相信自己的想象，歪掉的部分没有人纠正。' : k > 11 ? '一直在目标附近绕圈：每一步都偏，纠正的动作也一起偏。' : '还没到，继续。');
+  };
+  const auto = () => { const id = ++run; let n = 0; fresh(); const f = () => { if (id !== run) return; act(); draw(); if (++n < 14 && dist(open ? im : p) > .01) setTimeout(f, 260); }; f(); };
+  const cfg = f => v => { f(v); reset(); draw(); }; reset();
+  el.append(h('div', { class: 'row' }, slider('每轮候选动作数', 20, 800, 20, N, cfg(v => N = v)), slider('相机歪了多少度', 0, 120, 5, th, cfg(v => th = v), v => v + '°')), row(...seg([[false, '每步重新看'], [true, '闭着眼走完']], open, cfg(v => open = v))),
+    row(button('撒一轮', () => { run++; if (it < 10) cem(); draw(); }), button('执行这一步', () => { run++; act(); draw(); }), button('自动走到目标', auto), button('重来', () => { seed++; reset(); draw(); })), box, say,
+    h('p', { class: 'mut', style: 'margin:4px 0 0' }, '简化到平面上的示意：世界模型直接预测坐标，不经过图像特征；能量是预测位置与目标的直线距离；每个动作最多移动 7.5 厘米；每个动作撒 10 轮，每轮保留最好的 10 个，轮数和保留个数与论文相同（论文每轮撒 800 个）。不是论文的机器人实验。')); draw();
 };
 
 runDemos();})();</script>

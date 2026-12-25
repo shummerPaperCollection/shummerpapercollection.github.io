@@ -28,7 +28,7 @@ git push
 
 ## 大模型学习笔记和新版译文
 
-`papers/llm-notes.html` 是学习笔记的总目录，`llm-notes-01.html` 到 `llm-notes-16.html` 是各章。它们和 FineWeb、Mixtral、YaRN、QLoRA、LLaVA、SWE-agent、SWE-Gym、V-JEPA 八篇译文，以及 I-JEPA、SADL 两篇精读，都由 `src/` 里的 Markdown 生成，**不要直接改 `papers/` 里的这些网页**，改完源文件重新生成（需要 Node.js）：
+`papers/llm-notes.html` 是学习笔记的总目录，`llm-notes-01.html` 到 `llm-notes-16.html` 是各章。它们和 FineWeb、Mixtral、YaRN、QLoRA、LLaVA、SWE-agent、SWE-Gym、V-JEPA、V-JEPA 2 九篇译文，以及 I-JEPA、SADL 两篇精读，都由 `src/` 里的 Markdown 生成，**不要直接改 `papers/` 里的这些网页**，改完源文件重新生成（需要 Node.js）：
 
 ```
 cd src
@@ -37,10 +37,10 @@ node build.mjs       # 生成全部；node build.mjs 03 只生成文件名含 03
 ```
 
 - `src/notes/`：笔记各章。`src/papers/`：论文译文和精读（开头写 `kind: read` 的是精读：论文许可证不允许发布译文，所以只用自己的话讲解），图片在 `src/papers/img/`。
-- `src/demos/`：交互演示，`cNN.js` 对应第 NN 章，`jepa.js` 供三篇 JEPA 论文使用。正文里写 `<div class="demo" data-demo="名字" data-title="标题"></div>` 就能插入。
+- `src/demos/`：交互演示，`cNN.js` 对应第 NN 章，`jepa.js` 供四篇 JEPA 论文使用。正文里写 `<div class="demo" data-demo="名字" data-title="标题"></div>` 就能插入。
 - 生成时会检查公式、图片、演示和站内链接，有问题会列出来。
 
-首页的标题、简介和标签在 `articles.js` 里改。笔记只登记总目录一条，各章从总目录进入。
+首页的标题、简介和标签在 `articles.js` 里改；写了 `"pin": true` 的文章固定在首页最上面（现在是学习笔记）。笔记只登记总目录一条，各章从总目录进入。
 
 ## 删一篇文章
 

@@ -1,6 +1,7 @@
 window.ARTICLES = [
   {
     "id": "llm-notes",
+    "pin": true,
     "title": "大模型学习笔记：从会 Transformer 到懂整个大模型",
     "original": "共 16 章，附 67 个交互演示、学习路线和术语表",
     "summary": "写给刚学会 Transformer 的你。从网页怎样变成训练数据讲起，依次讲位置编码、注意力、混合专家、优化器、预训练、基础设施、微调、强化学习对齐、多模态、评测，一直到怎样训练会用工具的智能体，以及检索增强、安全与可解释性。每个概念都有比方、公式拆解和手算例子，很多还能动手拖一拖。",
@@ -17,6 +18,24 @@ window.ARTICLES = [
     "file": "papers/llm-notes.html",
     "cover": "covers/llm-notes.svg",
     "pdf": ""
+  },
+  {
+    "id": "vjepa2",
+    "title": "V-JEPA 2 会理解、预测和规划的视频模型：正文全译与注释",
+    "original": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "summary": "先看 100 万小时视频学会“看”，再用不到 62 小时的机器人录像学会“动”，就能在没见过的实验室里抓取和摆放物体。附可操作的规划演示，看候选动作怎样一轮轮收紧。",
+    "tags": [
+      "大模型",
+      "多模态",
+      "自监督",
+      "世界模型",
+      "机器人"
+    ],
+    "date": "2026-12-25",
+    "length": "约 2.6 万字",
+    "file": "papers/vjepa2.html",
+    "cover": "covers/vjepa2.svg",
+    "pdf": "papers/vjepa2.pdf"
   },
   {
     "id": "minimax-m4",
