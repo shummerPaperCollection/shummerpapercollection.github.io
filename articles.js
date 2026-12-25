@@ -156,6 +156,22 @@ window.ARTICLES = [
     "pdf": "papers/titans.pdf"
   },
   {
+    "id": "terminal-bench",
+    "title": "Terminal-Bench 智能体能在命令行里干好专业的活吗：正文全译与注释",
+    "original": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+    "summary": "89 道真实的命令行难题，每题一台独立的小电脑，只看最后结果。附全部 55 种“模型 + 外壳”组合的成绩，以及智能体最常犯的九种错误。演示：亲手当一回智能体做题并接受测试；比较同一模型换外壳后的差距。注释里说明了 2.1 版为何修正 28 道题。",
+    "tags": [
+      "智能体",
+      "评测",
+      "Harness"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.2 万字",
+    "file": "papers/terminal-bench.html",
+    "cover": "covers/terminal-bench.svg",
+    "pdf": "papers/terminal-bench.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
