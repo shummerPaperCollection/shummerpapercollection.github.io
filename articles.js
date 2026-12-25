@@ -411,5 +411,22 @@ window.ARTICLES = [
     "file": "papers/swe-gym.html",
     "cover": "covers/swe-gym.svg",
     "pdf": "papers/swe-gym.pdf"
+  },
+  {
+    "id": "vjepa",
+    "title": "V-JEPA 从视频中学习视觉表示：正文全译与注释",
+    "original": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+    "summary": "把视频遮住约九成，只预测缺失部分的特征，不用标签、文字或像素重建。看懂动作的能力比最好的图像模型高 21 个点以上，是 LeCun 世界模型路线的重要一步。",
+    "tags": [
+      "大模型",
+      "多模态",
+      "自监督",
+      "世界模型"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.2 万字",
+    "file": "papers/vjepa.html",
+    "cover": "covers/vjepa.svg",
+    "pdf": "papers/vjepa.pdf"
   }
 ];
