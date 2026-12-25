@@ -413,6 +413,22 @@ window.ARTICLES = [
     "pdf": "papers/swe-gym.pdf"
   },
   {
+    "id": "ijepa",
+    "title": "I-JEPA 精读：猜特征，不猜像素",
+    "original": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "summary": "遮住图片的几大块，让模型猜它们的“意思”而不是颜色。用自己的话讲清三种自监督方法的区别、掩码为什么决定成败，并附可运行的最小实现。因许可证限制，这是精读，不是译文。",
+    "tags": [
+      "大模型",
+      "多模态",
+      "自监督"
+    ],
+    "date": "2026-12-25",
+    "length": "约 3500 字",
+    "file": "papers/ijepa.html",
+    "cover": "covers/ijepa.svg",
+    "pdf": ""
+  },
+  {
     "id": "vjepa",
     "title": "V-JEPA 从视频中学习视觉表示：正文全译与注释",
     "original": "Revisiting Feature Prediction for Learning Visual Representations from Video",
@@ -428,5 +444,22 @@ window.ARTICLES = [
     "file": "papers/vjepa.html",
     "cover": "covers/vjepa.svg",
     "pdf": "papers/vjepa.pdf"
+  },
+  {
+    "id": "sadl",
+    "title": "SADL 精读：表示坍缩是一场供需失衡",
+    "original": "SADL: On the Demand-Supply Geometry of Representation Collapse",
+    "summary": "最后一层看起来很健康，前面的编码器却可能早已坍缩。用演示和代码解释批归一化造成的盲区，以及 SADL 怎样按“供不应求”来修正。因许可证限制，这是精读，不是译文。",
+    "tags": [
+      "大模型",
+      "多模态",
+      "自监督",
+      "世界模型"
+    ],
+    "date": "2026-12-25",
+    "length": "约 3500 字",
+    "file": "papers/sadl.html",
+    "cover": "covers/sadl.svg",
+    "pdf": ""
   }
 ];

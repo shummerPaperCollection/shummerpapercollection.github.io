@@ -127,7 +127,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <p>不需要在所有卡之间做全局归一化，显存友好，小批量也有效。它和后续版本是目前最常用的视觉编码器之一。</p>
 <h3 id="s-11-2-2-其他训练方式">11.2.2 其他训练方式</h3>
 <ul>
-<li><strong>自监督</strong>：不需要文字。MAE 遮住 75% 的图块再还原；DINO 让同一张图的不同裁剪得到一致的表示，空间细节保留得更好；I-JEPA 遮住几大块，预测它们的<strong>特征</strong>而不是像素，见 <a href="https://arxiv.org/abs/2301.08243">I-JEPA</a> 原文，以及它的视频版 <a href="vjepa.html">V-JEPA 译文</a>。</li>
+<li><strong>自监督</strong>：不需要文字。MAE 遮住 75% 的图块再还原；DINO 让同一张图的不同裁剪得到一致的表示，空间细节保留得更好；I-JEPA 遮住几大块，预测它们的<strong>特征</strong>而不是像素，见 <a href="ijepa.html">I-JEPA 精读</a>。</li>
 <li><strong>看图写话</strong>：CoCa 等把对比学习和生成描述结合起来。</li>
 <li><strong>与语言模型一起训练</strong>：接上语言模型后继续更新编码器，学习率取语言模型的十分之一左右，避免冲掉已学到的东西。</li>
 </ul>
@@ -371,7 +371,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tbody>
 </table></div>
 <p>它们的意义在于：机器人和智能体可以先在“想象”里试错，再到真实世界行动。争论的焦点是，预测每个像素是否必要：树叶怎样晃动很难预测，对决策却毫无用处。</p>
-<p>预测抽象表示也有自己的麻烦：答案由模型自己产生，它可能让所有画面都得到同一个表示，误差为 0，却什么也没学到。这叫<strong>表示坍缩</strong>。<a href="vjepa.html">V-JEPA 译文</a>里有可以动手试的演示，<a href="https://arxiv.org/abs/2611.21596">SADL</a> 专门研究怎样发现和防止它（英文原文）。</p>
+<p>预测抽象表示也有自己的麻烦：答案由模型自己产生，它可能让所有画面都得到同一个表示，误差为 0，却什么也没学到。这叫<strong>表示坍缩</strong>。<a href="sadl.html">SADL 精读</a>讲怎样发现和防止它，里面有可以动手试的演示。</p>
 <h2 id="s-11-9-从看到做-视觉-语言-动作模型">11.9 从看到做：视觉—语言—动作模型</h2>
 <p>让多模态模型控制机器人，只需再加一种输出：<strong>动作</strong>。把“手臂前移 2 厘米、夹爪闭合”编成 token 或连续向量，用示范数据训练，就得到 VLA（Vision-Language-Action）模型，RT-2、OpenVLA、π0 是代表。借助语言模型的常识，它能理解从没在示范中出现过的指令，如“把快要过期的那盒牛奶拿走”。主要瓶颈是真实机器人的数据稀缺，因此大量使用仿真和人类视频。</p>
 <h2 id="s-11-10-动手-图块切分-对比学习-流匹配">11.10 动手：图块切分、对比学习、流匹配</h2>
@@ -444,7 +444,7 @@ with torch.no_grad():
 </ol>
 </details>
 </div>
-<p><strong>接着读</strong>：<a href="llava.html">LLaVA 译文</a>、<a href="vjepa.html">V-JEPA 译文</a>、<a href="llama3.html#s-7-%E8%A7%86%E8%A7%89%E5%AE%9E%E9%AA%8C">Llama 3 第 7 节</a>、<a href="minimax-m4.html#s-2-%E6%9E%B6%E6%9E%84">MiniMax-M4 第 2 章</a>。</p>
+<p><strong>接着读</strong>：<a href="llava.html">LLaVA 译文</a>、<a href="ijepa.html">I-JEPA 精读</a>、<a href="vjepa.html">V-JEPA 译文</a>、<a href="sadl.html">SADL 精读</a>、<a href="llama3.html#s-7-%E8%A7%86%E8%A7%89%E5%AE%9E%E9%AA%8C">Llama 3 第 7 节</a>、<a href="minimax-m4.html#s-2-%E6%9E%B6%E6%9E%84">MiniMax-M4 第 2 章</a>。</p>
 <div class="refs">
 <h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
 <ul>
