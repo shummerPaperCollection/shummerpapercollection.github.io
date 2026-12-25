@@ -653,6 +653,28 @@ DEMO['hatk'] = el => {
   el.append(h('div', { class: 'row' }, slider('单次平均成功率', .05, .99, .01, v.m, q => { v.m = q; draw(); }, q => Math.round(q * 100) + '%'), slider('任务难度的差别', 0, 1, .05, v.s, q => { v.s = q; draw(); }, q => q < .1 ? '几乎相同' : q < .5 ? '中等' : '很大'), slider('尝试次数 k', 1, K, 1, v.k, q => { v.k = q; draw(); })), box, st, say,
     h('p', { class: 'mut', style: 'margin:4px 0 0' }, '译者的示意：假设各任务的成功率服从贝塔分布，平均值由第一个滑块决定，分散程度由第二个决定。初始位置特意调到接近论文中 gpt-4o 的零售成绩（单次约 61%，8 次全对约 25%），其他位置都是假想，实测曲线见图 4。')); draw();
 };
+// SWE-bench：选一个补丁，看 F2P / P2P 测试怎样判
+DEMO['patchjudge'] = el => {
+  const T = [['开关打开：Other Parameters 用参数格式', 1], ['开关打开：能识别参数类型', 1], ['开关关闭：保持原来的格式', 0], ['开关关闭：引用类名时不变样', 0], ['普通 Parameters 一节不受影响', 0]];
+  const P = {
+    none: ['不打补丁', ' def 解析其他参数(段落):\n     return 普通格式("Other Parameters", 段落)', [0, 0, 1, 1, 1]],
+    model: ['模型写的', ' def 解析其他参数(段落):\n-    return 普通格式("Other Parameters", 段落)\n+    return 参数格式(段落)', [1, 1, 0, 0, 1]],
+    half: ['只处理一种写法', ' def 解析其他参数(段落):\n+    if 配置.开关 and 段落 没有类型:\n+        return 参数格式(段落)\n     return 普通格式("Other Parameters", 段落)', [1, 0, 1, 1, 1]],
+    wrong: ['改错了地方', '-def 解析参数(段落):\n+def 解析参数(段落, 其他=False):\n-    return 参数格式(段落)\n+    return 普通格式("Parameters", 段落)', [0, 0, 1, 1, 0]],
+    gold: ['参考答案', ' def 解析其他参数(段落):\n-    return 普通格式("Other Parameters", 段落)\n+    if 配置.开关:\n+        return 参数格式(段落)\n+    else:\n+        return 普通格式("Other Parameters", 段落)', [1, 1, 1, 1, 1]]
+  };
+  let cur = 'model'; const box = h('div'), say = h('p', { class: 'say' });
+  const draw = () => {
+    const [, d, r] = P[cur], f = r.filter((x, i) => T[i][1] && x).length, p = r.filter((x, i) => !T[i][1] && x).length, name = f === 2 ? (p === 3 ? '已解决' : '解决但有破坏') : f ? (p === 3 ? '部分解决' : '半成品') : (p === 3 ? '空操作' : '倒退');
+    const pre = h('pre', { style: 'margin:8px 0;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere' });
+    d.split('\n').forEach(l => pre.append(h('div', { style: l[0] === '+' ? 'background:rgba(30,160,90,.18)' : l[0] === '-' ? 'background:rgba(220,70,60,.18)' : '' }, l)));
+    const tb = h('table', { style: 'width:100%' }, h('thead', {}, h('tr', {}, ...['测试', '类型', '打补丁前', '打补丁后'].map(x => h('th', {}, x)))), h('tbody', {}, ...T.map(([n, k], i) => h('tr', {}, h('td', {}, n), h('td', {}, k ? 'F2P' : 'P2P'), h('td', { style: 'white-space:nowrap' }, k ? '✗ 失败' : '✓ 通过'), h('td', { style: 'white-space:nowrap;font-weight:600;color:' + (r[i] ? 'var(--s3)' : 'var(--s2)') }, r[i] ? '✓ 通过' : '✗ 失败')))));
+    box.replaceChildren(pre, tb);
+    say.innerHTML = `目标测试 F2P 通过 <b>${f}/2</b>，旧功能测试 P2P 通过 <b>${p}/3</b>，结局是<b>“${name}”</b>，SWE-bench 记 <b>${f === 2 && p === 3 ? '1' : '0'}</b> 分。` + { none: '什么都不改，问题当然还在。', model: '它把功能写死了，好像开关永远打开。只看新功能会以为修好了，旧测试立刻把它揪出来。', half: '修好一半也不给分，这是一项很严格的考试。', wrong: '动了不相干的函数，问题没解决，还弄坏了原来好的部分。', gold: '先看开关，再决定用哪种格式，新旧两边都照顾到。' }[cur];
+  };
+  el.append(h('div', { class: 'row' }, seg(Object.entries(P).map(([k, v]) => [k, v[0]]), cur, k => { cur = k; draw(); })), box, say,
+    h('p', { class: 'mut', style: 'margin:4px 0 0' }, '译者的简化示意：取材于正文 5.1 节的 sphinx-8713，代码改写成中文伪代码，测试是为讲解而编的，不是真实的测试清单。“模型写的”与原文图 6 中 SWE-Llama 的错误相同，其余补丁是虚构的。')); draw();
+};
 
 runDemos();})();</script>
 <style>@media print{#portal-links{display:none}}</style><div id="portal-links" style="position:fixed;right:16px;bottom:16px;z-index:8;background:#1b2930;border-radius:6px;font:14px/1.5 sans-serif;box-shadow:0 2px 8px #0005"><a href="../index.html" style="color:#fff;text-decoration:none;padding:9px 14px;display:inline-block">← 全部文章</a><a href="tau-bench.pdf" style="color:#fff;text-decoration:none;padding:9px 14px;display:inline-block;border-left:1px solid #5b6a73">PDF</a></div>

@@ -106,6 +106,39 @@ window.ARTICLES = [
     "pdf": "papers/hallucinate.pdf"
   },
   {
+    "id": "swe-bench",
+    "title": "SWE-bench 语言模型能修好真实的 GitHub 问题吗：正文全译与注释",
+    "original": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "summary": "编程智能体最常引用的考卷是怎么来的：把仓库倒回修复之前，让模型修，再用当年的测试判分。附可操作的补丁判卷演示，和六种没修好的方式。",
+    "tags": [
+      "大模型",
+      "智能体",
+      "评测",
+      "代码"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.2 万字",
+    "file": "papers/swe-bench.html",
+    "cover": "covers/swe-bench.svg",
+    "pdf": "papers/swe-bench.pdf"
+  },
+  {
+    "id": "ruler",
+    "title": "RULER 长上下文模型的真实上下文有多长：正文全译与注释",
+    "original": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "summary": "宣传 100 万词元，有的连 4 千都读不好。用找、串、数、答四类题量出有效长度。附自动出题的小游戏和 17 个模型的对比曲线。",
+    "tags": [
+      "大模型",
+      "长上下文",
+      "评测"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1 万字",
+    "file": "papers/ruler.html",
+    "cover": "covers/ruler.svg",
+    "pdf": "papers/ruler.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
