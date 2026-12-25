@@ -38,6 +38,40 @@ window.ARTICLES = [
     "pdf": "papers/vjepa2.pdf"
   },
   {
+    "id": "codeact",
+    "title": "CodeAct 让智能体用代码来行动：正文全译与注释",
+    "original": "Executable Code Actions Elicit Better LLM Agents",
+    "summary": "让模型写一段 Python 当作行动，循环、判断和变量都能用，一轮就能做完 JSON 工具调用十几轮的事。附可操作的轮数对比，和一个能直接运行的最小执行器。",
+    "tags": [
+      "大模型",
+      "智能体",
+      "工具调用",
+      "代码"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.3 万字",
+    "file": "papers/codeact.html",
+    "cover": "covers/codeact.svg",
+    "pdf": "papers/codeact.pdf"
+  },
+  {
+    "id": "reflexion",
+    "title": "Reflexion 用语言反思来强化智能体：中文全译与注释",
+    "original": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "summary": "失败之后写一段检讨，下次带着它再来，不改权重也能进步。附可操作的演示，看自己写的测试不可靠时，反思为什么会帮倒忙。",
+    "tags": [
+      "大模型",
+      "智能体",
+      "强化学习",
+      "代码"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.2 万字",
+    "file": "papers/reflexion.html",
+    "cover": "covers/reflexion.svg",
+    "pdf": "papers/reflexion.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
