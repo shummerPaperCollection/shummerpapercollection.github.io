@@ -1294,6 +1294,26 @@ DEMO['turns'] = el => {
   el.append(h('div', { class: 'row' }, slider('比较几个国家', 1, 12, 1, v.n, q => { v.n = q; draw(); }), slider('代码要改几次才对', 0, 5, 1, v.bug, q => { v.bug = q; draw(); }), slider('每抄一个数出错的概率', 0, .05, .005, v.e, q => { v.e = q; draw(); }, q => (q * 100).toFixed(1) + '%')), box, st, say,
     h('p', { class: 'mut', style: 'margin:4px 0 0' }, '译者按图 1 的 5 个工具计算，不计最后作答的一轮。每国要抄 6 个数：换算用 3 个（价格、汇率、税率），总价用 2 个，最后比较用 1 个。出错概率是假设值；“并行”是论文没有测试的做法。')); draw();
 };
+DEMO['hatk'] = el => {
+  // 每个任务有自己的成功率 p，p 服从均值 m、集中度 s 的贝塔分布；E[p^k] 有解析式
+  const v = { m: .61, s: .6, k: 8 }, box = h('div'), st = h('div'), say = h('p', { class: 'say' }), K = 16;
+  const mom = (m, c, k) => { let r = 1; for (let i = 0; i < k; i++) r *= (m * c + i) / (c + i); return r; };
+  const draw = () => {
+    const c = 10 ** (2.2 - 2.7 * v.s ** .5), all = [...Array(K)].map((_, i) => mom(v.m, c, i + 1)), any = [...Array(K)].map((_, i) => 1 - mom(1 - v.m, c, i + 1)), same = [...Array(K)].map((_, i) => v.m ** (i + 1));
+    const g = svg(760, 290, 'pass^k 与 pass@k 随 k 的变化'), x = k => 56 + (k - 1) * 40, y = q => 234 - q * 200;
+    for (let q = 0; q <= 1.01; q += .25) g.append(s('path', { d: `M56 ${y(q)}H656`, stroke: 'var(--line)', fill: 'none' }), s('text', { class: 't', x: 48, y: y(q) + 4, 'text-anchor': 'end' }, q * 100 + '%'));
+    for (const k of [1, 2, 4, 8, 12, 16]) g.append(s('text', { class: 't', x: x(k), y: 254, 'text-anchor': 'middle' }, k)); g.append(s('text', { class: 't', x: 356, y: 276, 'text-anchor': 'middle' }, '同一任务尝试的次数 k'));
+    g.append(s('path', { d: `M${x(v.k)} 30V234`, stroke: 'var(--mut)', 'stroke-dasharray': '4 4', fill: 'none' }));
+    [[any, 'var(--s3)', 'pass@k'], [same, 'var(--mut)', '难度全相同'], [all, 'var(--s1)', 'pass^k']].forEach(([D, col, t], i) => { g.append(s('path', { d: 'M' + D.map((q, j) => x(j + 1) + ' ' + y(q).toFixed(1)).join('L'), stroke: col, 'stroke-width': i === 1 ? 1.6 : 2.6, 'stroke-dasharray': i === 1 ? '5 5' : 'none', fill: 'none' })); });
+    const e = [y(any[K - 1]), y(all[K - 1]), y(same[K - 1])]; if (e[2] - e[1] < 16) e[1] = e[2] - 16;
+    g.append(s('text', { class: 't', x: 664, y: e[0] + 4 }, 'pass@k'), s('text', { class: 't', x: 664, y: e[1] + 4 }, 'pass^k'), s('text', { class: 't', x: 664, y: e[2] + 4 }, '难度全相同'), s('circle', { cx: x(v.k), cy: y(all[v.k - 1]), r: 5, fill: 'var(--s1)' }), s('circle', { cx: x(v.k), cy: y(any[v.k - 1]), r: 5, fill: 'var(--s3)' }));
+    box.replaceChildren(g); const f = q => (q * 100).toFixed(1) + '%';
+    st.replaceChildren(h('div', { class: 'stats' }, ...[[`连续 ${v.k} 次全对（pass^${v.k}）`, all[v.k - 1]], [`${v.k} 次里至少对一次（pass@${v.k}）`, any[v.k - 1]], ['若所有任务难度相同，全对的机会', same[v.k - 1]]].map(([a, b]) => h('div', {}, h('b', {}, f(b)), h('span', {}, a)))));
+    say.innerHTML = `单次成功率 <b>${f(v.m)}</b>：允许重试 ${v.k} 次，看上去有 <b>${f(any[v.k - 1])}</b>；要求 ${v.k} 次都不出错，只剩 <b>${f(all[v.k - 1])}</b>。任务难度差别越大，pass^k 掉得越慢，因为“必会的题”每次都会。`;
+  };
+  el.append(h('div', { class: 'row' }, slider('单次平均成功率', .05, .99, .01, v.m, q => { v.m = q; draw(); }, q => Math.round(q * 100) + '%'), slider('任务难度的差别', 0, 1, .05, v.s, q => { v.s = q; draw(); }, q => q < .1 ? '几乎相同' : q < .5 ? '中等' : '很大'), slider('尝试次数 k', 1, K, 1, v.k, q => { v.k = q; draw(); })), box, st, say,
+    h('p', { class: 'mut', style: 'margin:4px 0 0' }, '译者的示意：假设各任务的成功率服从贝塔分布，平均值由第一个滑块决定，分散程度由第二个决定。初始位置特意调到接近论文中 gpt-4o 的零售成绩（单次约 61%，8 次全对约 25%），其他位置都是假想，实测曲线见图 4。')); draw();
+};
 
 runDemos();})();</script>
 <style>@media print{#portal-links{display:none}}</style><div id="portal-links" style="position:fixed;right:16px;bottom:16px;z-index:8;background:#1b2930;border-radius:6px;font:14px/1.5 sans-serif;box-shadow:0 2px 8px #0005"><a href="../index.html" style="color:#fff;text-decoration:none;padding:9px 14px;display:inline-block">← 全部文章</a><a href="codeact.pdf" style="color:#fff;text-decoration:none;padding:9px 14px;display:inline-block;border-left:1px solid #5b6a73">PDF</a></div>

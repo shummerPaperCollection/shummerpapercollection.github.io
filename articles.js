@@ -72,6 +72,40 @@ window.ARTICLES = [
     "pdf": "papers/reflexion.pdf"
   },
   {
+    "id": "tau-bench",
+    "title": "τ-bench 智能体能不能次次都做对：正文全译与注释",
+    "original": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "summary": "让智能体当客服：一边和模拟用户聊天，一边查规则、改数据库。做对一次有六成，连续八次都对不到四分之一。附零售规则全文和可操作的 pass^k 曲线。",
+    "tags": [
+      "大模型",
+      "智能体",
+      "评测",
+      "工具调用"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.3 万字",
+    "file": "papers/tau-bench.html",
+    "cover": "covers/tau-bench.svg",
+    "pdf": "papers/tau-bench.pdf"
+  },
+  {
+    "id": "hallucinate",
+    "title": "语言模型为什么会产生幻觉：正文全译与注释",
+    "original": "Why Language Models Hallucinate",
+    "summary": "幻觉从哪来，为什么赶不走：没有规律的事实只能猜，而现在的考卷奖励猜。公式逐项拆解，附“只见过一次”的模拟和两种评分规则的对比。",
+    "tags": [
+      "大模型",
+      "预训练",
+      "评测",
+      "安全"
+    ],
+    "date": "2026-12-25",
+    "length": "约 1.5 万字",
+    "file": "papers/hallucinate.html",
+    "cover": "covers/hallucinate.svg",
+    "pdf": "papers/hallucinate.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
