@@ -363,6 +363,22 @@ window.ARTICLES = [
     "pdf": "papers/ragas.pdf"
   },
   {
+    "id": "lc-alpacaeval",
+    "title": "长度校正的 AlpacaEval：怎样不让“写得长”冒充“写得好”（全文翻译与注释）",
+    "original": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+    "summary": "AI 裁判偏爱长答案，让模型“说详细点”就能涨分。论文用一次回归算出长度占了多少便宜，再扣掉，与真人排名的相关系数从 0.94 升到 0.98。演示：在浏览器里亲手校正一次，看它何时失灵；再看榜单校正后怎样重新洗牌。",
+    "tags": [
+      "评测",
+      "AI 裁判",
+      "统计"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1 万字",
+    "file": "papers/lc-alpacaeval.html",
+    "cover": "covers/lc-alpacaeval.svg",
+    "pdf": "papers/lc-alpacaeval.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

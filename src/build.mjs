@@ -121,6 +121,8 @@ function page(m, isNote) {
   const plain = isNote || m.kind === 'read', name = path.basename(m.file), { html, heads } = render(m.body, name, path.dirname(m.file));
   const demos = [...new Set([...html.matchAll(/data-demo="([\w-]+)"/g)].map(x => x[1]))];
   let js = pageJs.replace("p?'显示注释':'只看译文'", plain ? "p?'显示方框':'只看正文'" : "p?'显示注释':'只看译文'");
+  // 屏幕窄、公式长时，编号会压在公式上：把编号移到公式下面一行
+  if (html.includes('class="tag"') && html.includes('katex-display')) js += `\n;(()=>{const D=[...document.querySelectorAll('.katex-display')].map(d=>[d,d.querySelector('.katex-html>.tag')]).filter(x=>x[1]),fit=()=>{for(const[d]of D)d.classList.remove('low');const L=D.map(([d,t])=>d.offsetWidth&&Math.max(...[...t.parentNode.children].filter(b=>b!==t).map(b=>b.getBoundingClientRect().right))>t.getBoundingClientRect().left-4);D.forEach(([d],i)=>d.classList.toggle('low',!!L[i]))};let w=innerWidth;fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;fit()}});document.addEventListener('toggle',fit,true)})();`;
   if (demos.length) {
     const all = fs.readdirSync(path.join(HERE, 'demos')).filter(f => f.endsWith('.js') && f !== 'core.js').map(f => read(path.join(HERE, 'demos', f)));
     const need = all.filter(s => demos.some(d => s.includes(`DEMO['${d}']`)));

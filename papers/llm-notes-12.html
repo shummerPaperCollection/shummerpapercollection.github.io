@@ -89,6 +89,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 pre code.language-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
+.katex-display.low>.katex>.katex-html>.tag{position:static;display:block;text-align:right;margin-top:2px}
 </style>
 </head>
 <body>
@@ -354,7 +355,7 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 </tr>
 </tbody>
 </table></div>
-<p>AlpacaEval 2 用统计方法扣除了长度的影响，与真人对战榜的排名相关系数从 0.94 提高到 0.98。这说明长度偏见是真实存在的，也是可以纠正的。</p>
+<p>AlpacaEval 2 用统计方法扣除了长度的影响，与真人对战榜的排名相关系数从 0.94 提高到 0.98。这说明长度偏见是真实存在的，也是可以纠正的。具体怎样扣、什么时候会失灵，见<a href="lc-alpacaeval.html">长度校正 AlpacaEval 译文</a>，里面可以亲手校正一次。</p>
 <h2 id="s-12-6-常见语言基准速查">12.6 常见语言基准速查</h2>
 <div class="tw"><table>
 <thead>
@@ -690,7 +691,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>统计与选择偏差：<a href="https://arxiv.org/abs/2411.00640">Adding Error Bars to Evals</a>、<a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a>。</li>
 <li>涌现与指标：<a href="https://arxiv.org/abs/2304.15004">Are Emergent Abilities of Large Language Models a Mirage?</a>。</li>
 <li>污染与扰动：<a href="https://arxiv.org/abs/2405.00332">GSM1k</a>（<a href="gsm1k.html">本站译文</a>）、<a href="https://arxiv.org/abs/2410.05229">GSM-Symbolic</a>、<a href="https://arxiv.org/abs/2305.01210">HumanEval+</a>。</li>
-<li>模型评委：<a href="https://arxiv.org/abs/2306.05685">MT-Bench 与 Chatbot Arena</a>、<a href="https://arxiv.org/abs/2404.04475">AlpacaEval 长度校正</a>。</li>
+<li>模型评委：<a href="https://arxiv.org/abs/2306.05685">MT-Bench 与 Chatbot Arena</a>、<a href="https://arxiv.org/abs/2404.04475">AlpacaEval 长度校正</a>（<a href="lc-alpacaeval.html">本站译文</a>）。</li>
 <li>长上下文与安全：<a href="https://arxiv.org/abs/2404.06654">RULER</a>（<a href="ruler.html">本站译文</a>）、<a href="https://arxiv.org/abs/2502.05167">NoLiMa</a>、<a href="https://arxiv.org/abs/2402.04249">HarmBench</a>、<a href="https://arxiv.org/abs/2308.01263">XSTest</a>、<a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>。</li>
 <li>事实与校准：<a href="https://arxiv.org/abs/2411.04368">SimpleQA</a>、<a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a>（<a href="hallucinate.html">本站译文</a>）。</li>
 <li>补充内容：<a href="https://arxiv.org/abs/2411.04872">FrontierMath</a>、<a href="https://arxiv.org/abs/2210.03057">MGSM</a>、<a href="https://arxiv.org/abs/2403.13787">RewardBench</a>、<a href="https://arxiv.org/abs/2510.04374">GDPval</a>、<a href="https://arxiv.org/abs/2503.14499">METR 时间跨度</a>（<a href="metr.html">本站译文</a>）。</li>
@@ -718,6 +719,7 @@ if(k===cur)return;cur=k;links.forEach(a=>a.classList.remove('on'));const a=links
 const n=$('nav'),r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-20)n.scrollTop+=r.top-innerHeight/3};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(spy)},{passive:true});spy();
 
+;(()=>{const D=[...document.querySelectorAll('.katex-display')].map(d=>[d,d.querySelector('.katex-html>.tag')]).filter(x=>x[1]),fit=()=>{for(const[d]of D)d.classList.remove('low');const L=D.map(([d,t])=>d.offsetWidth&&Math.max(...[...t.parentNode.children].filter(b=>b!==t).map(b=>b.getBoundingClientRect().right))>t.getBoundingClientRect().left-4);D.forEach(([d],i)=>d.classList.toggle('low',!!L[i]))};let w=innerWidth;fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;fit()}});document.addEventListener('toggle',fit,true)})();
 ;(()=>{// 交互演示的公用零件
 const DEMO = {}, NS = 'http://www.w3.org/2000/svg';
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e[k] = v : k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kids.flat()); return e; };

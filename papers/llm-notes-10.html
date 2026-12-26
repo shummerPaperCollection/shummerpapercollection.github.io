@@ -89,6 +89,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
 pre code.language-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
+.katex-display.low>.katex>.katex-html>.tag{position:static;display:block;text-align:right;margin-top:2px}
 </style>
 </head>
 <body>
@@ -463,6 +464,7 @@ if(k===cur)return;cur=k;links.forEach(a=>a.classList.remove('on'));const a=links
 const n=$('nav'),r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-20)n.scrollTop+=r.top-innerHeight/3};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(spy)},{passive:true});spy();
 
+;(()=>{const D=[...document.querySelectorAll('.katex-display')].map(d=>[d,d.querySelector('.katex-html>.tag')]).filter(x=>x[1]),fit=()=>{for(const[d]of D)d.classList.remove('low');const L=D.map(([d,t])=>d.offsetWidth&&Math.max(...[...t.parentNode.children].filter(b=>b!==t).map(b=>b.getBoundingClientRect().right))>t.getBoundingClientRect().left-4);D.forEach(([d],i)=>d.classList.toggle('low',!!L[i]))};let w=innerWidth;fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;fit()}});document.addEventListener('toggle',fit,true)})();
 ;(()=>{// 交互演示的公用零件
 const DEMO = {}, NS = 'http://www.w3.org/2000/svg';
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e[k] = v : k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kids.flat()); return e; };
