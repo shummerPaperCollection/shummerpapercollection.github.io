@@ -236,6 +236,22 @@ window.ARTICLES = [
     "pdf": "papers/embedding-limits.pdf"
   },
   {
+    "id": "pissa",
+    "title": "PiSSA：让 LoRA 从“最重要的部分”起步（全文翻译与注释）",
+    "original": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+    "summary": "LoRA 微调从零和随机数开始，头几十步几乎学不到东西。PiSSA 只改了起点：把原权重最重要的一小块切出来训练，剩下的冻住，学得更快，压成 4 位时误差也更小。演示：让三种微调方法在浏览器里赛跑，也能看到 PiSSA 什么时候会卡住；动手切下主成分，再看量化误差。",
+    "tags": [
+      "微调",
+      "LoRA",
+      "量化"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.4 万字",
+    "file": "papers/pissa.html",
+    "cover": "covers/pissa.svg",
+    "pdf": "papers/pissa.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

@@ -318,9 +318,9 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 <td>LoRA 的改进，常有小幅提升</td>
 </tr>
 <tr>
-<td><strong>PiSSA</strong></td>
+<td><a href="pissa.html"><strong>PiSSA</strong></a></td>
 <td>用原权重最主要的奇异方向来初始化 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span>，而不是随机数和 0</td>
-<td>收敛更快</td>
+<td>收敛更快，量化误差更小</td>
 </tr>
 <tr>
 <td><strong>NEFTune</strong></td>
@@ -503,7 +503,7 @@ print(&quot;只算回答部分：&quot;, torch.isclose(F.cross_entropy(logits, m
 <div class="refs">
 <h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/2202.05262">ROME</a>、<a href="https://arxiv.org/abs/2401.06121">TOFU</a>、<a href="https://arxiv.org/abs/1612.00796">弹性权重固化</a>、<a href="https://arxiv.org/abs/2404.02948">PiSSA</a>、<a href="https://arxiv.org/abs/2310.05914">NEFTune</a>。</li>
+<li><a href="https://arxiv.org/abs/2202.05262">ROME</a>、<a href="https://arxiv.org/abs/2401.06121">TOFU</a>、<a href="https://arxiv.org/abs/1612.00796">弹性权重固化</a>、<a href="https://arxiv.org/abs/2404.02948">PiSSA</a>（<a href="pissa.html">本站译文</a>）、<a href="https://arxiv.org/abs/2310.05914">NEFTune</a>。</li>
 </ul>
 </div>
 <div class="pager"><a href="llm-notes-08.html"><small>上一章</small>第 8 章　基础设施：训练与推理</a><a href="llm-notes-10.html"><small>下一章</small>第 10 章　强化学习与对齐：RLHF、DPO、GRPO</a></div>
