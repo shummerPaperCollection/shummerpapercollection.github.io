@@ -302,7 +302,7 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <ul>
 <li><strong>文本重叠</strong>：检查测试题与训练数据的连续 13 个词是否重复。改写过的查不出来。</li>
 <li><strong>换数字</strong>：把题目中的数字或选项顺序换掉，成绩如果大跌，就很可疑。GSM-Symbolic 用模板给小学应用题换人名和数字，发现只改数字，所有受测模型的成绩就都会下降；题目里的条件越多，降得越厉害。</li>
-<li><strong>照着重出一套</strong>：GSM1k 请人按 GSM8K 的风格和难度重新命题，有些模型在新题上明显变差，另一些几乎不变，前者就有背题的嫌疑。</li>
+<li><strong>照着重出一套</strong>：<a href="gsm1k.html">GSM1k</a> 请人按 GSM8K 的风格和难度重新命题，有些模型在新题上明显变差，另一些几乎不变，前者就有背题的嫌疑。</li>
 <li><strong>按时间切分</strong>：只用训练截止日期之后的新题。LiveBench、LiveCodeBench 持续更新，就是这个思路。</li>
 <li><strong>私有测试集</strong>：不公开题目，由主办方运行。代价是外人难以检查题目质量。</li>
 </ul>
@@ -688,7 +688,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <ul>
 <li>统计与选择偏差：<a href="https://arxiv.org/abs/2411.00640">Adding Error Bars to Evals</a>、<a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a>。</li>
 <li>涌现与指标：<a href="https://arxiv.org/abs/2304.15004">Are Emergent Abilities of Large Language Models a Mirage?</a>。</li>
-<li>污染与扰动：<a href="https://arxiv.org/abs/2405.00332">GSM1k</a>、<a href="https://arxiv.org/abs/2410.05229">GSM-Symbolic</a>、<a href="https://arxiv.org/abs/2305.01210">HumanEval+</a>。</li>
+<li>污染与扰动：<a href="https://arxiv.org/abs/2405.00332">GSM1k</a>（<a href="gsm1k.html">本站译文</a>）、<a href="https://arxiv.org/abs/2410.05229">GSM-Symbolic</a>、<a href="https://arxiv.org/abs/2305.01210">HumanEval+</a>。</li>
 <li>模型评委：<a href="https://arxiv.org/abs/2306.05685">MT-Bench 与 Chatbot Arena</a>、<a href="https://arxiv.org/abs/2404.04475">AlpacaEval 长度校正</a>。</li>
 <li>长上下文与安全：<a href="https://arxiv.org/abs/2404.06654">RULER</a>（<a href="ruler.html">本站译文</a>）、<a href="https://arxiv.org/abs/2502.05167">NoLiMa</a>、<a href="https://arxiv.org/abs/2402.04249">HarmBench</a>、<a href="https://arxiv.org/abs/2308.01263">XSTest</a>、<a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>。</li>
 <li>事实与校准：<a href="https://arxiv.org/abs/2411.04368">SimpleQA</a>、<a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a>（<a href="hallucinate.html">本站译文</a>）。</li>

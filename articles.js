@@ -252,6 +252,22 @@ window.ARTICLES = [
     "pdf": "papers/pissa.pdf"
   },
   {
+    "id": "gsm1k",
+    "title": "GSM1k：大模型是会做数学题，还是背过题？（全文翻译与注释）",
+    "original": "A Careful Examination of Large Language Model Performance on Grade School Arithmetic",
+    "summary": "GSM8k 的题早就公开了，高分是真会做还是背过？作者花约 18 万美元请人重新出了 1205 道没公开过的题，让 60 多个模型两套都考：有的掉 8 分，最强的一批几乎不掉。演示：按家族查看 63 个模型掉几分、超没超出误差；自己调“背了多少题”，看新考卷什么时候查得出来。",
+    "tags": [
+      "评测",
+      "数据污染",
+      "数学"
+    ],
+    "date": "2026-12-26",
+    "length": "约 2 万字",
+    "file": "papers/gsm1k.html",
+    "cover": "covers/gsm1k.svg",
+    "pdf": "papers/gsm1k.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
