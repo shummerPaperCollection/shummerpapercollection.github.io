@@ -395,6 +395,21 @@ window.ARTICLES = [
     "pdf": "papers/sparsegpt.pdf"
   },
   {
+    "id": "contrastive-decoding",
+    "title": "对比解码：让大模型减去小模型的坏习惯（全文翻译与注释）",
+    "original": "Contrastive Decoding: Open-ended Text Generation as Optimization",
+    "summary": "概率最高的文字，往往是翻来覆去的废话。这篇论文请一个小模型当“反面教材”：小模型也爱说的词就扣分，只有大模型想得到的词才加分，不用训练。演示：动手选下一个词；给一段文字算多样性；看真人更喜欢谁。",
+    "tags": [
+      "解码",
+      "文本生成"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.9 万字",
+    "file": "papers/contrastive-decoding.html",
+    "cover": "covers/contrastive-decoding.svg",
+    "pdf": "papers/contrastive-decoding.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

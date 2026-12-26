@@ -31,3 +31,4 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 pre code.language-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
 .katex-display.low>.katex>.katex-html>.tag{position:static;display:block;text-align:right;margin-top:2px}
+.katex-display.low>.katex>.katex-html>.tag>.strut{height:1em!important;vertical-align:-.25em!important}
