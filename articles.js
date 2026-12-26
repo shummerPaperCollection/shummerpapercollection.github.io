@@ -284,6 +284,21 @@ window.ARTICLES = [
     "pdf": "papers/metr.pdf"
   },
   {
+    "id": "dreamerv3",
+    "title": "DreamerV3：先学会想象，再在想象里练习（全文翻译与注释）",
+    "original": "Mastering Diverse Domains through World Models",
+    "summary": "先学一个能预测“我这么做会怎样”的世界模型，再在脑中反复演练。同一套参数用在 150 多个任务上，还第一次不靠人类示范，在《我的世界》里从零挖到了钻石。演示：看脑中演练能省多少真实尝试，以及世界模型出错时会怎样；把任意大小的分数变成两个格子上的概率。",
+    "tags": [
+      "世界模型",
+      "强化学习"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.6 万字",
+    "file": "papers/dreamerv3.html",
+    "cover": "covers/dreamerv3.svg",
+    "pdf": "papers/dreamerv3.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
