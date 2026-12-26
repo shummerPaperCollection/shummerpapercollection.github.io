@@ -412,7 +412,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h3 id="s-8-6-7-剪枝-把模型真正变小">8.6.7 剪枝：把模型真正变小</h3>
 <p>量化是每个数少用几位，剪枝是干脆去掉一些数：</p>
 <ul>
-<li><strong>非结构化剪枝</strong>：把不重要的单个权重设为 0。<strong>SparseGPT</strong> 可以在不重新训练的情况下，去掉至少一半的权重而精度损失很小；<strong>Wanda</strong> 更简单，按“权重大小 × 对应输入的大小”来判断是否重要。问题在于零散的 0 在 GPU 上几乎不能加速。</li>
+<li><strong>非结构化剪枝</strong>：把不重要的单个权重设为 0。<strong>SparseGPT</strong>（<a href="sparsegpt.html">本站译文</a>，可以亲手剪一次）可以在不重新训练的情况下，去掉至少一半的权重而精度损失很小；<strong>Wanda</strong> 更简单，按“权重大小 × 对应输入的大小”来判断是否重要。问题在于零散的 0 在 GPU 上几乎不能加速。</li>
 <li><strong>结构化剪枝</strong>：整个注意力头、整个神经元或整层去掉。真正变快，但伤害更大，需要再训练来恢复。</li>
 </ul>
 <p>实践中效果好的做法是<strong>先剪枝，再蒸馏</strong>：<a href="minitron.html">Minitron</a> 从大模型上剪出小模型，再用大模型当老师教它（<a href="llm-notes-09.html">第 9 章</a>），只需要从头训练不到 3% 的数据量，就能得到同尺寸中很有竞争力的小模型。前提是已经有一个训练好的大模型，它既提供初始权重，又当老师。剪完的模型要先练一小会儿再比较：刚剪完时的名次常常会在再训练后翻转。</p>
@@ -499,7 +499,7 @@ print(&quot;草稿接受率&quot;, round(ok.float().mean().item(), 3), &quot; �
 <div class="refs">
 <h2 id="s-本章补充内容的来源">本章补充内容的来源</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>、<a href="https://arxiv.org/abs/2301.00774">SparseGPT</a>、<a href="https://arxiv.org/abs/2306.11695">Wanda</a>、<a href="https://arxiv.org/abs/2407.14679">Minitron</a>（<a href="minitron.html">本站译文</a>）。</li>
+<li><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>、<a href="https://arxiv.org/abs/2301.00774">SparseGPT</a>（<a href="sparsegpt.html">本站译文</a>）、<a href="https://arxiv.org/abs/2306.11695">Wanda</a>、<a href="https://arxiv.org/abs/2407.14679">Minitron</a>（<a href="minitron.html">本站译文</a>）。</li>
 </ul>
 </div>
 <div class="pager"><a href="llm-notes-07.html"><small>上一章</small>第 7 章　缩放定律、预训练与长上下文</a><a href="llm-notes-09.html"><small>下一章</small>第 9 章　监督微调、LoRA 与蒸馏</a></div>

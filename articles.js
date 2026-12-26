@@ -379,6 +379,22 @@ window.ARTICLES = [
     "pdf": "papers/lc-alpacaeval.pdf"
   },
   {
+    "id": "sparsegpt",
+    "title": "SparseGPT：不重新训练，一次剪掉大模型一半的参数（全文翻译与注释）",
+    "original": "SparseGPT: Massive Language Models Can be Accurately Pruned in One-Shot",
+    "summary": "每删掉一个权重，就让旁边的权重补上来。靠这一招，1750 亿参数的模型在一张显卡上约 4 小时剪掉一半，几乎没变笨。演示：删掉一个权重看别人怎样顶上；在小矩阵上真的跑一遍算法；算一算剪枝加量化能缩到多小。",
+    "tags": [
+      "压缩",
+      "剪枝",
+      "量化"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.4 万字",
+    "file": "papers/sparsegpt.html",
+    "cover": "covers/sparsegpt.svg",
+    "pdf": "papers/sparsegpt.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
