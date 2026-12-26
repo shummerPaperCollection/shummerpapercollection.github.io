@@ -331,6 +331,22 @@ window.ARTICLES = [
     "pdf": "papers/sae.pdf"
   },
   {
+    "id": "graphrag",
+    "title": "GraphRAG：先画关系图、写好摘要，再回答“整体讲了什么”（全文翻译与注释）",
+    "original": "From Local to Global: A GraphRAG Approach to Query-Focused Summarization",
+    "summary": "让 AI 查资料再回答，问细节很灵，问“这批资料主要讲了什么”却总是以偏概全。GraphRAG 先把资料连成关系图，分出一个个圈子，写好摘要，再汇总回答。演示：看新闻怎样自动连成图、分出圈子；同一个问题比较两种查法；任选两种做法对打，看谁赢、谁更费。",
+    "tags": [
+      "检索",
+      "知识图谱",
+      "摘要"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.9 万字",
+    "file": "papers/graphrag.html",
+    "cover": "covers/graphrag.svg",
+    "pdf": "papers/graphrag.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

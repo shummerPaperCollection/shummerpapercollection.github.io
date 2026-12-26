@@ -369,7 +369,7 @@ JSON 工具只有你给的那几个，最坏也坏不到哪里去；代码能做
 
 这是 CodeAct 一个部署实例中使用的（零样本）系统提示的例子，我们使用 chatML 格式。用户可以选择加入工具描述，或加入额外的上下文示例。（译者注：下面是中文译文，原文为英文。）
 
-```text
+```prompt
 <|im_start|>system
 一位好奇的用户与一个人工智能助手之间的对话。助手对用户的问题给出有帮助、详细而礼貌的回答。
 助手可以与一个交互式 Python（Jupyter Notebook）环境交互，并在需要时收到相应的输出。
@@ -422,7 +422,7 @@ for who, text in agent(fake_llm, "哪个国家买手机最便宜？"):
 
 运行结果：
 
-```text
+```prompt
 [用户] 哪个国家买手机最便宜？
 [模型] <execute>prices = {"美国": "899", "日本": "820", "德国": "?"}
 print(min(prices, key=lambda c: float(prices[c])))</execute>

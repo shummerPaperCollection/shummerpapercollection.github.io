@@ -87,6 +87,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 .demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
+pre code.language-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
 </style>
 </head>
@@ -121,7 +122,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
  &quot;parameters&quot;: {&quot;path&quot;: &quot;string&quot;, &quot;start_line&quot;: &quot;integer&quot;, &quot;end_line&quot;: &quot;integer&quot;}}
 </code></pre>
 <p>经过训练的模型在需要时，会输出一段约定格式的文字：</p>
-<pre><code class="language-text">&lt;think&gt;先看一下报错的函数。&lt;/think&gt;
+<pre><code class="language-prompt">&lt;think&gt;先看一下报错的函数。&lt;/think&gt;
 &lt;tool_call&gt;{&quot;name&quot;: &quot;read_file&quot;, &quot;arguments&quot;: {&quot;path&quot;: &quot;app.py&quot;, &quot;start_line&quot;: 1, &quot;end_line&quot;: 80}}&lt;/tool_call&gt;
 </code></pre>
 <p>harness 识别出 <code>&lt;tool_call&gt;</code> 标记，停止生成，执行读取，再把结果以“工具”的身份追加到对话中，然后让模型继续。整个过程没有任何魔法，<strong>模型只是在续写，动手的是外面的程序</strong>。</p>

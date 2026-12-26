@@ -87,6 +87,7 @@ figure.svg svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 .demo label{max-width:100%}.demo select{max-width:100%;min-width:0;text-overflow:ellipsis}
 @media(max-width:980px){.demo{padding:12px}.demo input[type=range]{width:130px}}
 @media(max-width:600px){.demo div:has(>svg.wide),.demo:has(>svg.wide),figure.svg{overflow-x:auto}.demo svg.wide,figure.svg svg{min-width:560px;touch-action:auto}.demo div:has(>svg.wide)::after,figure.svg::before{content:"← 左右滑动看全图 →";display:block;position:sticky;left:0;width:max-content;font-size:12px;color:var(--mut)}figure.svg figcaption{position:sticky;left:0}}
+pre code.language-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.demo{break-inside:avoid}.pager,.demo button{display:none}}
 </style>
 </head>
@@ -340,7 +341,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <ul>
 <li><strong>改写问题</strong>：多轮对话里的“那它呢？”无法检索，要先改写成完整的问题；复杂的问题拆成几个小问题分别搜。</li>
 <li><strong>HyDE</strong>：先让模型凭空写一个“假想的答案”，再用它去检索。答案和文档的写法更接近，往往比用问题去搜更准；细节写错也没关系，因为只用来找相似的真文档。</li>
-<li><strong>GraphRAG</strong>：先让模型从全部文档中抽出人物、机构和它们的关系，建成图，再给每个聚集的小圈子写摘要。适合“这批文件主要讲了哪几类问题”这种<strong>需要通观全局</strong>的问题，普通 RAG 只能找到零散的几段。</li>
+<li><strong>GraphRAG</strong>（<a href="graphrag.html">论文译文</a>）：先让模型从全部文档中抽出人物、机构和它们的关系，建成图，再给每个聚集的小圈子写摘要。适合“这批文件主要讲了哪几类问题”这种<strong>需要通观全局</strong>的问题，普通 RAG 只能找到零散的几段。</li>
 <li><strong>直接检索页面图像</strong>：<strong>ColPali</strong> 不做文字识别，直接用多模态模型把整页截图变成一组向量。表格、图表和版式信息都能保留。</li>
 <li><strong>智能体式检索</strong>：不再是固定的一次检索，而是让模型自己决定搜什么、看结果、换关键词再搜，直到够用。更灵活，也更慢、更贵。编程智能体常常不建向量索引，直接用 <code>grep</code> 和读文件，就是这个思路。</li>
 <li><strong>把检索放进预训练</strong>：<strong>RETRO</strong> 在训练时就让模型一边读一边查一个 2 万亿 token 的资料库，用少得多的参数达到了与大得多的模型相近的困惑度。工程复杂，尚未成为主流。</li>
@@ -505,7 +506,7 @@ for i in sorted(rrf, key=lambda i: -rrf[i]):
 <div class="refs">
 <h2 id="s-来源">来源</h2>
 <ul>
-<li>检索与 RAG：<a href="https://arxiv.org/abs/2005.11401">RAG</a>、<a href="https://arxiv.org/abs/2004.04906">DPR</a>、<a href="https://arxiv.org/abs/2004.12832">ColBERT</a>、<a href="https://arxiv.org/abs/2212.10496">HyDE</a>、<a href="https://arxiv.org/abs/2404.16130">GraphRAG</a>、<a href="https://arxiv.org/abs/2407.01449">ColPali</a>、<a href="https://arxiv.org/abs/2112.04426">RETRO</a>、<a href="https://arxiv.org/abs/2309.15217">Ragas</a>。</li>
+<li>检索与 RAG：<a href="https://arxiv.org/abs/2005.11401">RAG</a>、<a href="https://arxiv.org/abs/2004.04906">DPR</a>、<a href="https://arxiv.org/abs/2004.12832">ColBERT</a>、<a href="https://arxiv.org/abs/2212.10496">HyDE</a>、<a href="https://arxiv.org/abs/2404.16130">GraphRAG</a>（<a href="graphrag.html">本站译文</a>）、<a href="https://arxiv.org/abs/2407.01449">ColPali</a>、<a href="https://arxiv.org/abs/2112.04426">RETRO</a>、<a href="https://arxiv.org/abs/2309.15217">Ragas</a>。</li>
 <li>嵌入：<a href="https://arxiv.org/abs/2205.13147">Matryoshka</a>、<a href="https://arxiv.org/abs/2210.07316">MTEB</a>、<a href="https://arxiv.org/abs/2508.21038">嵌入检索的理论局限</a>（<a href="embedding-limits.html">本站译文</a>）。</li>
 <li>提示优化：<a href="https://arxiv.org/abs/2310.03714">DSPy</a>、<a href="https://arxiv.org/abs/2507.19457">GEPA</a>。</li>
 <li>工作流的五种搭法参考 <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a>。</li>
