@@ -268,6 +268,22 @@ window.ARTICLES = [
     "pdf": "papers/gsm1k.pdf"
   },
   {
+    "id": "metr",
+    "title": "METR 时间跨度：AI 能独立完成多长的任务？（全文翻译与注释）",
+    "original": "Measuring AI Ability to Complete Long Software Tasks",
+    "summary": "不看 AI 考多少分，看它能做多长的活：请专业人士做 170 个任务并计时，再找出 AI 有一半把握做成的长度。2019 年的 GPT-2 是 2 秒，2025 年的 o3 是 110 分钟，大约每 7 个月翻一倍。演示：自己拟合一条成功率曲线，看误差有多大；把趋势线往后延长，看换个假设日期会差几年。",
+    "tags": [
+      "评测",
+      "智能体",
+      "趋势预测"
+    ],
+    "date": "2026-12-26",
+    "length": "约 3.2 万字",
+    "file": "papers/metr.html",
+    "cover": "covers/metr.svg",
+    "pdf": "papers/metr.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
