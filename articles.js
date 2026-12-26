@@ -299,6 +299,22 @@ window.ARTICLES = [
     "pdf": "papers/dreamerv3.pdf"
   },
   {
+    "id": "ttt",
+    "title": "TTT：让记忆变成一个边读边学的小模型（全文翻译与注释）",
+    "original": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
+    "summary": "RNN 的记忆大小固定，读长文容易忘。这篇论文把记忆换成一个小模型，每读几个词就训练它一步，读文章就是训练。最简单的训练方法恰好等于线性注意力。演示：看两种记忆怎样学会“苹果是红的”，又怎样改口；调节攒多少个词学一次，看速度和质量的取舍。",
+    "tags": [
+      "线性注意力",
+      "长上下文",
+      "RNN"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.8 万字",
+    "file": "papers/ttt.html",
+    "cover": "covers/ttt.svg",
+    "pdf": "papers/ttt.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
