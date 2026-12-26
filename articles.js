@@ -315,6 +315,22 @@ window.ARTICLES = [
     "pdf": "papers/ttt.pdf"
   },
   {
+    "id": "sae",
+    "title": "稀疏自编码器：把模型脑子里挤在一起的概念拆开（全文翻译与注释）",
+    "original": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+    "summary": "打开大模型，只看到成千上万个数字，不知道哪个代表什么。这篇论文训练一个小网络，把它们拆成很多“开关”，每次只许亮几个，结果许多开关真的只管一件事。演示：在浏览器里亲手训练一个稀疏自编码器，找出藏起来的方向；看看改几处才能把“Bob”换成“Vanessa”。",
+    "tags": [
+      "可解释性",
+      "安全",
+      "叠加"
+    ],
+    "date": "2026-12-26",
+    "length": "约 1.3 万字",
+    "file": "papers/sae.html",
+    "cover": "covers/sae.svg",
+    "pdf": "papers/sae.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
