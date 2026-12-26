@@ -347,6 +347,22 @@ window.ARTICLES = [
     "pdf": "papers/graphrag.pdf"
   },
   {
+    "id": "ragas",
+    "title": "Ragas：没有标准答案，怎样给“先查资料再回答”打分（全文翻译与注释）",
+    "original": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "summary": "AI 查资料再回答，答得好不好？请人批改太慢。Ragas 只对照问题、资料、答案三样东西，就能查出编造、跑题和废话。演示：自己拼资料和答案，看三个分数怎样变，还会发现“满分却是错的”；再看看只有 50 道题时，成绩有多大把握。",
+    "tags": [
+      "检索",
+      "评测",
+      "AI 裁判"
+    ],
+    "date": "2026-12-26",
+    "length": "约 8000 字",
+    "file": "papers/ragas.html",
+    "cover": "covers/ragas.svg",
+    "pdf": "papers/ragas.pdf"
+  },
+  {
     "id": "minimax-m4",
     "title": "MiniMax-M4 技术报告：中文全译与注释",
     "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

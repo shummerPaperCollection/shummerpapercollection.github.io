@@ -390,7 +390,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </table></div>
 <p>流程由<strong>程序</strong>决定的叫工作流，由<strong>模型</strong>自己决定下一步的叫智能体（<a href="llm-notes-14.html">第 14 章</a>）。能用一次调用解决的，就不要用工作流；步骤可以事先写死的，就不要用智能体。越自由，越强大，也越贵、越难调试。</p>
 <h2 id="s-15-6-怎样评测-RAG">15.6 怎样评测 RAG</h2>
-<p>答案错了，先弄清错在<strong>没找到</strong>，还是<strong>找到了却没答好</strong>。</p>
+<p>答案错了，先弄清错在<strong>没找到</strong>，还是<strong>找到了却没答好</strong>。没有标准答案时怎样打分，见 <a href="ragas.html">Ragas 译文</a>。</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -506,7 +506,7 @@ for i in sorted(rrf, key=lambda i: -rrf[i]):
 <div class="refs">
 <h2 id="s-来源">来源</h2>
 <ul>
-<li>检索与 RAG：<a href="https://arxiv.org/abs/2005.11401">RAG</a>、<a href="https://arxiv.org/abs/2004.04906">DPR</a>、<a href="https://arxiv.org/abs/2004.12832">ColBERT</a>、<a href="https://arxiv.org/abs/2212.10496">HyDE</a>、<a href="https://arxiv.org/abs/2404.16130">GraphRAG</a>（<a href="graphrag.html">本站译文</a>）、<a href="https://arxiv.org/abs/2407.01449">ColPali</a>、<a href="https://arxiv.org/abs/2112.04426">RETRO</a>、<a href="https://arxiv.org/abs/2309.15217">Ragas</a>。</li>
+<li>检索与 RAG：<a href="https://arxiv.org/abs/2005.11401">RAG</a>、<a href="https://arxiv.org/abs/2004.04906">DPR</a>、<a href="https://arxiv.org/abs/2004.12832">ColBERT</a>、<a href="https://arxiv.org/abs/2212.10496">HyDE</a>、<a href="https://arxiv.org/abs/2404.16130">GraphRAG</a>（<a href="graphrag.html">本站译文</a>）、<a href="https://arxiv.org/abs/2407.01449">ColPali</a>、<a href="https://arxiv.org/abs/2112.04426">RETRO</a>、<a href="https://arxiv.org/abs/2309.15217">Ragas</a>（<a href="ragas.html">本站译文</a>）。</li>
 <li>嵌入：<a href="https://arxiv.org/abs/2205.13147">Matryoshka</a>、<a href="https://arxiv.org/abs/2210.07316">MTEB</a>、<a href="https://arxiv.org/abs/2508.21038">嵌入检索的理论局限</a>（<a href="embedding-limits.html">本站译文</a>）。</li>
 <li>提示优化：<a href="https://arxiv.org/abs/2310.03714">DSPy</a>、<a href="https://arxiv.org/abs/2507.19457">GEPA</a>。</li>
 <li>工作流的五种搭法参考 <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a>。</li>
